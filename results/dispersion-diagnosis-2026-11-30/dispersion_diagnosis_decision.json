@@ -1,0 +1,6241 @@
+{
+ "alpha": 0.05,
+ "complete": true,
+ "consequence": "An independent basis does not hold size at equal dispersion, so it is no reference and nothing is read about the source of the excess. The roadmap records that an independent basis loses size at equal dispersion, and a diagnosis of that comes first; open item 17 stays open. The readings hold for simulated Gaussian noise at 658 features, one scale applied to every feature of one group, three stages and no covariates, and every unit is a null unit, so no arm's power was read. The independent basis needs a second sample of the population, which no cohort has: it locates the excess and repairs nothing. The decision rule was written after a pre-check that saw rejection rates. No verdict changes what `motco analyze` or the harness runs.",
+ "consequences": {
+  "excess_remains": "The excess survives a basis the measured samples did not fit, so fitting the stage space on them is not its source, or not its only one. The documentation states that the guess is refuted or incomplete, with the families that failed on the independent basis and how much of the excess it removed; open item 17 stays open, narrowed to what the independent basis leaves. The readings hold for simulated Gaussian noise at 658 features, one scale applied to every feature of one group, three stages and no covariates, and every unit is a null unit, so no arm's power was read. The independent basis needs a second sample of the population, which no cohort has: it locates the excess and repairs nothing. The decision rule was written after a pre-check that saw rejection rates. No verdict changes what `motco analyze` or the harness runs.",
+  "in_sample_fit": "On the same samples, draws and rank, the statistics hold size once the stage basis is fitted to another sample of the population: the excess under unequal group dispersion is produced by fitting the stage space on the measured samples. No permutation of residuals in a fixed fitted basis restores size; a repair must put the fit inside the null or take it off the measured samples. The documentation states this with both bases' rates by family and the path-length readings; roadmap open item 17 moves to Done and a new open item holds that repair, starting from the refit arm's recorded labels, with size, power and specificity to be read. Open item 3 notes that its full-space estimate has no fitted basis, so this term does not arise there, and that the per-group trace is still needed. The interpretability statement keeps its dispersion clause, since production is unchanged. The readings hold for simulated Gaussian noise at 658 features, one scale applied to every feature of one group, three stages and no covariates, and every unit is a null unit, so no arm's power was read. The independent basis needs a second sample of the population, which no cohort has: it locates the excess and repairs nothing. The decision rule was written after a pre-check that saw rejection rates. No verdict changes what `motco analyze` or the harness runs.",
+  "reference_failed": "An independent basis does not hold size at equal dispersion, so it is no reference and nothing is read about the source of the excess. The roadmap records that an independent basis loses size at equal dispersion, and a diagnosis of that comes first; open item 17 stays open. The readings hold for simulated Gaussian noise at 658 features, one scale applied to every feature of one group, three stages and no covariates, and every unit is a null unit, so no arm's power was read. The independent basis needs a second sample of the population, which no cohort has: it locates the excess and repairs nothing. The decision rule was written after a pre-check that saw rejection rates. No verdict changes what `motco analyze` or the harness runs.",
+  "reproduction_failed": "Nothing is read: a design does not reproduce the group-dispersion run's committed counts, so the generator, the fit or the environment drifted. Find the drift before any rerun; a mismatch is diagnosed, never waived.",
+  "unbalanced_excess_remains": "With balanced groups the excess is the in-sample fit's; with unequal groups something else remains under draws within group. The documentation states that the guess is incomplete, with the unbalanced designs that failed on the independent basis and how much of the excess it removed; open item 17 stays open, narrowed to what the independent basis leaves where the groups are unequal. The readings hold for simulated Gaussian noise at 658 features, one scale applied to every feature of one group, three stages and no covariates, and every unit is a null unit, so no arm's power was read. The independent basis needs a second sample of the population, which no cohort has: it locates the excess and repairs nothing. The decision rule was written after a pre-check that saw rejection rates. No verdict changes what `motco analyze` or the harness runs."
+ },
+ "counts": [
+  {
+   "column": "n200",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 23,
+      "rate": 0.046
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 24,
+      "rate": 0.048
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 22,
+      "rate": 0.044
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 23,
+      "rate": 0.046
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 23,
+      "rate": 0.046
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 19,
+      "rate": 0.038
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 22,
+      "rate": 0.044
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 34,
+      "rate": 0.068
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 23,
+      "rate": 0.046
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 19,
+      "rate": 0.038
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 36,
+      "rate": 0.072
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 22,
+      "rate": 0.044
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 2,
+      "rate": 0.004
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 6,
+      "rate": 0.012
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 3,
+      "rate": 0.006
+     }
+    }
+   },
+   "design": "n200",
+   "family": "control",
+   "profile": "core",
+   "scale": null,
+   "share": 0.5
+  },
+  {
+   "column": "n200",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 25,
+      "rate": 0.05
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 27,
+      "rate": 0.054
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 27,
+      "rate": 0.054
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 25,
+      "rate": 0.05
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 26,
+      "rate": 0.052
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 25,
+      "rate": 0.05
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 28,
+      "rate": 0.056
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 27,
+      "rate": 0.054
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 30,
+      "rate": 0.06
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 31,
+      "rate": 0.062
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 27,
+      "rate": 0.054
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 30,
+      "rate": 0.06
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 1,
+      "rate": 0.002
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 5,
+      "rate": 0.01
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 2,
+      "rate": 0.004
+     }
+    }
+   },
+   "design": "n200_r0.8",
+   "family": "control",
+   "profile": "core",
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "column": "n500",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 24,
+      "rate": 0.048
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 27,
+      "rate": 0.054
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 19,
+      "rate": 0.038
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 21,
+      "rate": 0.042
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 29,
+      "rate": 0.058
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 21,
+      "rate": 0.042
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 23,
+      "rate": 0.046
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 19,
+      "rate": 0.038
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 23,
+      "rate": 0.046
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 23,
+      "rate": 0.046
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 17,
+      "rate": 0.034
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 23,
+      "rate": 0.046
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 4,
+      "rate": 0.008
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 2,
+      "rate": 0.004
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 4,
+      "rate": 0.008
+     }
+    }
+   },
+   "design": "n500_r0.8",
+   "family": "control",
+   "profile": "columns",
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "column": "n200_delta0.5",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 28,
+      "rate": 0.056
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 23,
+      "rate": 0.046
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 21,
+      "rate": 0.042
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 21,
+      "rate": 0.042
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 26,
+      "rate": 0.052
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 19,
+      "rate": 0.038
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 28,
+      "rate": 0.056
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 21,
+      "rate": 0.042
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 21,
+      "rate": 0.042
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 26,
+      "rate": 0.052
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 19,
+      "rate": 0.038
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 20,
+      "rate": 0.04
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 39,
+      "rate": 0.078
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 30,
+      "rate": 0.06
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 47,
+      "rate": 0.094
+     }
+    }
+   },
+   "design": "n200_delta0.5_r0.8",
+   "family": "control",
+   "profile": "columns",
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "column": "band_n320",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 40,
+      "rate": 0.08
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 20,
+      "rate": 0.04
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 20,
+      "rate": 0.04
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 42,
+      "rate": 0.084
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 13,
+      "rate": 0.026
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 19,
+      "rate": 0.038
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 37,
+      "rate": 0.074
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 24,
+      "rate": 0.048
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 30,
+      "rate": 0.06
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 34,
+      "rate": 0.068
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 23,
+      "rate": 0.046
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 26,
+      "rate": 0.052
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 51,
+      "rate": 0.102
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 24,
+      "rate": 0.048
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 35,
+      "rate": 0.07
+     }
+    }
+   },
+   "design": "band_n320_r0.8",
+   "family": "control",
+   "profile": "columns",
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "column": "n200",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 24,
+      "rate": 0.048
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 24,
+      "rate": 0.048
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 27,
+      "rate": 0.054
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 19,
+      "rate": 0.038
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 26,
+      "rate": 0.052
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 24,
+      "rate": 0.048
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 27,
+      "rate": 0.054
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 86,
+      "rate": 0.172
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 26,
+      "rate": 0.052
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 25,
+      "rate": 0.05
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 80,
+      "rate": 0.16
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 22,
+      "rate": 0.044
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 5,
+      "rate": 0.01
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 5,
+      "rate": 0.01
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 0,
+      "rate": 0.0
+     }
+    }
+   },
+   "design": "n200_r0.5_s1.25",
+   "family": "balanced",
+   "profile": "core",
+   "scale": 1.25,
+   "share": 0.5
+  },
+  {
+   "column": "n200",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 26,
+      "rate": 0.052
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 30,
+      "rate": 0.06
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 17,
+      "rate": 0.034
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 26,
+      "rate": 0.052
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 28,
+      "rate": 0.056
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 18,
+      "rate": 0.036
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 24,
+      "rate": 0.048
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 219,
+      "rate": 0.438
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 30,
+      "rate": 0.06
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 24,
+      "rate": 0.048
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 215,
+      "rate": 0.43
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 27,
+      "rate": 0.054
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 5,
+      "rate": 0.01
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 5,
+      "rate": 0.01
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 2,
+      "rate": 0.004
+     }
+    }
+   },
+   "design": "n200_r0.5_s1.5",
+   "family": "balanced",
+   "profile": "core",
+   "scale": 1.5,
+   "share": 0.5
+  },
+  {
+   "column": "n200",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 31,
+      "rate": 0.062
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 39,
+      "rate": 0.078
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 24,
+      "rate": 0.048
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 33,
+      "rate": 0.066
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 34,
+      "rate": 0.068
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 22,
+      "rate": 0.044
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 27,
+      "rate": 0.054
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 332,
+      "rate": 0.664
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 27,
+      "rate": 0.054
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 29,
+      "rate": 0.058
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 319,
+      "rate": 0.638
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 28,
+      "rate": 0.056
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 7,
+      "rate": 0.014
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 20,
+      "rate": 0.04
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 14,
+      "rate": 0.028
+     }
+    }
+   },
+   "design": "n200_r0.5_s2",
+   "family": "balanced",
+   "profile": "core",
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "n80",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 37,
+      "rate": 0.074
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 21,
+      "rate": 0.042
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 22,
+      "rate": 0.044
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 33,
+      "rate": 0.066
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 17,
+      "rate": 0.034
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 20,
+      "rate": 0.04
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 27,
+      "rate": 0.054
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 334,
+      "rate": 0.668
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 15,
+      "rate": 0.03
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 30,
+      "rate": 0.06
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 298,
+      "rate": 0.596
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 12,
+      "rate": 0.024
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 22,
+      "rate": 0.044
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 6,
+      "rate": 0.012
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 12,
+      "rate": 0.024
+     }
+    }
+   },
+   "design": "n80_r0.5_s2",
+   "family": "balanced",
+   "profile": "columns",
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "n500",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 24,
+      "rate": 0.048
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 22,
+      "rate": 0.044
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 29,
+      "rate": 0.058
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 24,
+      "rate": 0.048
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 21,
+      "rate": 0.042
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 28,
+      "rate": 0.056
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 29,
+      "rate": 0.058
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 295,
+      "rate": 0.59
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 28,
+      "rate": 0.056
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 28,
+      "rate": 0.056
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 291,
+      "rate": 0.582
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 28,
+      "rate": 0.056
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 6,
+      "rate": 0.012
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 8,
+      "rate": 0.016
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 6,
+      "rate": 0.012
+     }
+    }
+   },
+   "design": "n500_r0.5_s2",
+   "family": "balanced",
+   "profile": "columns",
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "n200_delta0.5",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 30,
+      "rate": 0.06
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 33,
+      "rate": 0.066
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 22,
+      "rate": 0.044
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 30,
+      "rate": 0.06
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 23,
+      "rate": 0.046
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 20,
+      "rate": 0.04
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 46,
+      "rate": 0.092
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 287,
+      "rate": 0.574
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 15,
+      "rate": 0.03
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 43,
+      "rate": 0.086
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 277,
+      "rate": 0.554
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 13,
+      "rate": 0.026
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 36,
+      "rate": 0.072
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 15,
+      "rate": 0.03
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 33,
+      "rate": 0.066
+     }
+    }
+   },
+   "design": "n200_delta0.5_r0.5_s2",
+   "family": "balanced",
+   "profile": "columns",
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "band_n320",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 43,
+      "rate": 0.086
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 76,
+      "rate": 0.152
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 23,
+      "rate": 0.046
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 49,
+      "rate": 0.098
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 14,
+      "rate": 0.028
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 26,
+      "rate": 0.052
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 229,
+      "rate": 0.458
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 498,
+      "rate": 0.996
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 120,
+      "rate": 0.24
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 233,
+      "rate": 0.466
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 497,
+      "rate": 0.994
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 113,
+      "rate": 0.226
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 198,
+      "rate": 0.396
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 139,
+      "rate": 0.278
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 100,
+      "rate": 0.2
+     }
+    }
+   },
+   "design": "band_n320_r0.5_s2",
+   "family": "balanced",
+   "profile": "columns",
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "n200",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 63,
+      "rate": 0.126
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 61,
+      "rate": 0.122
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 72,
+      "rate": 0.144
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 28,
+      "rate": 0.056
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 31,
+      "rate": 0.062
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 24,
+      "rate": 0.048
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 56,
+      "rate": 0.112
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 249,
+      "rate": 0.498
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 70,
+      "rate": 0.14
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 22,
+      "rate": 0.044
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 173,
+      "rate": 0.346
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 25,
+      "rate": 0.05
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 3,
+      "rate": 0.006
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 7,
+      "rate": 0.014
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 4,
+      "rate": 0.008
+     }
+    }
+   },
+   "design": "n200_r0.8_s1.5",
+   "family": "unbalanced",
+   "profile": "core",
+   "scale": 1.5,
+   "share": 0.8
+  },
+  {
+   "column": "n200",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 103,
+      "rate": 0.206
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 90,
+      "rate": 0.18
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 137,
+      "rate": 0.274
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 32,
+      "rate": 0.064
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 22,
+      "rate": 0.044
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 34,
+      "rate": 0.068
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 94,
+      "rate": 0.188
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 412,
+      "rate": 0.824
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 118,
+      "rate": 0.236
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 22,
+      "rate": 0.044
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 288,
+      "rate": 0.576
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 10,
+      "rate": 0.02
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 13,
+      "rate": 0.026
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 13,
+      "rate": 0.026
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 16,
+      "rate": 0.032
+     }
+    }
+   },
+   "design": "n200_r0.8_s2",
+   "family": "unbalanced",
+   "profile": "core",
+   "scale": 2.0,
+   "share": 0.8
+  },
+  {
+   "column": "n200",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 1,
+      "rate": 0.002
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 5,
+      "rate": 0.01
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 5,
+      "rate": 0.01
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 27,
+      "rate": 0.054
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 23,
+      "rate": 0.046
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 13,
+      "rate": 0.026
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 6,
+      "rate": 0.012
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 66,
+      "rate": 0.132
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 5,
+      "rate": 0.01
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 21,
+      "rate": 0.042
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 137,
+      "rate": 0.274
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 16,
+      "rate": 0.032
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 3,
+      "rate": 0.006
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 7,
+      "rate": 0.014
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 4,
+      "rate": 0.008
+     }
+    }
+   },
+   "design": "n200_r0.2_s1.5",
+   "family": "unbalanced",
+   "profile": "core",
+   "scale": 1.5,
+   "share": 0.2
+  },
+  {
+   "column": "n200",
+   "counts": {
+    "independent_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 3,
+      "rate": 0.006
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 0,
+      "rate": 0.0
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 0,
+      "rate": 0.0
+     }
+    },
+    "independent_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 20,
+      "rate": 0.04
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 27,
+      "rate": 0.054
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 25,
+      "rate": 0.05
+     }
+    },
+    "own_unrestricted": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 2,
+      "rate": 0.004
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 109,
+      "rate": 0.218
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 0,
+      "rate": 0.0
+     }
+    },
+    "own_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 21,
+      "rate": 0.042
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 223,
+      "rate": 0.446
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 30,
+      "rate": 0.06
+     }
+    },
+    "refit_within": {
+     "angle": {
+      "n_available": 500,
+      "n_rejected": 14,
+      "rate": 0.028
+     },
+     "delta": {
+      "n_available": 500,
+      "n_rejected": 11,
+      "rate": 0.022
+     },
+     "shape": {
+      "n_available": 500,
+      "n_rejected": 21,
+      "rate": 0.042
+     }
+    }
+   },
+   "design": "n200_r0.2_s2",
+   "family": "unbalanced",
+   "profile": "core",
+   "scale": 2.0,
+   "share": 0.2
+  }
+ ],
+ "criteria": {
+  "size": {
+   "balanced": {
+    "allowed_exceedances": 2,
+    "ceiling_at_median": 0.08,
+    "holds": false,
+    "m": 21,
+    "m_expected": 21,
+    "median_n_available": 500,
+    "n_above_ceiling": 1,
+    "n_unavailable": 0,
+    "observations": [
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.5_s1.25",
+      "n_available": 500,
+      "n_rejected": 26,
+      "profile": "core",
+      "rate": 0.052,
+      "scale": 1.25,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.5_s1.25",
+      "n_available": 500,
+      "n_rejected": 19,
+      "profile": "core",
+      "rate": 0.038,
+      "scale": 1.25,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.5_s1.25",
+      "n_available": 500,
+      "n_rejected": 24,
+      "profile": "core",
+      "rate": 0.048,
+      "scale": 1.25,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.5_s1.5",
+      "n_available": 500,
+      "n_rejected": 28,
+      "profile": "core",
+      "rate": 0.056,
+      "scale": 1.5,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.5_s1.5",
+      "n_available": 500,
+      "n_rejected": 26,
+      "profile": "core",
+      "rate": 0.052,
+      "scale": 1.5,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.5_s1.5",
+      "n_available": 500,
+      "n_rejected": 18,
+      "profile": "core",
+      "rate": 0.036,
+      "scale": 1.5,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 34,
+      "profile": "core",
+      "rate": 0.068,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 33,
+      "profile": "core",
+      "rate": 0.066,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 22,
+      "profile": "core",
+      "rate": 0.044,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n80",
+      "design": "n80_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 17,
+      "profile": "columns",
+      "rate": 0.034,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n80",
+      "design": "n80_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 33,
+      "profile": "columns",
+      "rate": 0.066,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n80",
+      "design": "n80_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 20,
+      "profile": "columns",
+      "rate": 0.04,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n500",
+      "design": "n500_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 21,
+      "profile": "columns",
+      "rate": 0.042,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n500",
+      "design": "n500_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 24,
+      "profile": "columns",
+      "rate": 0.048,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n500",
+      "design": "n500_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 28,
+      "profile": "columns",
+      "rate": 0.056,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n200_delta0.5",
+      "design": "n200_delta0.5_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 23,
+      "profile": "columns",
+      "rate": 0.046,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n200_delta0.5",
+      "design": "n200_delta0.5_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 30,
+      "profile": "columns",
+      "rate": 0.06,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "n200_delta0.5",
+      "design": "n200_delta0.5_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 20,
+      "profile": "columns",
+      "rate": 0.04,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "band_n320",
+      "design": "band_n320_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 14,
+      "profile": "columns",
+      "rate": 0.028,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "band_n320",
+      "design": "band_n320_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 49,
+      "profile": "columns",
+      "rate": 0.098,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "above_ceiling"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.08,
+      "cell": "anchor",
+      "column": "band_n320",
+      "design": "band_n320_r0.5_s2",
+      "n_available": 500,
+      "n_rejected": 26,
+      "profile": "columns",
+      "rate": 0.052,
+      "scale": 2.0,
+      "share": 0.5,
+      "status": "holds"
+     }
+    ],
+    "observed_exceedances": 1,
+    "p_exceed": 0.03026031344561755,
+    "rule": "count_and_ceiling"
+   },
+   "control": {
+    "allowed_exceedances": 2,
+    "ceiling_at_median": 0.078,
+    "holds": false,
+    "m": 15,
+    "m_expected": 15,
+    "median_n_available": 500,
+    "n_above_ceiling": 1,
+    "n_unavailable": 0,
+    "observations": [
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200",
+      "n_available": 500,
+      "n_rejected": 23,
+      "profile": "core",
+      "rate": 0.046,
+      "scale": null,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200",
+      "n_available": 500,
+      "n_rejected": 23,
+      "profile": "core",
+      "rate": 0.046,
+      "scale": null,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200",
+      "n_available": 500,
+      "n_rejected": 19,
+      "profile": "core",
+      "rate": 0.038,
+      "scale": null,
+      "share": 0.5,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.8",
+      "n_available": 500,
+      "n_rejected": 26,
+      "profile": "core",
+      "rate": 0.052,
+      "scale": null,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.8",
+      "n_available": 500,
+      "n_rejected": 25,
+      "profile": "core",
+      "rate": 0.05,
+      "scale": null,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.8",
+      "n_available": 500,
+      "n_rejected": 25,
+      "profile": "core",
+      "rate": 0.05,
+      "scale": null,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n500",
+      "design": "n500_r0.8",
+      "n_available": 500,
+      "n_rejected": 29,
+      "profile": "columns",
+      "rate": 0.058,
+      "scale": null,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n500",
+      "design": "n500_r0.8",
+      "n_available": 500,
+      "n_rejected": 21,
+      "profile": "columns",
+      "rate": 0.042,
+      "scale": null,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n500",
+      "design": "n500_r0.8",
+      "n_available": 500,
+      "n_rejected": 21,
+      "profile": "columns",
+      "rate": 0.042,
+      "scale": null,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200_delta0.5",
+      "design": "n200_delta0.5_r0.8",
+      "n_available": 500,
+      "n_rejected": 26,
+      "profile": "columns",
+      "rate": 0.052,
+      "scale": null,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200_delta0.5",
+      "design": "n200_delta0.5_r0.8",
+      "n_available": 500,
+      "n_rejected": 21,
+      "profile": "columns",
+      "rate": 0.042,
+      "scale": null,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200_delta0.5",
+      "design": "n200_delta0.5_r0.8",
+      "n_available": 500,
+      "n_rejected": 19,
+      "profile": "columns",
+      "rate": 0.038,
+      "scale": null,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "band_n320",
+      "design": "band_n320_r0.8",
+      "n_available": 500,
+      "n_rejected": 13,
+      "profile": "columns",
+      "rate": 0.026,
+      "scale": null,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "band_n320",
+      "design": "band_n320_r0.8",
+      "n_available": 500,
+      "n_rejected": 42,
+      "profile": "columns",
+      "rate": 0.084,
+      "scale": null,
+      "share": 0.8,
+      "status": "above_ceiling"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "band_n320",
+      "design": "band_n320_r0.8",
+      "n_available": 500,
+      "n_rejected": 19,
+      "profile": "columns",
+      "rate": 0.038,
+      "scale": null,
+      "share": 0.8,
+      "status": "holds"
+     }
+    ],
+    "observed_exceedances": 1,
+    "p_exceed": 0.03026031344561755,
+    "rule": "count_and_ceiling"
+   },
+   "unbalanced": {
+    "allowed_exceedances": 1,
+    "ceiling_at_median": 0.078,
+    "holds": true,
+    "m": 12,
+    "m_expected": 12,
+    "median_n_available": 500,
+    "n_above_ceiling": 0,
+    "n_unavailable": 0,
+    "observations": [
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.8_s1.5",
+      "n_available": 500,
+      "n_rejected": 31,
+      "profile": "core",
+      "rate": 0.062,
+      "scale": 1.5,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.8_s1.5",
+      "n_available": 500,
+      "n_rejected": 28,
+      "profile": "core",
+      "rate": 0.056,
+      "scale": 1.5,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.8_s1.5",
+      "n_available": 500,
+      "n_rejected": 24,
+      "profile": "core",
+      "rate": 0.048,
+      "scale": 1.5,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.8_s2",
+      "n_available": 500,
+      "n_rejected": 22,
+      "profile": "core",
+      "rate": 0.044,
+      "scale": 2.0,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.8_s2",
+      "n_available": 500,
+      "n_rejected": 32,
+      "profile": "core",
+      "rate": 0.064,
+      "scale": 2.0,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.8_s2",
+      "n_available": 500,
+      "n_rejected": 34,
+      "profile": "core",
+      "rate": 0.068,
+      "scale": 2.0,
+      "share": 0.8,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.2_s1.5",
+      "n_available": 500,
+      "n_rejected": 23,
+      "profile": "core",
+      "rate": 0.046,
+      "scale": 1.5,
+      "share": 0.2,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.2_s1.5",
+      "n_available": 500,
+      "n_rejected": 27,
+      "profile": "core",
+      "rate": 0.054,
+      "scale": 1.5,
+      "share": 0.2,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.2_s1.5",
+      "n_available": 500,
+      "n_rejected": 13,
+      "profile": "core",
+      "rate": 0.026,
+      "scale": 1.5,
+      "share": 0.2,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_delta",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.2_s2",
+      "n_available": 500,
+      "n_rejected": 27,
+      "profile": "core",
+      "rate": 0.054,
+      "scale": 2.0,
+      "share": 0.2,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_angle",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.2_s2",
+      "n_available": 500,
+      "n_rejected": 20,
+      "profile": "core",
+      "rate": 0.04,
+      "scale": 2.0,
+      "share": 0.2,
+      "status": "holds"
+     },
+     {
+      "arm": "independent_within_shape",
+      "bound": 0.06949358868961793,
+      "ceiling": 0.078,
+      "cell": "anchor",
+      "column": "n200",
+      "design": "n200_r0.2_s2",
+      "n_available": 500,
+      "n_rejected": 25,
+      "profile": "core",
+      "rate": 0.05,
+      "scale": 2.0,
+      "share": 0.2,
+      "status": "holds"
+     }
+    ],
+    "observed_exceedances": 0,
+    "p_exceed": 0.03026031344561755,
+    "rule": "count_and_ceiling"
+   }
+  }
+ },
+ "diagnosis": {
+  "independent_failed": 0,
+  "independent_failed_by_design": {},
+  "own_completed": 8000,
+  "own_failed": 0,
+  "own_failed_by_design": {},
+  "refit_failed": 0,
+  "refit_failed_by_design": {},
+  "refit_inconsistent": 0,
+  "refit_inconsistent_by_design": {}
+ },
+ "failed_units": 0,
+ "failing": {
+  "balanced": [
+   {
+    "arm": "independent_within_angle",
+    "cell": "anchor",
+    "column": "band_n320",
+    "design": "band_n320_r0.5_s2",
+    "n_available": 500,
+    "n_rejected": 49,
+    "profile": "columns",
+    "rate": 0.098,
+    "scale": 2.0,
+    "share": 0.5,
+    "status": "above_ceiling"
+   }
+  ],
+  "control": [
+   {
+    "arm": "independent_within_angle",
+    "cell": "anchor",
+    "column": "band_n320",
+    "design": "band_n320_r0.8",
+    "n_available": 500,
+    "n_rejected": 42,
+    "profile": "columns",
+    "rate": 0.084,
+    "scale": null,
+    "share": 0.8,
+    "status": "above_ceiling"
+   }
+  ]
+ },
+ "failures_by_cell": {},
+ "families": {
+  "balanced": {
+   "allowed_exceedances": 2,
+   "ceiling_at_median": 0.08,
+   "holds": false,
+   "m": 21,
+   "m_expected": 21,
+   "median_n_available": 500,
+   "n_above_ceiling": 1,
+   "n_unavailable": 0,
+   "observed_exceedances": 1
+  },
+  "control": {
+   "allowed_exceedances": 2,
+   "ceiling_at_median": 0.078,
+   "holds": false,
+   "m": 15,
+   "m_expected": 15,
+   "median_n_available": 500,
+   "n_above_ceiling": 1,
+   "n_unavailable": 0,
+   "observed_exceedances": 1
+  },
+  "unbalanced": {
+   "allowed_exceedances": 1,
+   "ceiling_at_median": 0.078,
+   "holds": true,
+   "m": 12,
+   "m_expected": 12,
+   "median_n_available": 500,
+   "n_above_ceiling": 0,
+   "n_unavailable": 0,
+   "observed_exceedances": 0
+  }
+ },
+ "fit": [
+  {
+   "auroc_median": 1.0,
+   "column": "n200",
+   "completed": 500.0,
+   "design": "n200",
+   "family": "control",
+   "profile": "core",
+   "rank_median": 2.0,
+   "rank_q10": 2.0,
+   "rank_q90": 2.0,
+   "scale": null,
+   "share": 0.5
+  },
+  {
+   "auroc_median": 1.0,
+   "column": "n200",
+   "completed": 500.0,
+   "design": "n200_r0.8",
+   "family": "control",
+   "profile": "core",
+   "rank_median": 2.0,
+   "rank_q10": 2.0,
+   "rank_q90": 2.0,
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "auroc_median": 1.0,
+   "column": "n500",
+   "completed": 500.0,
+   "design": "n500_r0.8",
+   "family": "control",
+   "profile": "columns",
+   "rank_median": 2.0,
+   "rank_q10": 2.0,
+   "rank_q90": 2.0,
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "auroc_median": 1.0,
+   "column": "n200_delta0.5",
+   "completed": 500.0,
+   "design": "n200_delta0.5_r0.8",
+   "family": "control",
+   "profile": "columns",
+   "rank_median": 3.0,
+   "rank_q10": 3.0,
+   "rank_q90": 3.0,
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "auroc_median": 0.66355,
+   "column": "band_n320",
+   "completed": 500.0,
+   "design": "band_n320_r0.8",
+   "family": "control",
+   "profile": "columns",
+   "rank_median": 10.0,
+   "rank_q10": 5.0,
+   "rank_q90": 19.0,
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "auroc_median": 1.0,
+   "column": "n200",
+   "completed": 500.0,
+   "design": "n200_r0.5_s1.25",
+   "family": "balanced",
+   "profile": "core",
+   "rank_median": 2.0,
+   "rank_q10": 2.0,
+   "rank_q90": 2.0,
+   "scale": 1.25,
+   "share": 0.5
+  },
+  {
+   "auroc_median": 1.0,
+   "column": "n200",
+   "completed": 500.0,
+   "design": "n200_r0.5_s1.5",
+   "family": "balanced",
+   "profile": "core",
+   "rank_median": 2.0,
+   "rank_q10": 2.0,
+   "rank_q90": 2.0,
+   "scale": 1.5,
+   "share": 0.5
+  },
+  {
+   "auroc_median": 1.0,
+   "column": "n200",
+   "completed": 500.0,
+   "design": "n200_r0.5_s2",
+   "family": "balanced",
+   "profile": "core",
+   "rank_median": 2.0,
+   "rank_q10": 2.0,
+   "rank_q90": 3.0,
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "auroc_median": 1.0,
+   "column": "n80",
+   "completed": 500.0,
+   "design": "n80_r0.5_s2",
+   "family": "balanced",
+   "profile": "columns",
+   "rank_median": 2.0,
+   "rank_q10": 2.0,
+   "rank_q90": 3.0,
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "auroc_median": 1.0,
+   "column": "n500",
+   "completed": 500.0,
+   "design": "n500_r0.5_s2",
+   "family": "balanced",
+   "profile": "columns",
+   "rank_median": 2.0,
+   "rank_q10": 2.0,
+   "rank_q90": 2.0,
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "auroc_median": 0.999941,
+   "column": "n200_delta0.5",
+   "completed": 500.0,
+   "design": "n200_delta0.5_r0.5_s2",
+   "family": "balanced",
+   "profile": "columns",
+   "rank_median": 5.0,
+   "rank_q10": 4.0,
+   "rank_q90": 6.0,
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "auroc_median": 0.580572,
+   "column": "band_n320",
+   "completed": 500.0,
+   "design": "band_n320_r0.5_s2",
+   "family": "balanced",
+   "profile": "columns",
+   "rank_median": 9.0,
+   "rank_q10": 2.0,
+   "rank_q90": 19.0,
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "auroc_median": 1.0,
+   "column": "n200",
+   "completed": 500.0,
+   "design": "n200_r0.8_s1.5",
+   "family": "unbalanced",
+   "profile": "core",
+   "rank_median": 2.0,
+   "rank_q10": 2.0,
+   "rank_q90": 2.0,
+   "scale": 1.5,
+   "share": 0.8
+  },
+  {
+   "auroc_median": 1.0,
+   "column": "n200",
+   "completed": 500.0,
+   "design": "n200_r0.8_s2",
+   "family": "unbalanced",
+   "profile": "core",
+   "rank_median": 2.0,
+   "rank_q10": 2.0,
+   "rank_q90": 3.0,
+   "scale": 2.0,
+   "share": 0.8
+  },
+  {
+   "auroc_median": 1.0,
+   "column": "n200",
+   "completed": 500.0,
+   "design": "n200_r0.2_s1.5",
+   "family": "unbalanced",
+   "profile": "core",
+   "rank_median": 2.0,
+   "rank_q10": 2.0,
+   "rank_q90": 2.0,
+   "scale": 1.5,
+   "share": 0.2
+  },
+  {
+   "auroc_median": 1.0,
+   "column": "n200",
+   "completed": 500.0,
+   "design": "n200_r0.2_s2",
+   "family": "unbalanced",
+   "profile": "core",
+   "rank_median": 2.0,
+   "rank_q10": 2.0,
+   "rank_q90": 3.0,
+   "scale": 2.0,
+   "share": 0.2
+  }
+ ],
+ "in_sample": {
+  "arms": [
+   "within_group_delta",
+   "within_group_angle",
+   "within_group_shape"
+  ],
+  "failing": {
+   "balanced": [
+    {
+     "arm": "within_group_delta",
+     "cell": "anchor",
+     "column": "n200",
+     "design": "n200_r0.5_s1.25",
+     "n_available": 500,
+     "n_rejected": 80,
+     "profile": "core",
+     "rate": 0.16,
+     "scale": 1.25,
+     "share": 0.5,
+     "status": "above_ceiling"
+    },
+    {
+     "arm": "within_group_delta",
+     "cell": "anchor",
+     "column": "n200",
+     "design": "n200_r0.5_s1.5",
+     "n_available": 500,
+     "n_rejected": 215,
+     "profile": "core",
+     "rate": 0.43,
+     "scale": 1.5,
+     "share": 0.5,
+     "status": "above_ceiling"
+    },
+    {
+     "arm": "within_group_delta",
+     "cell": "anchor",
+     "column": "n200",
+     "design": "n200_r0.5_s2",
+     "n_available": 500,
+     "n_rejected": 319,
+     "profile": "core",
+     "rate": 0.638,
+     "scale": 2.0,
+     "share": 0.5,
+     "status": "above_ceiling"
+    },
+    {
+     "arm": "within_group_delta",
+     "cell": "anchor",
+     "column": "n80",
+     "design": "n80_r0.5_s2",
+     "n_available": 500,
+     "n_rejected": 298,
+     "profile": "columns",
+     "rate": 0.596,
+     "scale": 2.0,
+     "share": 0.5,
+     "status": "above_ceiling"
+    },
+    {
+     "arm": "within_group_delta",
+     "cell": "anchor",
+     "column": "n500",
+     "design": "n500_r0.5_s2",
+     "n_available": 500,
+     "n_rejected": 291,
+     "profile": "columns",
+     "rate": 0.582,
+     "scale": 2.0,
+     "share": 0.5,
+     "status": "above_ceiling"
+    },
+    {
+     "arm": "within_group_delta",
+     "cell": "anchor",
+     "column": "n200_delta0.5",
+     "design": "n200_delta0.5_r0.5_s2",
+     "n_available": 500,
+     "n_rejected": 277,
+     "profile": "columns",
+     "rate": 0.554,
+     "scale": 2.0,
+     "share": 0.5,
+     "status": "above_ceiling"
+    },
+    {
+     "arm": "within_group_angle",
+     "cell": "anchor",
+     "column": "n200_delta0.5",
+     "design": "n200_delta0.5_r0.5_s2",
+     "n_available": 500,
+     "n_rejected": 43,
+     "profile": "columns",
+     "rate": 0.086,
+     "scale": 2.0,
+     "share": 0.5,
+     "status": "above_ceiling"
+    },
+    {
+     "arm": "within_group_delta",
+     "cell": "anchor",
+     "column": "band_n320",
+     "design": "band_n320_r0.5_s2",
+     "n_available": 500,
+     "n_rejected": 497,
+     "profile": "columns",
+     "rate": 0.994,
+     "scale": 2.0,
+     "share": 0.5,
+     "status": "above_ceiling"
+    },
+    {
+     "arm": "within_group_angle",
+     "cell": "anchor",
+     "column": "band_n320",
+     "design": "band_n320_r0.5_s2",
+     "n_available": 500,
+     "n_rejected": 233,
+     "profile": "columns",
+     "rate": 0.466,
+     "scale": 2.0,
+     "share": 0.5,
+     "status": "above_ceiling"
+    },
+    {
+     "arm": "within_group_shape",
+     "cell": "anchor",
+     "column": "band_n320",
+     "design": "band_n320_r0.5_s2",
+     "n_available": 500,
+     "n_rejected": 113,
+     "profile": "columns",
+     "rate": 0.226,
+     "scale": 2.0,
+     "share": 0.5,
+     "status": "above_ceiling"
+    }
+   ],
+   "unbalanced": [
+    {
+     "arm": "within_group_delta",
+     "cell": "anchor",
+     "column": "n200",
+     "design": "n200_r0.8_s1.5",
+     "n_available": 500,
+     "n_rejected": 173,
+     "profile": "core",
+     "rate": 0.346,
+     "scale": 1.5,
+     "share": 0.8,
+     "status": "above_ceiling"
+    },
+    {
+     "arm": "within_group_delta",
+     "cell": "anchor",
+     "column": "n200",
+     "design": "n200_r0.8_s2",
+     "n_available": 500,
+     "n_rejected": 288,
+     "profile": "core",
+     "rate": 0.576,
+     "scale": 2.0,
+     "share": 0.8,
+     "status": "above_ceiling"
+    },
+    {
+     "arm": "within_group_delta",
+     "cell": "anchor",
+     "column": "n200",
+     "design": "n200_r0.2_s1.5",
+     "n_available": 500,
+     "n_rejected": 137,
+     "profile": "core",
+     "rate": 0.274,
+     "scale": 1.5,
+     "share": 0.2,
+     "status": "above_ceiling"
+    },
+    {
+     "arm": "within_group_delta",
+     "cell": "anchor",
+     "column": "n200",
+     "design": "n200_r0.2_s2",
+     "n_available": 500,
+     "n_rejected": 223,
+     "profile": "core",
+     "rate": 0.446,
+     "scale": 2.0,
+     "share": 0.2,
+     "status": "above_ceiling"
+    }
+   ]
+  },
+  "families": {
+   "balanced": {
+    "allowed_exceedances": 2,
+    "ceiling_at_median": 0.08,
+    "holds": false,
+    "label": {
+     "above_ceiling": [
+      {
+       "arm": "within_group_delta",
+       "design": "n200_r0.5_s1.25",
+       "rate": 0.16
+      },
+      {
+       "arm": "within_group_delta",
+       "design": "n200_r0.5_s1.5",
+       "rate": 0.43
+      },
+      {
+       "arm": "within_group_delta",
+       "design": "n200_r0.5_s2",
+       "rate": 0.638
+      },
+      {
+       "arm": "within_group_delta",
+       "design": "n80_r0.5_s2",
+       "rate": 0.596
+      },
+      {
+       "arm": "within_group_delta",
+       "design": "n500_r0.5_s2",
+       "rate": 0.582
+      },
+      {
+       "arm": "within_group_delta",
+       "design": "n200_delta0.5_r0.5_s2",
+       "rate": 0.554
+      },
+      {
+       "arm": "within_group_angle",
+       "design": "n200_delta0.5_r0.5_s2",
+       "rate": 0.086
+      },
+      {
+       "arm": "within_group_delta",
+       "design": "band_n320_r0.5_s2",
+       "rate": 0.994
+      },
+      {
+       "arm": "within_group_angle",
+       "design": "band_n320_r0.5_s2",
+       "rate": 0.466
+      },
+      {
+       "arm": "within_group_shape",
+       "design": "band_n320_r0.5_s2",
+       "rate": 0.226
+      }
+     ],
+     "allowed_exceedances": 2,
+     "label": "exceeds",
+     "m": 21,
+     "n_above_ceiling": 10,
+     "n_unavailable": 0,
+     "observed_exceedances": 10
+    },
+    "m": 21,
+    "m_expected": 21,
+    "median_n_available": 500,
+    "n_above_ceiling": 10,
+    "n_unavailable": 0,
+    "observed_exceedances": 10
+   },
+   "control": {
+    "allowed_exceedances": 2,
+    "ceiling_at_median": 0.078,
+    "holds": true,
+    "label": {
+     "above_ceiling": [],
+     "allowed_exceedances": 2,
+     "label": "holds",
+     "m": 15,
+     "n_above_ceiling": 0,
+     "n_unavailable": 0,
+     "observed_exceedances": 1
+    },
+    "m": 15,
+    "m_expected": 15,
+    "median_n_available": 500,
+    "n_above_ceiling": 0,
+    "n_unavailable": 0,
+    "observed_exceedances": 1
+   },
+   "unbalanced": {
+    "allowed_exceedances": 1,
+    "ceiling_at_median": 0.078,
+    "holds": false,
+    "label": {
+     "above_ceiling": [
+      {
+       "arm": "within_group_delta",
+       "design": "n200_r0.8_s1.5",
+       "rate": 0.346
+      },
+      {
+       "arm": "within_group_delta",
+       "design": "n200_r0.8_s2",
+       "rate": 0.576
+      },
+      {
+       "arm": "within_group_delta",
+       "design": "n200_r0.2_s1.5",
+       "rate": 0.274
+      },
+      {
+       "arm": "within_group_delta",
+       "design": "n200_r0.2_s2",
+       "rate": 0.446
+      }
+     ],
+     "allowed_exceedances": 1,
+     "label": "exceeds",
+     "m": 12,
+     "n_above_ceiling": 4,
+     "n_unavailable": 0,
+     "observed_exceedances": 4
+    },
+    "m": 12,
+    "m_expected": 12,
+    "median_n_available": 500,
+    "n_above_ceiling": 4,
+    "n_unavailable": 0,
+    "observed_exceedances": 4
+   }
+  },
+  "rule": "p < alpha"
+ },
+ "judged_arms": [
+  "independent_within_delta",
+  "independent_within_angle",
+  "independent_within_shape"
+ ],
+ "judged_statistics": [
+  "delta",
+  "angle",
+  "shape"
+ ],
+ "parent": {
+  "dir": "results/group-dispersion-2026-11-24",
+  "files": {
+   "results/group-dispersion-2026-11-24/columns/cell_table.csv": "ba54bddd1563b70069e074d02fbfb66ad5f7597db748c00eb62237f06f50af86",
+   "results/group-dispersion-2026-11-24/columns/rate_table.csv": "8846037ce6ea0f8e91bfed93e6125a628aa4a01a5b1a04acac6a60a4ae3c660a",
+   "results/group-dispersion-2026-11-24/columns/settings.json": "098763cc2a4890d6f263a94296840defdbe33905e5d7b2eb5e68b066d79b9730",
+   "results/group-dispersion-2026-11-24/columns/within_group_table.csv": "9ffd920f8bb0f4df49642ce7eed2cd9babb2c0617fc1f3c85a33f115a5654b4e",
+   "results/group-dispersion-2026-11-24/core/cell_table.csv": "80a1387e12683cf3095f53b0866cc41f7e5bb4763de0dc779b0d68e0dc133260",
+   "results/group-dispersion-2026-11-24/core/rate_table.csv": "b9314ef33258123645b610f9e215242fe679514bcbacf50808600cec1cb5964a",
+   "results/group-dispersion-2026-11-24/core/settings.json": "9cc9a81378b10f6dd2a15df46bf84ddc0dd9c19a4386d2325362377ec6741751",
+   "results/group-dispersion-2026-11-24/core/within_group_table.csv": "99e53dddcb6e8c042a221c3e8f5adacf32f33413a2e1de6690e2574b56a25a1d"
+  },
+  "settings_hashes": {
+   "columns": "de3d46b1fbc966d134af7fde3b9f125b42f3dea191022c5e3cdf320d39969960",
+   "core": "9db60490f0520ce1712177c5c96637fb66dfd0fa3c280c53a588116997b8f662"
+  },
+  "source": "group dispersion 2026-11-24, core and columns profiles"
+ },
+ "paths": [
+  {
+   "column": "n200",
+   "design": "n200",
+   "family": "control",
+   "independent": {
+    "dispersion_ratio_median": 1.00492,
+    "path_excess_mean": -0.00081213,
+    "path_excess_median": -0.00175702,
+    "path_excess_share_above_zero": 0.466,
+    "path_length_mean": 43.3851,
+    "units": 500.0
+   },
+   "independent_path_share": 0.9716185468194319,
+   "own": {
+    "dispersion_ratio_median": 1.00319,
+    "path_excess_mean": -0.000849012,
+    "path_excess_median": -0.00034651,
+    "path_excess_share_above_zero": 0.484,
+    "path_length_mean": 44.6524,
+    "units": 500.0
+   },
+   "profile": "core",
+   "scale": null,
+   "share": 0.5
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.8",
+   "family": "control",
+   "independent": {
+    "dispersion_ratio_median": 0.998387,
+    "path_excess_mean": 0.0017823,
+    "path_excess_median": 0.00212811,
+    "path_excess_share_above_zero": 0.548,
+    "path_length_mean": 43.5699,
+    "units": 500.0
+   },
+   "independent_path_share": 0.9718200533978091,
+   "own": {
+    "dispersion_ratio_median": 0.996889,
+    "path_excess_mean": 0.00085214,
+    "path_excess_median": 0.000481454,
+    "path_excess_share_above_zero": 0.52,
+    "path_length_mean": 44.8333,
+    "units": 500.0
+   },
+   "profile": "core",
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "column": "n500",
+   "design": "n500_r0.8",
+   "family": "control",
+   "independent": {
+    "dispersion_ratio_median": 0.992793,
+    "path_excess_mean": 0.000607458,
+    "path_excess_median": 0.000321174,
+    "path_excess_share_above_zero": 0.522,
+    "path_length_mean": 43.6611,
+    "units": 500.0
+   },
+   "independent_path_share": 0.9884718917462639,
+   "own": {
+    "dispersion_ratio_median": 1.0007,
+    "path_excess_mean": 0.00031714,
+    "path_excess_median": 0.000537314,
+    "path_excess_share_above_zero": 0.534,
+    "path_length_mean": 44.1703,
+    "units": 500.0
+   },
+   "profile": "columns",
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "column": "n200_delta0.5",
+   "design": "n200_delta0.5_r0.8",
+   "family": "control",
+   "independent": {
+    "dispersion_ratio_median": 0.989393,
+    "path_excess_mean": 0.0281998,
+    "path_excess_median": 0.015188,
+    "path_excess_share_above_zero": 0.564,
+    "path_length_mean": 28.0543,
+    "units": 500.0
+   },
+   "independent_path_share": 0.9415016075228041,
+   "own": {
+    "dispersion_ratio_median": 0.989864,
+    "path_excess_mean": 0.0196198,
+    "path_excess_median": 0.00910546,
+    "path_excess_share_above_zero": 0.552,
+    "path_length_mean": 29.7974,
+    "units": 500.0
+   },
+   "profile": "columns",
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "column": "band_n320",
+   "design": "band_n320_r0.8",
+   "family": "control",
+   "independent": {
+    "dispersion_ratio_median": 0.998134,
+    "path_excess_mean": 0.614947,
+    "path_excess_median": 0.514662,
+    "path_excess_share_above_zero": 0.912,
+    "path_length_mean": 5.86921,
+    "units": 500.0
+   },
+   "independent_path_share": 0.4081480657297237,
+   "own": {
+    "dispersion_ratio_median": 1.00424,
+    "path_excess_mean": 0.0974771,
+    "path_excess_median": 0.0802376,
+    "path_excess_share_above_zero": 0.74,
+    "path_length_mean": 14.3801,
+    "units": 500.0
+   },
+   "profile": "columns",
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.5_s1.25",
+   "family": "balanced",
+   "independent": {
+    "dispersion_ratio_median": 1.24811,
+    "path_excess_mean": 0.000136035,
+    "path_excess_median": -0.000705634,
+    "path_excess_share_above_zero": 0.482,
+    "path_length_mean": 41.917,
+    "units": 500.0
+   },
+   "independent_path_share": 0.9695445913720084,
+   "own": {
+    "dispersion_ratio_median": 1.24708,
+    "path_excess_mean": 0.0133802,
+    "path_excess_median": 0.0129465,
+    "path_excess_share_above_zero": 0.86,
+    "path_length_mean": 43.2337,
+    "units": 500.0
+   },
+   "profile": "core",
+   "scale": 1.25,
+   "share": 0.5
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.5_s1.5",
+   "family": "balanced",
+   "independent": {
+    "dispersion_ratio_median": 1.48894,
+    "path_excess_mean": 0.00062911,
+    "path_excess_median": 0.000329439,
+    "path_excess_share_above_zero": 0.506,
+    "path_length_mean": 40.3486,
+    "units": 500.0
+   },
+   "independent_path_share": 0.9678104896547421,
+   "own": {
+    "dispersion_ratio_median": 1.48715,
+    "path_excess_mean": 0.0261412,
+    "path_excess_median": 0.0251775,
+    "path_excess_share_above_zero": 0.956,
+    "path_length_mean": 41.6906,
+    "units": 500.0
+   },
+   "profile": "core",
+   "scale": 1.5,
+   "share": 0.5
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.5_s2",
+   "family": "balanced",
+   "independent": {
+    "dispersion_ratio_median": 1.99391,
+    "path_excess_mean": 0.00089912,
+    "path_excess_median": -0.00149319,
+    "path_excess_share_above_zero": 0.464,
+    "path_length_mean": 37.5947,
+    "units": 500.0
+   },
+   "independent_path_share": 0.9621312163462524,
+   "own": {
+    "dispersion_ratio_median": 1.99531,
+    "path_excess_mean": 0.0427087,
+    "path_excess_median": 0.0409263,
+    "path_excess_share_above_zero": 0.966,
+    "path_length_mean": 39.0744,
+    "units": 500.0
+   },
+   "profile": "core",
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "n80",
+   "design": "n80_r0.5_s2",
+   "family": "balanced",
+   "independent": {
+    "dispersion_ratio_median": 1.98641,
+    "path_excess_mean": 0.00281268,
+    "path_excess_median": -0.00131577,
+    "path_excess_share_above_zero": 0.492,
+    "path_length_mean": 37.5242,
+    "units": 500.0
+   },
+   "independent_path_share": 0.9218459421945437,
+   "own": {
+    "dispersion_ratio_median": 1.99439,
+    "path_excess_mean": 0.0948734,
+    "path_excess_median": 0.0902291,
+    "path_excess_share_above_zero": 0.988,
+    "path_length_mean": 40.7055,
+    "units": 500.0
+   },
+   "profile": "columns",
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "n500",
+   "design": "n500_r0.5_s2",
+   "family": "balanced",
+   "independent": {
+    "dispersion_ratio_median": 2.0039,
+    "path_excess_mean": -0.000284234,
+    "path_excess_median": -0.00132175,
+    "path_excess_share_above_zero": 0.442,
+    "path_length_mean": 37.4714,
+    "units": 500.0
+   },
+   "independent_path_share": 0.9837750135208222,
+   "own": {
+    "dispersion_ratio_median": 1.99094,
+    "path_excess_mean": 0.0187199,
+    "path_excess_median": 0.0177651,
+    "path_excess_share_above_zero": 0.978,
+    "path_length_mean": 38.0894,
+    "units": 500.0
+   },
+   "profile": "columns",
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "n200_delta0.5",
+   "design": "n200_delta0.5_r0.5_s2",
+   "family": "balanced",
+   "independent": {
+    "dispersion_ratio_median": 2.01069,
+    "path_excess_mean": 0.0201561,
+    "path_excess_median": 0.00916411,
+    "path_excess_share_above_zero": 0.558,
+    "path_length_mean": 22.5412,
+    "units": 500.0
+   },
+   "independent_path_share": 0.8796394216698211,
+   "own": {
+    "dispersion_ratio_median": 2.10959,
+    "path_excess_mean": 0.167558,
+    "path_excess_median": 0.169776,
+    "path_excess_share_above_zero": 0.96,
+    "path_length_mean": 25.6255,
+    "units": 500.0
+   },
+   "profile": "columns",
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "band_n320",
+   "design": "band_n320_r0.5_s2",
+   "family": "balanced",
+   "independent": {
+    "dispersion_ratio_median": 1.99875,
+    "path_excess_mean": 0.893675,
+    "path_excess_median": 0.692534,
+    "path_excess_share_above_zero": 0.91,
+    "path_length_mean": 4.02718,
+    "units": 500.0
+   },
+   "independent_path_share": 0.3112699897201246,
+   "own": {
+    "dispersion_ratio_median": 2.05203,
+    "path_excess_mean": 1.45736,
+    "path_excess_median": 1.24118,
+    "path_excess_share_above_zero": 1.0,
+    "path_length_mean": 12.9379,
+    "units": 500.0
+   },
+   "profile": "columns",
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.8_s1.5",
+   "family": "unbalanced",
+   "independent": {
+    "dispersion_ratio_median": 1.48102,
+    "path_excess_mean": -0.000328605,
+    "path_excess_median": -7.70068e-06,
+    "path_excess_share_above_zero": 0.5,
+    "path_length_mean": 42.0638,
+    "units": 500.0
+   },
+   "independent_path_share": 0.9611265597473787,
+   "own": {
+    "dispersion_ratio_median": 1.49802,
+    "path_excess_mean": 0.0314484,
+    "path_excess_median": 0.0289601,
+    "path_excess_share_above_zero": 0.914,
+    "path_length_mean": 43.7651,
+    "units": 500.0
+   },
+   "profile": "core",
+   "scale": 1.5,
+   "share": 0.8
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.8_s2",
+   "family": "unbalanced",
+   "independent": {
+    "dispersion_ratio_median": 1.9949,
+    "path_excess_mean": 0.0039565,
+    "path_excess_median": 0.000832077,
+    "path_excess_share_above_zero": 0.506,
+    "path_length_mean": 40.645,
+    "units": 500.0
+   },
+   "independent_path_share": 0.950684623912952,
+   "own": {
+    "dispersion_ratio_median": 1.99081,
+    "path_excess_mean": 0.0679637,
+    "path_excess_median": 0.0606241,
+    "path_excess_share_above_zero": 0.994,
+    "path_length_mean": 42.7534,
+    "units": 500.0
+   },
+   "profile": "core",
+   "scale": 2.0,
+   "share": 0.8
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.2_s1.5",
+   "family": "unbalanced",
+   "independent": {
+    "dispersion_ratio_median": 1.49053,
+    "path_excess_mean": -0.00187351,
+    "path_excess_median": -0.000951725,
+    "path_excess_share_above_zero": 0.468,
+    "path_length_mean": 38.9074,
+    "units": 500.0
+   },
+   "independent_path_share": 0.9700585664313871,
+   "own": {
+    "dispersion_ratio_median": 1.49688,
+    "path_excess_mean": 0.0211333,
+    "path_excess_median": 0.0197451,
+    "path_excess_share_above_zero": 0.896,
+    "path_length_mean": 40.1083,
+    "units": 500.0
+   },
+   "profile": "core",
+   "scale": 1.5,
+   "share": 0.2
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.2_s2",
+   "family": "unbalanced",
+   "independent": {
+    "dispersion_ratio_median": 2.03616,
+    "path_excess_mean": -0.00112379,
+    "path_excess_median": -0.00236212,
+    "path_excess_share_above_zero": 0.446,
+    "path_length_mean": 35.5119,
+    "units": 500.0
+   },
+   "independent_path_share": 0.9695923070202263,
+   "own": {
+    "dispersion_ratio_median": 2.03369,
+    "path_excess_mean": 0.0286182,
+    "path_excess_median": 0.0291273,
+    "path_excess_share_above_zero": 0.904,
+    "path_length_mean": 36.6256,
+    "units": 500.0
+   },
+   "profile": "core",
+   "scale": 2.0,
+   "share": 0.2
+  }
+ ],
+ "rates": [
+  {
+   "column": "n200",
+   "design": "n200",
+   "family": "control",
+   "profile": "core",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.04,
+     "rejections": 20
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.068,
+     "rejections": 34
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.036,
+     "rejections": 18
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.038,
+     "rejections": 19
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.02,
+     "rejections": 10
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.02,
+     "rejections": 10
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.024,
+     "rejections": 12
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.06,
+     "rejections": 30
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.004,
+     "rejections": 2
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.012,
+     "rejections": 6
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.006,
+     "rejections": 3
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.05,
+     "rejections": 25
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.04,
+     "rejections": 20
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.038,
+     "rejections": 19
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.072,
+     "rejections": 36
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    }
+   },
+   "scale": null,
+   "share": 0.5
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.8",
+   "family": "control",
+   "profile": "core",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.056,
+     "rejections": 28
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.036,
+     "rejections": 18
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.05,
+     "rejections": 25
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.05,
+     "rejections": 25
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.052,
+     "rejections": 26
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.05,
+     "rejections": 25
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.04,
+     "rejections": 20
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.002,
+     "rejections": 1
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.01,
+     "rejections": 5
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.004,
+     "rejections": 2
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.052,
+     "rejections": 26
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.06,
+     "rejections": 30
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.052,
+     "rejections": 26
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.062,
+     "rejections": 31
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.06,
+     "rejections": 30
+    }
+   },
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "column": "n500",
+   "design": "n500_r0.8",
+   "family": "control",
+   "profile": "columns",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.024,
+     "rejections": 12
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.038,
+     "rejections": 19
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.03,
+     "rejections": 15
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.038,
+     "rejections": 19
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.058,
+     "rejections": 29
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.024,
+     "rejections": 12
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.034,
+     "rejections": 17
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.038,
+     "rejections": 19
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.038,
+     "rejections": 19
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.008,
+     "rejections": 4
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.004,
+     "rejections": 2
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.008,
+     "rejections": 4
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.032,
+     "rejections": 16
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.032,
+     "rejections": 16
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.024,
+     "rejections": 12
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.034,
+     "rejections": 17
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    }
+   },
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "column": "n200_delta0.5",
+   "design": "n200_delta0.5_r0.8",
+   "family": "control",
+   "profile": "columns",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.056,
+     "rejections": 28
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.03,
+     "rejections": 15
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.038,
+     "rejections": 19
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.056,
+     "rejections": 28
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.052,
+     "rejections": 26
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.038,
+     "rejections": 19
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.022,
+     "rejections": 11
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.056,
+     "rejections": 28
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.02,
+     "rejections": 10
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.03,
+     "rejections": 15
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.038,
+     "rejections": 19
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.078,
+     "rejections": 39
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.06,
+     "rejections": 30
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.094,
+     "rejections": 47
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.056,
+     "rejections": 28
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.052,
+     "rejections": 26
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.038,
+     "rejections": 19
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.04,
+     "rejections": 20
+    }
+   },
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "column": "band_n320",
+   "design": "band_n320_r0.8",
+   "family": "control",
+   "profile": "columns",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.074,
+     "rejections": 37
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.03,
+     "rejections": 15
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.08,
+     "rejections": 40
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.04,
+     "rejections": 20
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.04,
+     "rejections": 20
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.084,
+     "rejections": 42
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.026,
+     "rejections": 13
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.038,
+     "rejections": 19
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.07,
+     "rejections": 35
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.142,
+     "rejections": 71
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.03,
+     "rejections": 15
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.03,
+     "rejections": 15
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.052,
+     "rejections": 26
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.058,
+     "rejections": 29
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.102,
+     "rejections": 51
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.07,
+     "rejections": 35
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.06,
+     "rejections": 30
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.058,
+     "rejections": 29
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.068,
+     "rejections": 34
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.052,
+     "rejections": 26
+    }
+   },
+   "scale": null,
+   "share": 0.8
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.5_s1.25",
+   "family": "balanced",
+   "profile": "core",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.172,
+     "rejections": 86
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.04,
+     "rejections": 20
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.038,
+     "rejections": 19
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.052,
+     "rejections": 26
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.02,
+     "rejections": 10
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.016,
+     "rejections": 8
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.032,
+     "rejections": 16
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.096,
+     "rejections": 48
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.116,
+     "rejections": 58
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.01,
+     "rejections": 5
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.01,
+     "rejections": 5
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.052,
+     "rejections": 26
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.07,
+     "rejections": 35
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.05,
+     "rejections": 25
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.16,
+     "rejections": 80
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    }
+   },
+   "scale": 1.25,
+   "share": 0.5
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.5_s1.5",
+   "family": "balanced",
+   "profile": "core",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.438,
+     "rejections": 219
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.052,
+     "rejections": 26
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.06,
+     "rejections": 30
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.034,
+     "rejections": 17
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.052,
+     "rejections": 26
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.056,
+     "rejections": 28
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.036,
+     "rejections": 18
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.026,
+     "rejections": 13
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.036,
+     "rejections": 18
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.288,
+     "rejections": 144
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.32,
+     "rejections": 160
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.01,
+     "rejections": 5
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.01,
+     "rejections": 5
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.004,
+     "rejections": 2
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.058,
+     "rejections": 29
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.06,
+     "rejections": 30
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.236,
+     "rejections": 118
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.43,
+     "rejections": 215
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    }
+   },
+   "scale": 1.5,
+   "share": 0.5
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.5_s2",
+   "family": "balanced",
+   "profile": "core",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.064,
+     "rejections": 32
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.664,
+     "rejections": 332
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.062,
+     "rejections": 31
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.078,
+     "rejections": 39
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.066,
+     "rejections": 33
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.068,
+     "rejections": 34
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.058,
+     "rejections": 29
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.156,
+     "rejections": 78
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.036,
+     "rejections": 18
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.518,
+     "rejections": 259
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.542,
+     "rejections": 271
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.014,
+     "rejections": 7
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.04,
+     "rejections": 20
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.028,
+     "rejections": 14
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.058,
+     "rejections": 29
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.424,
+     "rejections": 212
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.072,
+     "rejections": 36
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.058,
+     "rejections": 29
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.638,
+     "rejections": 319
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.056,
+     "rejections": 28
+    }
+   },
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "n80",
+   "design": "n80_r0.5_s2",
+   "family": "balanced",
+   "profile": "columns",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.034,
+     "rejections": 17
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.668,
+     "rejections": 334
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.072,
+     "rejections": 36
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.074,
+     "rejections": 37
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.066,
+     "rejections": 33
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.034,
+     "rejections": 17
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.04,
+     "rejections": 20
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.096,
+     "rejections": 48
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.24,
+     "rejections": 120
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.026,
+     "rejections": 13
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.538,
+     "rejections": 269
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.568,
+     "rejections": 284
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.012,
+     "rejections": 6
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.024,
+     "rejections": 12
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.112,
+     "rejections": 56
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.03,
+     "rejections": 15
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.398,
+     "rejections": 199
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.06,
+     "rejections": 30
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.596,
+     "rejections": 298
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.024,
+     "rejections": 12
+    }
+   },
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "n500",
+   "design": "n500_r0.5_s2",
+   "family": "balanced",
+   "profile": "columns",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.058,
+     "rejections": 29
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.05,
+     "rejections": 25
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.59,
+     "rejections": 295
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.058,
+     "rejections": 29
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.056,
+     "rejections": 28
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.036,
+     "rejections": 18
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.05,
+     "rejections": 25
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.066,
+     "rejections": 33
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.03,
+     "rejections": 15
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.414,
+     "rejections": 207
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.442,
+     "rejections": 221
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.012,
+     "rejections": 6
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.016,
+     "rejections": 8
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.012,
+     "rejections": 6
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.058,
+     "rejections": 29
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.056,
+     "rejections": 28
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.354,
+     "rejections": 177
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.052,
+     "rejections": 26
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.056,
+     "rejections": 28
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.582,
+     "rejections": 291
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.056,
+     "rejections": 28
+    }
+   },
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "n200_delta0.5",
+   "design": "n200_delta0.5_r0.5_s2",
+   "family": "balanced",
+   "profile": "columns",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.092,
+     "rejections": 46
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.574,
+     "rejections": 287
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.06,
+     "rejections": 30
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.066,
+     "rejections": 33
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.06,
+     "rejections": 30
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.04,
+     "rejections": 20
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.164,
+     "rejections": 82
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.352,
+     "rejections": 176
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.022,
+     "rejections": 11
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.474,
+     "rejections": 237
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.488,
+     "rejections": 244
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.072,
+     "rejections": 36
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.03,
+     "rejections": 15
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.066,
+     "rejections": 33
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.062,
+     "rejections": 31
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.03,
+     "rejections": 15
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.078,
+     "rejections": 39
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.052,
+     "rejections": 26
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.086,
+     "rejections": 43
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.554,
+     "rejections": 277
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.026,
+     "rejections": 13
+    }
+   },
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "band_n320",
+   "design": "band_n320_r0.5_s2",
+   "family": "balanced",
+   "profile": "columns",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.458,
+     "rejections": 229
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.996,
+     "rejections": 498
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.028,
+     "rejections": 14
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.086,
+     "rejections": 43
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.152,
+     "rejections": 76
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.098,
+     "rejections": 49
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.028,
+     "rejections": 14
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.052,
+     "rejections": 26
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.146,
+     "rejections": 73
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.16,
+     "rejections": 80
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.234,
+     "rejections": 117
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.074,
+     "rejections": 37
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.98,
+     "rejections": 490
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.982,
+     "rejections": 491
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.396,
+     "rejections": 198
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.278,
+     "rejections": 139
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.2,
+     "rejections": 100
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.036,
+     "rejections": 18
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.24,
+     "rejections": 120
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.104,
+     "rejections": 52
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.466,
+     "rejections": 233
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.994,
+     "rejections": 497
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.226,
+     "rejections": 113
+    }
+   },
+   "scale": 2.0,
+   "share": 0.5
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.8_s1.5",
+   "family": "unbalanced",
+   "profile": "core",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.112,
+     "rejections": 56
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.448,
+     "rejections": 224
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.498,
+     "rejections": 249
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.712,
+     "rejections": 356
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.126,
+     "rejections": 63
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.122,
+     "rejections": 61
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.144,
+     "rejections": 72
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.056,
+     "rejections": 28
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.062,
+     "rejections": 31
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.048,
+     "rejections": 24
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.152,
+     "rejections": 76
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.082,
+     "rejections": 41
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.21,
+     "rejections": 105
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.134,
+     "rejections": 67
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.434,
+     "rejections": 217
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.454,
+     "rejections": 227
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.006,
+     "rejections": 3
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.014,
+     "rejections": 7
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.008,
+     "rejections": 4
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.72,
+     "rejections": 360
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.14,
+     "rejections": 70
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.404,
+     "rejections": 202
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.432,
+     "rejections": 216
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.346,
+     "rejections": 173
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.05,
+     "rejections": 25
+    }
+   },
+   "scale": 1.5,
+   "share": 0.8
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.8_s2",
+   "family": "unbalanced",
+   "profile": "core",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.188,
+     "rejections": 94
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.884,
+     "rejections": 442
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.824,
+     "rejections": 412
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.996,
+     "rejections": 498
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.206,
+     "rejections": 103
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.18,
+     "rejections": 90
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.274,
+     "rejections": 137
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.064,
+     "rejections": 32
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.068,
+     "rejections": 34
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.25,
+     "rejections": 125
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.136,
+     "rejections": 68
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.368,
+     "rejections": 184
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.192,
+     "rejections": 96
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.772,
+     "rejections": 386
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.802,
+     "rejections": 401
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.026,
+     "rejections": 13
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.026,
+     "rejections": 13
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.032,
+     "rejections": 16
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.994,
+     "rejections": 497
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.236,
+     "rejections": 118
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.724,
+     "rejections": 362
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.87,
+     "rejections": 435
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.576,
+     "rejections": 288
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.02,
+     "rejections": 10
+    }
+   },
+   "scale": 2.0,
+   "share": 0.8
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.2_s1.5",
+   "family": "unbalanced",
+   "profile": "core",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.012,
+     "rejections": 6
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.132,
+     "rejections": 66
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.002,
+     "rejections": 1
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.01,
+     "rejections": 5
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.01,
+     "rejections": 5
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.046,
+     "rejections": 23
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.026,
+     "rejections": 13
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.004,
+     "rejections": 2
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.016,
+     "rejections": 8
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.002,
+     "rejections": 1
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.002,
+     "rejections": 1
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.044,
+     "rejections": 22
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.006,
+     "rejections": 3
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.014,
+     "rejections": 7
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.008,
+     "rejections": 4
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.01,
+     "rejections": 5
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.032,
+     "rejections": 16
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.274,
+     "rejections": 137
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.032,
+     "rejections": 16
+    }
+   },
+   "scale": 1.5,
+   "share": 0.2
+  },
+  {
+   "column": "n200",
+   "design": "n200_r0.2_s2",
+   "family": "unbalanced",
+   "profile": "core",
+   "rates": {
+    "angle": {
+     "count": 500,
+     "rate": 0.004,
+     "rejections": 2
+    },
+    "complement": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "concat": null,
+    "concat_angle": null,
+    "concat_delta": null,
+    "concat_shape": null,
+    "delta": {
+     "count": 500,
+     "rate": 0.218,
+     "rejections": 109
+    },
+    "fdr": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "independent_unrestricted_angle": {
+     "count": 500,
+     "rate": 0.006,
+     "rejections": 3
+    },
+    "independent_unrestricted_delta": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "independent_unrestricted_shape": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "independent_within_angle": {
+     "count": 500,
+     "rate": 0.04,
+     "rejections": 20
+    },
+    "independent_within_delta": {
+     "count": 500,
+     "rate": 0.054,
+     "rejections": 27
+    },
+    "independent_within_shape": {
+     "count": 500,
+     "rate": 0.05,
+     "rejections": 25
+    },
+    "pca_matched": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "pca_matched_angle": {
+     "count": 500,
+     "rate": 0.012,
+     "rejections": 6
+    },
+    "pca_matched_delta": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "pca_matched_shape": {
+     "count": 500,
+     "rate": 0.002,
+     "rejections": 1
+    },
+    "production": {
+     "count": 500,
+     "rate": 0.128,
+     "rejections": 64
+    },
+    "production_minp": {
+     "count": 500,
+     "rate": 0.136,
+     "rejections": 68
+    },
+    "refit_within_angle": {
+     "count": 500,
+     "rate": 0.028,
+     "rejections": 14
+    },
+    "refit_within_delta": {
+     "count": 500,
+     "rate": 0.022,
+     "rejections": 11
+    },
+    "refit_within_shape": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "scan": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "shape": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "span": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "total": {
+     "count": 500,
+     "rate": 0.0,
+     "rejections": 0
+    },
+    "within_group_angle": {
+     "count": 500,
+     "rate": 0.042,
+     "rejections": 21
+    },
+    "within_group_delta": {
+     "count": 500,
+     "rate": 0.446,
+     "rejections": 223
+    },
+    "within_group_shape": {
+     "count": 500,
+     "rate": 0.06,
+     "rejections": 30
+    }
+   },
+   "scale": 2.0,
+   "share": 0.2
+  }
+ ],
+ "recorded_arms": {
+  "complement": {
+   "arms": [
+    "complement"
+   ],
+   "families": {
+    "balanced": {
+     "above_ceiling": [],
+     "allowed_exceedances": 1,
+     "label": "holds",
+     "m": 7,
+     "n_above_ceiling": 0,
+     "n_unavailable": 0,
+     "observed_exceedances": 0
+    },
+    "control": {
+     "above_ceiling": [],
+     "allowed_exceedances": 1,
+     "label": "holds",
+     "m": 5,
+     "n_above_ceiling": 0,
+     "n_unavailable": 0,
+     "observed_exceedances": 0
+    },
+    "unbalanced": {
+     "above_ceiling": [
+      {
+       "arm": "complement",
+       "design": "n200_r0.8_s1.5",
+       "rate": 0.448
+      },
+      {
+       "arm": "complement",
+       "design": "n200_r0.8_s2",
+       "rate": 0.884
+      }
+     ],
+     "allowed_exceedances": 1,
+     "label": "exceeds",
+     "m": 4,
+     "n_above_ceiling": 2,
+     "n_unavailable": 0,
+     "observed_exceedances": 2
+    }
+   },
+   "rule": "p < alpha"
+  },
+  "fdr": {
+   "arms": [
+    "fdr"
+   ],
+   "families": {
+    "balanced": {
+     "above_ceiling": [],
+     "allowed_exceedances": 1,
+     "label": "holds",
+     "m": 7,
+     "n_above_ceiling": 0,
+     "n_unavailable": 0,
+     "observed_exceedances": 1
+    },
+    "control": {
+     "above_ceiling": [],
+     "allowed_exceedances": 1,
+     "label": "holds",
+     "m": 5,
+     "n_above_ceiling": 0,
+     "n_unavailable": 0,
+     "observed_exceedances": 0
+    },
+    "unbalanced": {
+     "above_ceiling": [
+      {
+       "arm": "fdr",
+       "design": "n200_r0.8_s1.5",
+       "rate": 0.712
+      },
+      {
+       "arm": "fdr",
+       "design": "n200_r0.8_s2",
+       "rate": 0.996
+      }
+     ],
+     "allowed_exceedances": 1,
+     "label": "exceeds",
+     "m": 4,
+     "n_above_ceiling": 2,
+     "n_unavailable": 0,
+     "observed_exceedances": 2
+    }
+   },
+   "rule": "min BH-adjusted p <= alpha"
+  },
+  "independent_unrestricted": {
+   "arms": [
+    "independent_unrestricted_delta",
+    "independent_unrestricted_angle",
+    "independent_unrestricted_shape"
+   ],
+   "families": {
+    "balanced": {
+     "above_ceiling": [
+      {
+       "arm": "independent_unrestricted_delta",
+       "design": "band_n320_r0.5_s2",
+       "rate": 0.152
+      },
+      {
+       "arm": "independent_unrestricted_angle",
+       "design": "band_n320_r0.5_s2",
+       "rate": 0.086
+      }
+     ],
+     "allowed_exceedances": 2,
+     "label": "exceeds",
+     "m": 21,
+     "n_above_ceiling": 2,
+     "n_unavailable": 0,
+     "observed_exceedances": 4
+    },
+    "control": {
+     "above_ceiling": [
+      {
+       "arm": "independent_unrestricted_angle",
+       "design": "band_n320_r0.8",
+       "rate": 0.08
+      }
+     ],
+     "allowed_exceedances": 2,
+     "label": "exceeds",
+     "m": 15,
+     "n_above_ceiling": 1,
+     "n_unavailable": 0,
+     "observed_exceedances": 1
+    },
+    "unbalanced": {
+     "above_ceiling": [
+      {
+       "arm": "independent_unrestricted_delta",
+       "design": "n200_r0.8_s1.5",
+       "rate": 0.122
+      },
+      {
+       "arm": "independent_unrestricted_angle",
+       "design": "n200_r0.8_s1.5",
+       "rate": 0.126
+      },
+      {
+       "arm": "independent_unrestricted_shape",
+       "design": "n200_r0.8_s1.5",
+       "rate": 0.144
+      },
+      {
+       "arm": "independent_unrestricted_delta",
+       "design": "n200_r0.8_s2",
+       "rate": 0.18
+      },
+      {
+       "arm": "independent_unrestricted_angle",
+       "design": "n200_r0.8_s2",
+       "rate": 0.206
+      },
+      {
+       "arm": "independent_unrestricted_shape",
+       "design": "n200_r0.8_s2",
+       "rate": 0.274
+      }
+     ],
+     "allowed_exceedances": 1,
+     "label": "exceeds",
+     "m": 12,
+     "n_above_ceiling": 6,
+     "n_unavailable": 0,
+     "observed_exceedances": 6
+    }
+   },
+   "rule": "p < alpha"
+  },
+  "pca_matched": {
+   "arms": [
+    "pca_matched"
+   ],
+   "families": {
+    "balanced": {
+     "above_ceiling": [
+      {
+       "arm": "pca_matched",
+       "design": "n80_r0.5_s2",
+       "rate": 0.096
+      },
+      {
+       "arm": "pca_matched",
+       "design": "n200_delta0.5_r0.5_s2",
+       "rate": 0.164
+      },
+      {
+       "arm": "pca_matched",
+       "design": "band_n320_r0.5_s2",
+       "rate": 0.146
+      }
+     ],
+     "allowed_exceedances": 1,
+     "label": "exceeds",
+     "m": 7,
+     "n_above_ceiling": 3,
+     "n_unavailable": 0,
+     "observed_exceedances": 3
+    },
+    "control": {
+     "above_ceiling": [],
+     "allowed_exceedances": 1,
+     "label": "holds",
+     "m": 5,
+     "n_above_ceiling": 0,
+     "n_unavailable": 0,
+     "observed_exceedances": 1
+    },
+    "unbalanced": {
+     "above_ceiling": [
+      {
+       "arm": "pca_matched",
+       "design": "n200_r0.8_s1.5",
+       "rate": 0.152
+      },
+      {
+       "arm": "pca_matched",
+       "design": "n200_r0.8_s2",
+       "rate": 0.25
+      }
+     ],
+     "allowed_exceedances": 1,
+     "label": "exceeds",
+     "m": 4,
+     "n_above_ceiling": 2,
+     "n_unavailable": 0,
+     "observed_exceedances": 2
+    }
+   },
+   "rule": "min p <= alpha / 3"
+  },
+  "production": {
+   "arms": [
+    "production"
+   ],
+   "families": {
+    "balanced": {
+     "above_ceiling": [
+      {
+       "arm": "production",
+       "design": "n200_r0.5_s1.25",
+       "rate": 0.096
+      },
+      {
+       "arm": "production",
+       "design": "n200_r0.5_s1.5",
+       "rate": 0.288
+      },
+      {
+       "arm": "production",
+       "design": "n200_r0.5_s2",
+       "rate": 0.518
+      },
+      {
+       "arm": "production",
+       "design": "n80_r0.5_s2",
+       "rate": 0.538
+      },
+      {
+       "arm": "production",
+       "design": "n500_r0.5_s2",
+       "rate": 0.414
+      },
+      {
+       "arm": "production",
+       "design": "n200_delta0.5_r0.5_s2",
+       "rate": 0.474
+      },
+      {
+       "arm": "production",
+       "design": "band_n320_r0.5_s2",
+       "rate": 0.98
+      }
+     ],
+     "allowed_exceedances": 1,
+     "label": "exceeds",
+     "m": 7,
+     "n_above_ceiling": 7,
+     "n_unavailable": 0,
+     "observed_exceedances": 7
+    },
+    "control": {
+     "above_ceiling": [],
+     "allowed_exceedances": 1,
+     "label": "holds",
+     "m": 5,
+     "n_above_ceiling": 0,
+     "n_unavailable": 0,
+     "observed_exceedances": 0
+    },
+    "unbalanced": {
+     "above_ceiling": [
+      {
+       "arm": "production",
+       "design": "n200_r0.8_s1.5",
+       "rate": 0.434
+      },
+      {
+       "arm": "production",
+       "design": "n200_r0.8_s2",
+       "rate": 0.772
+      },
+      {
+       "arm": "production",
+       "design": "n200_r0.2_s2",
+       "rate": 0.128
+      }
+     ],
+     "allowed_exceedances": 1,
+     "label": "exceeds",
+     "m": 4,
+     "n_above_ceiling": 3,
+     "n_unavailable": 0,
+     "observed_exceedances": 3
+    }
+   },
+   "rule": "min p <= alpha / 3"
+  },
+  "refit_within": {
+   "arms": [
+    "refit_within_delta",
+    "refit_within_angle",
+    "refit_within_shape"
+   ],
+   "families": {
+    "balanced": {
+     "above_ceiling": [
+      {
+       "arm": "refit_within_delta",
+       "design": "band_n320_r0.5_s2",
+       "rate": 0.278
+      },
+      {
+       "arm": "refit_within_angle",
+       "design": "band_n320_r0.5_s2",
+       "rate": 0.396
+      },
+      {
+       "arm": "refit_within_shape",
+       "design": "band_n320_r0.5_s2",
+       "rate": 0.2
+      }
+     ],
+     "allowed_exceedances": 2,
+     "label": "exceeds",
+     "m": 21,
+     "n_above_ceiling": 3,
+     "n_unavailable": 0,
+     "observed_exceedances": 4
+    },
+    "control": {
+     "above_ceiling": [
+      {
+       "arm": "refit_within_shape",
+       "design": "n200_delta0.5_r0.8",
+       "rate": 0.094
+      },
+      {
+       "arm": "refit_within_angle",
+       "design": "band_n320_r0.8",
+       "rate": 0.102
+      }
+     ],
+     "allowed_exceedances": 2,
+     "label": "exceeds",
+     "m": 15,
+     "n_above_ceiling": 2,
+     "n_unavailable": 0,
+     "observed_exceedances": 4
+    },
+    "unbalanced": {
+     "above_ceiling": [],
+     "allowed_exceedances": 1,
+     "label": "holds",
+     "m": 12,
+     "n_above_ceiling": 0,
+     "n_unavailable": 0,
+     "observed_exceedances": 0
+    }
+   },
+   "rule": "p < alpha"
+  },
+  "scan": {
+   "arms": [
+    "scan"
+   ],
+   "families": {
+    "balanced": {
+     "above_ceiling": [
+      {
+       "arm": "scan",
+       "design": "n80_r0.5_s2",
+       "rate": 0.112
+      }
+     ],
+     "allowed_exceedances": 1,
+     "label": "exceeds",
+     "m": 7,
+     "n_above_ceiling": 1,
+     "n_unavailable": 0,
+     "observed_exceedances": 1
+    },
+    "control": {
+     "above_ceiling": [],
+     "allowed_exceedances": 1,
+     "label": "holds",
+     "m": 5,
+     "n_above_ceiling": 0,
+     "n_unavailable": 0,
+     "observed_exceedances": 0
+    },
+    "unbalanced": {
+     "above_ceiling": [
+      {
+       "arm": "scan",
+       "design": "n200_r0.8_s1.5",
+       "rate": 0.72
+      },
+      {
+       "arm": "scan",
+       "design": "n200_r0.8_s2",
+       "rate": 0.994
+      }
+     ],
+     "allowed_exceedances": 1,
+     "label": "exceeds",
+     "m": 4,
+     "n_above_ceiling": 2,
+     "n_unavailable": 0,
+     "observed_exceedances": 2
+    }
+   },
+   "rule": "p <= alpha"
+  },
+  "span": {
+   "arms": [
+    "span"
+   ],
+   "families": {
+    "balanced": {
+     "above_ceiling": [
+      {
+       "arm": "span",
+       "design": "n200_r0.5_s1.5",
+       "rate": 0.236
+      },
+      {
+       "arm": "span",
+       "design": "n200_r0.5_s2",
+       "rate": 0.424
+      },
+      {
+       "arm": "span",
+       "design": "n80_r0.5_s2",
+       "rate": 0.398
+      },
+      {
+       "arm": "span",
+       "design": "n500_r0.5_s2",
+       "rate": 0.354
+      },
+      {
+       "arm": "span",
+       "design": "n200_delta0.5_r0.5_s2",
+       "rate": 0.078
+      },
+      {
+       "arm": "span",
+       "design": "band_n320_r0.5_s2",
+       "rate": 0.104
+      }
+     ],
+     "allowed_exceedances": 1,
+     "label": "exceeds",
+     "m": 7,
+     "n_above_ceiling": 6,
+     "n_unavailable": 0,
+     "observed_exceedances": 7
+    },
+    "control": {
+     "above_ceiling": [],
+     "allowed_exceedances": 1,
+     "label": "holds",
+     "m": 5,
+     "n_above_ceiling": 0,
+     "n_unavailable": 0,
+     "observed_exceedances": 0
+    },
+    "unbalanced": {
+     "above_ceiling": [
+      {
+       "arm": "span",
+       "design": "n200_r0.8_s1.5",
+       "rate": 0.404
+      },
+      {
+       "arm": "span",
+       "design": "n200_r0.8_s2",
+       "rate": 0.724
+      }
+     ],
+     "allowed_exceedances": 1,
+     "label": "exceeds",
+     "m": 4,
+     "n_above_ceiling": 2,
+     "n_unavailable": 0,
+     "observed_exceedances": 2
+    }
+   },
+   "rule": "p < alpha"
+  },
+  "total": {
+   "arms": [
+    "total"
+   ],
+   "families": {
+    "balanced": {
+     "above_ceiling": [],
+     "allowed_exceedances": 1,
+     "label": "holds",
+     "m": 7,
+     "n_above_ceiling": 0,
+     "n_unavailable": 0,
+     "observed_exceedances": 1
+    },
+    "control": {
+     "above_ceiling": [],
+     "allowed_exceedances": 1,
+     "label": "holds",
+     "m": 5,
+     "n_above_ceiling": 0,
+     "n_unavailable": 0,
+     "observed_exceedances": 0
+    },
+    "unbalanced": {
+     "above_ceiling": [
+      {
+       "arm": "total",
+       "design": "n200_r0.8_s1.5",
+       "rate": 0.432
+      },
+      {
+       "arm": "total",
+       "design": "n200_r0.8_s2",
+       "rate": 0.87
+      }
+     ],
+     "allowed_exceedances": 1,
+     "label": "exceeds",
+     "m": 4,
+     "n_above_ceiling": 2,
+     "n_unavailable": 0,
+     "observed_exceedances": 2
+    }
+   },
+   "rule": "p < alpha"
+  }
+ },
+ "reproduction": {
+  "passed": true,
+  "rows_compared": 352
+ },
+ "rule": "stage_span_paper_grade_decision.judge_rates (count plus Bonferroni ceiling) per family; a reading with fewer than 450 available units is unavailable",
+ "rule_version": 1,
+ "settings_hash": "ff52091e0bf085c8c0703bc97a6df71d2bbf04a6d87d22122deefca5a5b0157e",
+ "verdict": "reference_failed",
+ "within_group": {
+  "completed": 8000,
+  "failed": 0,
+  "failed_by_cell": {},
+  "inconsistent": 0,
+  "inconsistent_by_cell": {}
+ }
+}

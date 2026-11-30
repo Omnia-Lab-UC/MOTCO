@@ -1361,9 +1361,48 @@ Rejections of 500 on the anchor, unrestricted → within group, on one fit, stat
 - **Where the wider group is the smaller**, the draws bring `angle` and `shape` back within their
   ceiling at every column.
 - **They leave `delta` above it in every dispersion family.** That part of the excess is not the exchange of
-  residuals between groups. The design's untested guess is the in-sample stage fit, which follows
-  the wider group's noise more. Its diagnosis is roadmap open item 17.
+  residuals between groups. The design's guess is the in-sample stage fit, which follows the wider
+  group's noise more. Its diagnosis (below) did not read the source.
 - **Where the wider group is the larger**, they raise `delta`.
+
+**Where the `delta` excess comes from: unread (`reference_failed`).** The
+[dispersion diagnosis](reports/dispersion-diagnosis-2026-11-30.md) (2026-11-30, roadmap item 29)
+reran sixteen of these null designs at their seeds, every one reproducing its committed counts. On
+the same samples, draws and rank, it measured each unit on a stage basis fitted to a second sample of
+the same population (production at the unit's CV rank), under within-group draws. Its rule, fixed
+before any unit ran, judged that basis in three families and stopped at the first that failed:
+`control` (equal dispersion; is the basis a valid reference?), then `balanced`, then `unbalanced`.
+Rejections of 500, `delta` / `angle` / `shape` under within-group draws:
+
+| family | own fitted basis (recorded) | independent basis (judged) |
+|---|---|---|
+| `control`: five designs at equal dispersion | holds: 17–36 | **fails**: `angle` in the band 42 (ceiling 39); the rest 13–29 |
+| `balanced`: seven designs, s = 1.25–2 | exceeds: `delta` 80–497; `angle` 43 at δ = 0.5, 233 in the band | **fails**: `angle` in the band 49 (ceiling 40); `delta` 14–34 |
+| `unbalanced`: shares 0.8 and 0.2, s = 1.5 and 2 | exceeds: `delta` 137–288 | holds: 13–34 |
+
+- **The verdict is `reference_failed`.** In the weak-stage band (δ = 0.05, held-out AUROC
+  0.58–0.66) a basis the measured samples did not fit loses size on `angle` at equal dispersion,
+  so it is no reference there, and nothing is read about the source of the excess. The guess is
+  neither confirmed nor refuted.
+- **Beside the verdict, deciding nothing.** On the independent basis `delta` reads 13–34 of 500 in
+  every design. On the own basis the wider group's path is the longer one in 86–99 % of units, by
+  1.3–16.8 % in the mean outside the band. On the independent basis it is the longer one in 44–56 %,
+  within ±0.4 % at δ = 2.0. In the band the independent basis keeps 0.31–0.41 of the own-score path,
+  and the second group's path is longer on it even at equal dispersion (+61 %).
+- **What it means for a permutation null in a fixed fitted basis.** Nothing new is established: no
+  null that keeps production's fitted basis fixed is known to hold size under unequal dispersion, and
+  the within-group draws do not.
+- **A null that refits the stage space in every draw** (Freedman–Lane on the features, production
+  refitted at the unit's rank in every within-group draw) was recorded and not judged. It holds in
+  `unbalanced` (at most 21 of 500) and reads 0–22 at δ = 2.0. It exceeds in `control` and
+  `balanced` at δ = 0.5 and in the band (51 of 500 at equal dispersion, 198 at s = 2). Its power was
+  not read, and it is not a package option of the harness or of `motco analyze`.
+- **No cohort can run the judged arm.** It needs a second sample of the same population. It was read
+  to locate the excess, not as a remedy, and a split-sample version was not read.
+- **How far it carries.** In simulation, on null data with Gaussian noise, one scale applied to every
+  feature of one group, three stages and no covariates. No real cohort's dispersion was read. Whether
+  a basis fitted elsewhere holds size at a weak stage effect is roadmap open item 18. Open item 17
+  waits on it.
 
 **Limits.**
 
