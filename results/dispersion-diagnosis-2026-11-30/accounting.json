@@ -1,0 +1,50 @@
+{
+ "complete_units": 8000,
+ "diagnosis": {
+  "independent_failed": 0,
+  "independent_failed_by_design": {},
+  "own_completed": 8000,
+  "own_failed": 0,
+  "own_failed_by_design": {},
+  "refit_failed": 0,
+  "refit_failed_by_design": {},
+  "refit_inconsistent": 0,
+  "refit_inconsistent_by_design": {}
+ },
+ "duplicate_records": 0,
+ "expected_units": 8000,
+ "failed_units": 0,
+ "failures_by_cell": {},
+ "failures_by_error": {},
+ "missing_units": 0,
+ "profile": "diagnosis",
+ "recorded_core_hours": 50.984511069215884,
+ "settings_hash": "ff52091e0bf085c8c0703bc97a6df71d2bbf04a6d87d22122deefca5a5b0157e",
+ "stage_seconds_median": {
+  "diagnosis": 4.555950108915567,
+  "diagnosis_independent": 0.8013643343001604,
+  "diagnosis_own": 0.27741199918091297,
+  "diagnosis_refit": 3.4714549351483583,
+  "evaluation": 0.5073015540838242,
+  "fit": 12.807804696261883,
+  "group_dispersion_unit": 14.832593228667974,
+  "parent_unit": 14.28747871518135,
+  "pca_matched": 0.5255060587078333,
+  "scan": 0.07972519658505917,
+  "split": 0.0837147906422615,
+  "within_group": 0.5382941793650389
+ },
+ "unit_seconds": {
+  "max": 63.25255291396752,
+  "median": 19.40323295816779,
+  "q90": 33.82760949470103
+ },
+ "unit_settings_hash": "1621766cb4239c72833569330442d077b7a3b4afca41e2d923ad612628a1ec12",
+ "within_group": {
+  "completed": 8000,
+  "failed": 0,
+  "failed_by_cell": {},
+  "inconsistent": 0,
+  "inconsistent_by_cell": {}
+ }
+}

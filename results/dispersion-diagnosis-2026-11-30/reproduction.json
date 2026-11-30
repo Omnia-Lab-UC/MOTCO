@@ -1,0 +1,101 @@
+{
+ "by_design": {
+  "band_n320_r0.5_s2": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "band_n320_r0.8": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "n200": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "n200_delta0.5_r0.5_s2": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "n200_delta0.5_r0.8": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "n200_r0.2_s1.5": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "n200_r0.2_s2": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "n200_r0.5_s1.25": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "n200_r0.5_s1.5": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "n200_r0.5_s2": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "n200_r0.8": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "n200_r0.8_s1.5": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "n200_r0.8_s2": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "n500_r0.5_s2": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "n500_r0.8": {
+   "differing": 0,
+   "rows_compared": 22
+  },
+  "n80_r0.5_s2": {
+   "differing": 0,
+   "rows_compared": 22
+  }
+ },
+ "designs": [
+  "band_n320_r0.5_s2",
+  "band_n320_r0.8",
+  "n200",
+  "n200_delta0.5_r0.5_s2",
+  "n200_delta0.5_r0.8",
+  "n200_r0.2_s1.5",
+  "n200_r0.2_s2",
+  "n200_r0.5_s1.25",
+  "n200_r0.5_s1.5",
+  "n200_r0.5_s2",
+  "n200_r0.8",
+  "n200_r0.8_s1.5",
+  "n200_r0.8_s2",
+  "n500_r0.5_s2",
+  "n500_r0.8",
+  "n80_r0.5_s2"
+ ],
+ "differing": [],
+ "files": {
+  "results/group-dispersion-2026-11-24/columns/cell_table.csv": "ba54bddd1563b70069e074d02fbfb66ad5f7597db748c00eb62237f06f50af86",
+  "results/group-dispersion-2026-11-24/columns/rate_table.csv": "8846037ce6ea0f8e91bfed93e6125a628aa4a01a5b1a04acac6a60a4ae3c660a",
+  "results/group-dispersion-2026-11-24/columns/settings.json": "098763cc2a4890d6f263a94296840defdbe33905e5d7b2eb5e68b066d79b9730",
+  "results/group-dispersion-2026-11-24/columns/within_group_table.csv": "9ffd920f8bb0f4df49642ce7eed2cd9babb2c0617fc1f3c85a33f115a5654b4e",
+  "results/group-dispersion-2026-11-24/core/cell_table.csv": "80a1387e12683cf3095f53b0866cc41f7e5bb4763de0dc779b0d68e0dc133260",
+  "results/group-dispersion-2026-11-24/core/rate_table.csv": "b9314ef33258123645b610f9e215242fe679514bcbacf50808600cec1cb5964a",
+  "results/group-dispersion-2026-11-24/core/settings.json": "9cc9a81378b10f6dd2a15df46bf84ddc0dd9c19a4386d2325362377ec6741751",
+  "results/group-dispersion-2026-11-24/core/within_group_table.csv": "99e53dddcb6e8c042a221c3e8f5adacf32f33413a2e1de6690e2574b56a25a1d"
+ },
+ "passed": true,
+ "rows_compared": 352,
+ "source": "group dispersion 2026-11-24, core and columns profiles",
+ "unresolved_rows": []
+}
