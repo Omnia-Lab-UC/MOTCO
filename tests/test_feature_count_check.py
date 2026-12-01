@@ -336,6 +336,11 @@ def test_merge_tables_count_failures_and_duplicates(tmp_path: Path) -> None:
     rates = lsc._read_csv(directory / "rate_table.csv")
     keys = [(r["design"], r["cell"], r["arm"]) for r in rates]
     assert len(keys) == len(set(keys)) == (3 * 13 + 2) * len(ubc.ARMS)
+    ranks = lsc._read_csv(directory / "rank_table.csv")
+    assert {(r["design"], r["cell"], r["rank"]) for r in ranks} == {
+        (design, cell, "2") for design in ("n80", "n200", "n200_delta0.5", "n500")
+        for cell in ubc._cell_names(fcc.block_of(settings, design))
+    }
     anchor = {r["arm"]: r for r in rates if (r["design"], r["cell"]) == ("n80", "anchor")}
     assert anchor["production"]["count"] == "2" and anchor["production"]["failures"] == "1"
     assert anchor["production"]["rejections"] == "0"

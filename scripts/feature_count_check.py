@@ -48,12 +48,13 @@ Subcommands (outputs under ``--out-dir``/``<profile>``/``width_<w>``/, the decis
   under other settings exits naming the differing keys, and a resume skips complete units. A unit that raises is
   recorded as failed with its error; the shard continues. Records hold seeds, statistics and counts only.
 - ``merge --profile … --width …`` — the parent's tables per block, concatenated (``rate_table.csv``,
-  ``paired_table.csv``, ``cell_table.csv``), ``accounting.json`` and ``merged.jsonl`` (per unit; keep off the
-  repository). At width 1, ``core`` and ``band`` write ``reproduction.json``: every design, cell and arm against
-  the parent's committed rate table, exact on available and rejected counts (the gate), every differing row with
-  both counts, and the paired table against the parent's committed one beside it. Widths 4 and 16 of ``core``
-  and ``band`` are merged only once their width-1 reproduction passes (``--allow-unreproduced`` for a smoke;
-  the accounting records it).
+  ``paired_table.csv``, ``cell_table.csv``), the stage-effect scaling run's ``rank_table.csv`` (each strata arm's
+  counts per design, cell and selected rank; descriptive), ``accounting.json`` and ``merged.jsonl`` (per unit;
+  keep off the repository). At width 1, ``core`` and ``band`` write ``reproduction.json``: every design, cell and
+  arm against the parent's committed rate table, exact on available and rejected counts (the gate), every
+  differing row with both counts, and the paired table against the parent's committed one beside it. Widths 4
+  and 16 of ``core`` and ``band`` are merged only once their width-1 reproduction passes
+  (``--allow-unreproduced`` for a smoke; the accounting records it).
 - ``decide`` — ``feature_count_decision.json`` (rule version 1) and ``width_pairs.csv`` from the nine merged
   profile-widths:
 
@@ -553,14 +554,20 @@ def _block_records(records: Sequence[Mapping[str, Any]], block: Mapping[str, Any
 
 
 def merged_tables(records: Sequence[Mapping[str, Any]], settings: Mapping[str, Any]) -> dict[str, list[dict]]:
-    """The parent's rate, paired and cell tables per block, concatenated in block order."""
+    """The parent's rate, paired and cell tables per block, concatenated in block order, and the rank strata.
 
-    tables: dict[str, list[dict]] = {"rates": [], "paired": [], "cells": []}
+    ``ranks`` is the stage-effect scaling run's rank table (``stage_effect_scaling_check.rank_rows``, imported
+    unchanged): per design, cell and selected rank, each strata arm's available and rejected counts. It is
+    descriptive and enters no decision.
+    """
+
+    tables: dict[str, list[dict]] = {"rates": [], "paired": [], "cells": [], "ranks": []}
     for block in settings["blocks"]:
         members = _block_records(records, block)
         tables["rates"].extend(ubc.rate_rows(members, block))
         tables["paired"].extend(ubc.paired_rows(members, block))
         tables["cells"].extend(ubc.cell_rows(members, block))
+        tables["ranks"].extend(ses.rank_rows(members, block))
     return tables
 
 
@@ -683,6 +690,7 @@ def merge(out_dir: Path, profile: str, width: int, *, allow_unreproduced: bool =
     lsc._write_csv(directory / "rate_table.csv", tables["rates"], ubc.RATE_COLUMNS)
     lsc._write_csv(directory / "paired_table.csv", tables["paired"], ubc.PAIRED_COLUMNS)
     lsc._write_csv(directory / "cell_table.csv", tables["cells"], ubc.CELL_COLUMNS)
+    lsc._write_csv(directory / "rank_table.csv", tables["ranks"], ses.RANK_COLUMNS)
     lsc._write_json(directory / "accounting.json", summary)
     result = None
     if int(width) == 1 and profile in REPRODUCED_PROFILES:
