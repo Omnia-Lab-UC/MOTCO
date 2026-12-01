@@ -8,6 +8,17 @@ Every opt-in option listed below leaves all outputs byte-identical while it is u
 
 ## [Unreleased]
 
+## 0.28.0 - 2026-12-01
+
+### Added
+
+- `SemiSyntheticTrajectoryParams.null_feature_copies` appends that many null copies of the reference features to every block: 658·(1 + c) features on three blocks. A copy is one `generate_omics` call per group at zero indicators with the group's effect sizes, cell sizes and noise scales, drawn from its own stream (`np.random.default_rng([seed, NULL_COPY_STREAM, j])`), so the reference features, metadata and indicators of a widened dataset are the dataset without the setting byte for byte, and the copies at one count are the first copies at any larger count. Columns are `<feature>.null<j>` after the reference features. The trajectory construction, its pools, the stage-span plant and the out-of-span direction stay on the reference features. Truth gains a `null_feature_copies` block, its indicators gain zero rows for the copies, and the population trajectories gain the copies' base means. Zero-effect and Type I cells keep the count. `0` normalizes to `None`, the default, which is hash-omitted from cell ids, signatures and dumped study configs. Study configs accept `generator.null_feature_copies` in the baseline and as an axis, and an invalid count fails at load.
+
+### Changed
+
+- `plsda_doubleCV` fits each inner fold once, at the largest candidate rank, and scores every candidate from that fit's leading components when no sparsity design is given; inner-loop fits receive the fold's float arrays instead of its frames. Every output is byte-identical, and a cross-validation at 2,632 features runs several times faster. With a sparsity design every candidate keeps its own fit.
+- `geometry_from_means` measures group-stage means with more than 1,000 columns (`ROW_SPACE_MIN_COLUMNS`) on their coordinates in an orthonormal basis of their row space (`row_space_coordinates`), so no realized-geometry checkpoint decomposes a columns × columns matrix. The statistics agree with the full-column values to rounding; checkpoints of 1,000 columns or fewer are computed as before, byte-identical.
+
 ## 0.27.0 - 2026-11-25
 
 ### Added

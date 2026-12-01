@@ -144,6 +144,40 @@ with a message naming the setting. Study configs accept `generator.stage_dispers
 baseline and as an axis, and a wrong length fails when the config loads or, on an axis, at
 enumeration; `motco simulate` does not expose it.
 
+**Null feature copies.** `null_feature_copies` (a positive integer `c`) appends `c` null copies of
+the reference features to every block, so the three blocks hold `658·(1 + c)` features: 1,468, 524
+and 640 columns at `c = 3`. A null copy is the generator's own draw of the reference with no
+differential feature at any stage in either group, one `generate_omics` call per group at zero
+indicators with the group's effect sizes, cell sizes and noise scales. Its features have the
+reference means and covariance and the same mean in every group × stage cell, independent of the
+reference features and of every other copy.
+
+```python
+SemiSyntheticTrajectoryParams(
+    seed=1,
+    n_samples=80,
+    null_feature_copies=15,  # 10,528 features: 658 reference, 9,870 with no signal
+)
+```
+
+Copy `j` (`1 … c`) is drawn from `np.random.default_rng([seed, NULL_COPY_STREAM, j])` after the
+dataset's own sampling, so the reference features, the metadata and the indicators are the dataset
+without the setting byte for byte, and the copies at one count are the first copies at any larger
+count. Each block holds its reference features first, then the copies in order, named
+`<feature>.null<j>` (`null_copy_feature_name`). The dispersion settings reach the copies. The
+trajectory construction stays on the reference features: the surgeries and their pools, the
+stage-span plant with its pooled scales, and the out-of-span direction with its support are
+computed as without the setting, and no copy is planted. Truth records
+`truth["null_feature_copies"]` with the count and each block's reference and total feature counts;
+its indicator matrices gain zero rows for the copies, and the population trajectories gain the
+copies' base means. A zero-effect cell keeps the count. `0` normalizes to `None`, the default, under
+which generation, truth, cell ids, parameter signatures, matched seeds and dumped study configs are
+byte-identical to the generator before the field existed; a negative or non-integer count is
+rejected naming the setting. Study configs accept `generator.null_feature_copies` in the baseline
+and as an axis (`null` and `0` mean no copies; an invalid value fails at load); `motco simulate`
+does not expose it. A null copy at a non-zero effect is checked against InterSIM at `p.DMP` = 0
+(`simulations/FIDELITY.md`); independence between copies and from the reference features is assumed.
+
 **Migration.** Before `default-joint-magnitude-construction` the default was `'all'`. Code that
 relied on the default and wants the old construction must pass `magnitude_kind="all"` (or
 `--magnitude-kind all`). The committed historical study configs under

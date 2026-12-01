@@ -183,6 +183,31 @@ gains a ``stage_dispersion`` block (each stage's multiplier and its square). A
 zero-effect cell keeps the setting. All ones normalizes to ``None``, the
 default; absent, every dataset, truth record, cell id and signature is
 unchanged.
+
+**Null feature copies (opt-in).** ``null_feature_copies`` (a positive integer
+``c``) appends ``c`` null copies of the reference features to every block, so
+the three blocks hold ``658·(1 + c)`` features. A null copy is the generator's
+own draw of the reference with no differential feature at any stage in either
+group: for each group one :func:`generate_omics` call with every indicator at
+zero and the group's effect sizes, cell sizes and noise scales (so the
+dispersion settings reach the copies), the first group first. Its features have
+the reference means and covariance, the same mean in every group × stage cell,
+and no dependence on the reference features or on another copy. Copy ``j``
+(``1 … c``) is drawn from ``np.random.default_rng([seed, NULL_COPY_STREAM,
+j])`` after the dataset's own sampling, so the reference features, the
+metadata, the indicators and the group transform are the dataset without the
+setting byte for byte, and the copies at one count are the first copies at any
+larger count. Each block holds its reference features first, then the copies in
+order, named ``<feature>.null<j>``. The trajectory construction stays on the
+reference features: indicators, surgeries and their pools, the stage-span plant
+with its pooled scales and the out-of-span direction are computed as without
+the setting, and no copy is planted. Truth gains a ``null_feature_copies``
+block (the count and each block's reference and total feature counts), its
+indicator matrices gain zero rows for the copies, and the population
+trajectories gain the copies' base means in every cell. The count is part of
+the design, so a zero-effect cell keeps it. ``0`` normalizes to ``None``, the
+default; absent, no line of the copies' path runs and every dataset, truth
+record, cell id and signature is unchanged.
 """
 
 from __future__ import annotations
@@ -306,6 +331,11 @@ class SemiSyntheticTrajectoryParams:
     where that is set; see the module docstring. A sequence is held as a tuple
     of floats; all ones normalizes to ``None``, the default, which is omitted
     from cell ids and signatures.
+    ``null_feature_copies`` (a positive integer ``c``) appends ``c`` null
+    copies of the reference features to every block, each drawn on its own
+    stream with no differential feature; see the module docstring. ``0``
+    normalizes to ``None``, the default, which is omitted from cell ids and
+    signatures.
     """
 
     seed: int
@@ -332,10 +362,15 @@ class SemiSyntheticTrajectoryParams:
     span_scale: SpanScale | None = None
     group_dispersion_scale: float | None = None
     stage_dispersion_scale: tuple[float, ...] | None = None
+    null_feature_copies: int | None = None
 
     def __post_init__(self) -> None:
         if self.construction == "surgery":
             object.__setattr__(self, "construction", None)
+        copies = self.null_feature_copies
+        if isinstance(copies, int | np.integer) and not isinstance(copies, bool):
+            # No copies is the reference width: the hash-omitted spelling.
+            object.__setattr__(self, "null_feature_copies", None if copies == 0 else int(copies))
         alignment = self.span_alignment
         if isinstance(alignment, int | float | np.integer | np.floating) and not isinstance(alignment, bool):
             if alignment == 0:
@@ -467,6 +502,19 @@ def generate_semisynthetic_trajectory(
         }
     if plant is not None:
         truth.update(plant.truth)
+    if params.null_feature_copies is not None:
+        # After every draw of the dataset's own stream: each copy has its own.
+        blocks, population_trajectories = _append_null_copies(
+            ref,
+            params,
+            {"methylation": methylation, "expression": expression, "proteomics": proteomics},
+            population_trajectories,
+            truth,
+            deltas=(deltas_a, deltas_b),
+            sizes=(group_a_sizes, group_b_sizes),
+            noise=(noise_a, noise_b),
+        )
+        methylation, expression, proteomics = blocks["methylation"], blocks["expression"], blocks["proteomics"]
 
     return SemiSyntheticTrajectoryDataset(
         methylation=methylation,
@@ -526,6 +574,19 @@ def _validate_params(params: SemiSyntheticTrajectoryParams) -> None:
         _validate_group_stage_sizes(params)
     _validate_group_dispersion(params)
     validate_stage_dispersion(params)
+    validate_null_feature_copies(params)
+
+
+def validate_null_feature_copies(params: SemiSyntheticTrajectoryParams) -> None:
+    """Reject a ``null_feature_copies`` that is not a positive integer."""
+
+    copies = params.null_feature_copies
+    if copies is None:
+        return
+    if isinstance(copies, bool) or not isinstance(copies, int | np.integer) or int(copies) < 1:
+        raise SemiSyntheticTrajectoryError(
+            f"null_feature_copies must be a positive integer (0 or None for no copies); got {copies!r}."
+        )
 
 
 def validate_stage_dispersion(params: SemiSyntheticTrajectoryParams) -> None:
@@ -1217,6 +1278,124 @@ def _build_population_trajectories(
         values = np.vstack([by_group[group][layer] for group in params.group_labels])
         layers[layer] = pd.DataFrame(values, index=index, columns=feature_names[layer])
     return PopulationTrajectories(layers=layers)
+
+
+# --------------------------------------------------------------------------- #
+# Null feature copies
+# --------------------------------------------------------------------------- #
+
+#: Stream of the null feature copies: copy ``j`` (``1 … c``) is drawn from
+#: ``np.random.default_rng([seed, NULL_COPY_STREAM, j])``, never the sampling
+#: stream, so a copy depends on neither the dataset's draws nor the count.
+NULL_COPY_STREAM = 0xFC0F
+
+
+def null_copy_feature_name(feature: str, copy: int) -> str:
+    """The column name of ``feature`` in null copy ``copy`` (``1 … c``)."""
+
+    return f"{feature}.null{copy}"
+
+
+def _reference_feature_names(ref: IntersimReference) -> dict[OmicsLayer, list[str]]:
+    return {
+        "methylation": list(ref.cpg_names),
+        "expression": list(ref.gene_names),
+        "proteomics": list(ref.protein_names),
+    }
+
+
+def _zero_indicators(ref: IntersimReference, n_stages: int) -> _GroupIndicators:
+    return _GroupIndicators(
+        methyl=np.zeros((ref.n_cpg, n_stages)),
+        expr=np.zeros((ref.n_gene, n_stages)),
+        protein=np.zeros((ref.n_protein, n_stages)),
+    )
+
+
+def _append_null_copies(
+    ref: IntersimReference,
+    params: SemiSyntheticTrajectoryParams,
+    blocks: Mapping[OmicsLayer, pd.DataFrame],
+    population: PopulationTrajectories,
+    truth: dict[str, Any],
+    *,
+    deltas: tuple[tuple[float, float, float], tuple[float, float, float]],
+    sizes: tuple[list[int], list[int]],
+    noise: tuple[float | tuple[float, ...] | None, float | tuple[float, ...] | None],
+) -> tuple[dict[OmicsLayer, pd.DataFrame], PopulationTrajectories]:
+    """Append ``params.null_feature_copies`` null copies to every block, truth and population.
+
+    Each copy is one :func:`generate_omics` call per group at zero indicators
+    with the group's effect sizes, cell sizes and noise scales, the first group
+    first, on the copy's own stream. Its rows follow the reference rows (the
+    same cells in the same order). Truth's indicator matrices gain zero rows,
+    and the population trajectories gain each copy's base means (with zero
+    indicators the cell means of a group are its base means at every stage).
+    """
+
+    copies = int(params.null_feature_copies or 0)
+    names = _reference_feature_names(ref)
+    zeros = _zero_indicators(ref, params.n_stages)
+    drawn: dict[OmicsLayer, list[np.ndarray]] = {layer: [] for layer in _OMICS_LAYERS}
+    for copy in range(1, copies + 1):
+        rng = np.random.default_rng([params.seed, NULL_COPY_STREAM, copy])
+        gen_a = _generate_group(rng, ref, zeros, deltas[0], sizes[0], noise_scale=noise[0])
+        gen_b = _generate_group(rng, ref, zeros, deltas[1], sizes[1], noise_scale=noise[1])
+        drawn["methylation"].append(np.vstack([gen_a.methylation, gen_b.methylation]))
+        drawn["expression"].append(np.vstack([gen_a.expression, gen_b.expression]))
+        drawn["proteomics"].append(np.vstack([gen_a.proteomics, gen_b.proteomics]))
+
+    widened: dict[OmicsLayer, pd.DataFrame] = {}
+    for layer in _OMICS_LAYERS:
+        frame = blocks[layer]
+        columns = list(frame.columns) + [
+            null_copy_feature_name(feature, copy) for copy in range(1, copies + 1) for feature in names[layer]
+        ]
+        index = pd.Index(columns)
+        if not index.is_unique:
+            duplicated = sorted(set(index[index.duplicated()].astype(str)))
+            raise SemiSyntheticTrajectoryError(
+                f"null_feature_copies={copies} gives duplicate {layer} column names: {duplicated[:5]}."
+            )
+        widened[layer] = pd.DataFrame(
+            np.hstack([frame.to_numpy(), *drawn[layer]]), index=frame.index, columns=columns
+        )
+
+    base = {
+        label: omic_population_means(
+            indicators_methyl=zeros.methyl,
+            indicators_expr=zeros.expr,
+            indicators_protein=zeros.protein,
+            delta_methyl=group_deltas[0],
+            delta_expr=group_deltas[1],
+            delta_protein=group_deltas[2],
+            reference=ref,
+        )
+        for label, group_deltas in zip(params.group_labels, deltas, strict=True)
+    }
+    population_layers: dict[OmicsLayer, pd.DataFrame] = {}
+    for layer in _OMICS_LAYERS:
+        frame = population.layers[layer]
+        copy_means = np.vstack([base[label][layer] for label in params.group_labels])
+        population_layers[layer] = pd.DataFrame(
+            np.hstack([frame.to_numpy(), *([copy_means] * copies)]),
+            index=frame.index,
+            columns=widened[layer].columns,
+        )
+
+    for label in params.group_labels:
+        indicators = truth["indicators"][label]
+        for layer in _OMICS_LAYERS:
+            matrix = indicators[layer]
+            indicators[layer] = np.vstack([matrix, np.zeros((matrix.shape[0] * copies, matrix.shape[1]))])
+    truth["null_feature_copies"] = {
+        "copies": copies,
+        "features": {
+            layer: {"reference": len(names[layer]), "total": len(names[layer]) * (1 + copies)}
+            for layer in _OMICS_LAYERS
+        },
+    }
+    return widened, PopulationTrajectories(layers=population_layers)
 
 
 # --------------------------------------------------------------------------- #

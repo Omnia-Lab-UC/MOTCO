@@ -36,6 +36,15 @@ PREDICTIVE_COORDINATES: tuple[str, ...] = ("predictive", "predictive_orthonormal
 #: largest are zero when the predictive subspace's rank is read.
 PREDICTIVE_RANK_TOLERANCE = 1e-10
 
+#: Group-stage means with more columns than this are measured on their
+#: coordinates in an orthonormal basis of their own row space (at most
+#: groups × stages dimensions), so that ``shape`` never aligns configurations
+#: through a columns × columns matrix. At this many columns or fewer the means
+#: are measured as given. The generator's widest block-joint checkpoint
+#: without null feature copies has 658 columns, and the narrowest three-block
+#: checkpoint with one copy 1,316.
+ROW_SPACE_MIN_COLUMNS = 1000
+
 
 def predictive_directions(model: Any, *, tolerance: float = PREDICTIVE_RANK_TOLERANCE) -> np.ndarray:
     """An orthonormal basis ``V`` (A × r) of the row space of a fitted PLS model's ``y_loadings_``.
@@ -389,6 +398,17 @@ def geometry_from_means(
     ``angle`` is unavailable when a group's path has zero length, or when the
     selected orientation estimator leaves it undefined (a zero net
     displacement under ``"net_displacement"``).
+
+    Means with more than :data:`ROW_SPACE_MIN_COLUMNS` columns are replaced by
+    their coordinates in an orthonormal basis of their row space (``Rᵀ`` of
+    the reduced QR of the transposed means), at most groups × stages columns,
+    before anything is measured. The map is an isometry on the span of the
+    means, so every distance, displacement direction, principal axis and
+    Procrustes residual the statistics use is the full-column one: path
+    lengths, ``delta``, ``angle`` and ``shape`` agree with the full-column
+    values to rounding, and no columns × columns matrix is formed. At
+    :data:`ROW_SPACE_MIN_COLUMNS` columns or fewer the means are measured as
+    given, byte-identical to the computation before the threshold existed.
     """
 
     if isinstance(means, pd.DataFrame) and isinstance(means.index, pd.MultiIndex):
@@ -402,6 +422,8 @@ def geometry_from_means(
     expected_rows = n_groups * n_stages
     if ordered.shape[0] != expected_rows:
         raise ValueError(f"Expected {expected_rows} group-stage means, got {ordered.shape[0]}.")
+    if ordered.shape[1] > ROW_SPACE_MIN_COLUMNS:
+        ordered = row_space_coordinates(ordered)
 
     contrast = [list(range(group * n_stages, (group + 1) * n_stages)) for group in range(n_groups)]
     identity = np.eye(expected_rows)
@@ -423,6 +445,31 @@ def geometry_from_means(
         shape=float(shapes[0, 1]) if shape_available else None,
         availability={"delta": True, "angle": angle_available, "shape": shape_available},
     )
+
+
+def row_space_coordinates(rows: np.ndarray) -> np.ndarray:
+    """Coordinates of ``rows`` (m × p) in an orthonormal basis of a space holding their row space.
+
+    The reduced QR of ``rowsᵀ`` gives ``rowsᵀ = Q·R`` with ``Q`` (p × m)
+    orthonormal, so ``rows = Rᵀ·Qᵀ`` and ``Rᵀ`` (m × m) holds every row's
+    coordinates: distances, inner products and orthogonal alignments among the
+    rows are those of the full columns. Only the p × m input is decomposed.
+
+    Rows equal in the input keep equal coordinates (the QR alone would leave
+    them apart by rounding), so a zero stage step, a zero net displacement or a
+    constant trajectory stays exactly zero and meets the statistics'
+    degeneracy tolerances as it does on the full columns.
+    """
+
+    matrix = np.asarray(rows, dtype=float)
+    _, upper = np.linalg.qr(matrix.T, mode="reduced")
+    coordinates = np.ascontiguousarray(upper.T)
+    for later in range(1, matrix.shape[0]):
+        for earlier in range(later):
+            if np.array_equal(matrix[later], matrix[earlier]):
+                coordinates[later] = coordinates[earlier]
+                break
+    return coordinates
 
 
 def flatten_geometry_diagnostics(diagnostics: Mapping[str, Any]) -> dict[str, float | int | str | None]:
