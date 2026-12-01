@@ -1,0 +1,28 @@
+{
+ "block_hashes": {
+  "band_n80": "a17ad70d9ffb4f8335937efee7a672d1ad2e205a038ab774eb66186ef8186b1c"
+ },
+ "complete_units": 1000,
+ "duplicate_records": 0,
+ "expected_units": 1000,
+ "failed_units": 0,
+ "failures_by_cell": {},
+ "failures_by_error": {},
+ "missing_units": 0,
+ "profile": "small",
+ "recorded_core_hours": 5.493041416287112,
+ "settings_hash": "7e7a9e7e6ef031bee2f7a8bf86015a5fe7b5acfd653d367b408fd975d8d53c6c",
+ "stage_seconds_median": {
+  "evaluation": 0.4775175894610584,
+  "fit": 12.586601237999275,
+  "pca_matched": 0.6116361382883042,
+  "scan": 2.3898509768769145,
+  "split": 0.0716363254468888
+ },
+ "unit_seconds": {
+  "max": 26.925859516952187,
+  "median": 19.781317612621933,
+  "q90": 21.621558469347654
+ },
+ "width": 16
+}

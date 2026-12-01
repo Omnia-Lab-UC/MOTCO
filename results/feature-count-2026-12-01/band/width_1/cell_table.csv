@@ -1,0 +1,12 @@
+design,cell,trajectory_mode,effect_size,span_alignment,span_support,completed,failures,rank_q10,rank_median,rank_q90,auroc_median,capture_group_difference_median,capture_pooled_stage_median,pca_matched_rank_equal,concat_dimension,n_features,scan_hits_median,fdr_discoveries_median,n_population_null_median,scan_fdp_mean,scan_fdp_units,fdr_fdp_mean,fdr_fdp_units
+band_n320,anchor,none,0,,,500,0,5,10,19,0.664484,,0.287931,1,,658,0,0,658,0.038,500,0.028,500
+band_n320,translation,translation,1,,,500,0,4,8,18,0.638498,,0.258892,1,,658,0,0,658,0.04,500,0.028,500
+band_n320,magnitude_e0.5,magnitude,0.5,,,200,0,7,11,19,0.739282,0.382331,0.382331,1,,658,0,0,419,0.02625,200,0.0185106,200
+band_n320,magnitude_e1,magnitude,1,,,200,0,8,11,19,0.796366,0.448241,0.448241,1,,658,0,0,419,0.02375,200,0.0219203,200
+band_n320,magnitude_e2,magnitude,2,,,200,0,7,9,11,0.863177,0.549388,0.549388,1,,658,0,0,419,0.021,200,0.0202114,200
+band_n320,orient_e0.25_phi0,orientation,0.25,0,,200,0,4.9,9,19,0.65921,0.268243,0.275933,1,,658,0,0,419,0.03,200,0.018587,200
+band_n320,orient_e0.5_phi0,orientation,0.5,0,,200,0,3,8,19,0.635976,0.233258,0.238732,1,,658,0,0,419,0.0275,200,0.0186667,200
+band_n320,orient_e1_phi0,orientation,1,0,,200,0,2,4,9.1,0.564247,0.104757,0.106163,1,,658,0,0,419,0.0225,200,0.0208019,200
+band_n320,shape_e0.25,shape,0.25,,,200,0,4.9,9,19,0.657903,0.249438,0.276022,1,,658,0,0,419,0.0275,200,0.0185106,200
+band_n320,shape_e0.5,shape,0.5,,,200,0,5,9,19,0.649092,0.226741,0.266379,1,,658,0,0,419,0.0325,200,0.018587,200
+band_n320,shape_e1,shape,1,,,200,0,3,8,19,0.639042,0.189372,0.256261,1,,658,0,0,419,0.0316667,200,0.018587,200

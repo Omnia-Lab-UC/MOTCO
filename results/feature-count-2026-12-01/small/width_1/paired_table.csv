@@ -1,0 +1,7 @@
+design,cell,trajectory_mode,effect_size,span_alignment,span_support,arm,n_paired,rate_production,rate_arm,difference,b,c,p_gain,p_loss,p_two_sided
+band_n80,anchor,none,0,,,scan,500,0.04,0.056,-0.016,23,15,0.928347,0.127938,0.255875
+band_n80,anchor,none,0,,,fdr,500,0.04,0.044,-0.004,18,16,0.696204,0.432083,0.864166
+band_n80,anchor,none,0,,,total,500,0.04,0.048,-0.008,13,9,0.856861,0.261734,0.523467
+band_n80,translation,translation,1,,,scan,500,0.038,0.052,-0.014,20,13,0.918622,0.148103,0.296206
+band_n80,translation,translation,1,,,fdr,500,0.038,0.044,-0.006,17,14,0.763435,0.36005,0.7201
+band_n80,translation,translation,1,,,total,500,0.038,0.05,-0.012,14,8,0.9331,0.143139,0.286279
