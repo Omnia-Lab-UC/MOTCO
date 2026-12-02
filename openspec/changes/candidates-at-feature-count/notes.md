@@ -1,0 +1,189 @@
+# Notes
+
+## Exploratory probes (2026-12-02; not results)
+
+Run on the office workstation from `main` at `eea6ed7` (MOTCO 0.28.0) before the proposal was written, with BLAS pinned to one thread and 12 workers on 24 threads. The scripts were scratch files outside the repository and are not committed.
+
+- **Seeds.** Datasets were built by `feature_count_check.profile_settings` and `univariate_baseline_check.unit_inputs` on the run's design names with the base seed replaced by 990019, so `latent_space_comparison.generator_seed(990019, design, replicate)`. Replicates 0–5 carried the fits, 10 the exactness checks and 20 the evaluation timing. These seeds are spent: no unit of this change may reuse them (the driver derives its seeds from base seed 2043). 990019 stands beside the spent 990008, 990009, 990017 and 990018.
+- **No test was read.** Every fit ran with `permutations = 0`. The one step that drew permutations (probe 3) kept seconds only.
+- **Cell.** The anchor of each design, so every dataset is null in the group.
+
+### 1. One fit per inner fold and keep fraction
+
+**Question.** Can the sparse cross-validation avoid fitting every (rank, keep fraction) candidate from scratch without changing any output?
+
+**Construction.** From the script, `motco.stats.pls._candidate_auroc` was replaced for the inner loop's array folds: one `SparsePLSDA` fit per inner fold and keep fraction at rank 19, each candidate rank scored by `roc_auc_score` on `_leading_components(model, rank).predict`. The outer scores and the refits went through the package unchanged. Each unit was fitted both ways with `integration_params["sparsity"] = {"scope": "block", "keep_fractions": [1.0, 0.5, 0.2, 0.1, 0.05]}` and the study configs' cross-validation (3 inner and 4 outer folds, 5 repeats, at most 20 components, rank floor 2).
+
+**Checks.** The latent matrix (`np.array_equal`) and the metadata (rank, AUROC, selected keep fraction, support; compared as sorted JSON) of the two routes:
+
+| design | features | selected rank, keep fraction | as packaged | one fit per keep fraction | identical |
+|---|---|---|---|---|---|
+| `n80` | 658 | 2, 1.0 | 31.2 s | 7.8 s | yes |
+| `n80` | 2,632 | 2, 0.5 | 101.0 s | 16.6 s | yes |
+| `n80` | 10,528 | 2, 0.2 | 376.9 s | 54.0 s | yes |
+| `n200` | 2,632 | 2, 0.5 | 168.6 s | 25.6 s | yes |
+| `n200_delta0.5` | 658 | 2, 1.0 | 61.6 s | 12.1 s | yes |
+| `band_n320` | 658 | 19, 1.0 | 86.5 s | 15.5 s | yes |
+
+The patched route made 300 inner fits per unit (60 inner folds × 5 fractions) where the package makes 5,400.
+
+### 2. The three fits on null datasets at three widths
+
+**Question.** What does each candidate's fit keep of the stage program as null features are added, and what does the sparse fit cost?
+
+**Construction.** Production, `weighted` (`block_weighting = "equal_variance"`) and `sparse_block` (probe 1's patched route) on the same dataset; `evaluate_semisynthetic_trajectory` with `span_capture` and no permutation for the capture. Six replicates of `n80`, `n200` and `n200_delta0.5`, two of `n500` and `band_n320`, at widths 1, 4 and 16.
+
+**The fit** (ranks as selected in each unit; median held-out AUROC; median share of the pooled stage program inside the span; for the sparse fit the selected keep fractions; fit seconds, median):
+
+| design | width | arm | ranks | AUROC | capture | keep fraction | seconds |
+|---|---|---|---|---|---|---|---|
+| `n80` | 1 | production | 2 2 2 3 2 2 | 1.000 | 0.931 | | 1.8 |
+| | | `weighted` | 2 ×6 | 1.000 | 0.933 | | 1.8 |
+| | | `sparse_block` | 2 ×6 | 1.000 | 0.931 | 1.0 ×5, 0.5 | 10.1 |
+| `n80` | 4 | production | 4 3 3 4 3 3 | 1.000 | 0.768 | | 2.7 |
+| | | `weighted` | 2 ×6 | 1.000 | 0.750 | | 2.6 |
+| | | `sparse_block` | 2 ×6 | 1.000 | 0.883 | 0.5 ×6 | 17.4 |
+| `n80` | 16 | production | 6 7 6 6 9 6 | 0.985 | 0.424 | | 7.9 |
+| | | `weighted` | 4 5 4 4 4 4 | 0.997 | 0.432 | | 7.4 |
+| | | `sparse_block` | 2 ×6 | 1.000 | 0.877 | 0.2 ×3, 0.1 ×3 | 60.5 |
+| `n200` | 1 | production | 2 ×6 | 1.000 | 0.971 | | 2.2 |
+| | | `weighted` | 2 ×6 | 1.000 | 0.975 | | 2.2 |
+| | | `sparse_block` | 2 ×6 | 1.000 | 0.971 | 1.0 ×6 | 12.5 |
+| `n200` | 4 | production | 2 3 3 2 2 3 | 1.000 | 0.889 | | 4.5 |
+| | | `weighted` | 2 ×6 | 1.000 | 0.886 | | 4.5 |
+| | | `sparse_block` | 2 ×6 | 1.000 | 0.927 | 1.0 ×3, 0.5 ×3 | 27.3 |
+| `n200` | 16 | production | 4 5 5 4 5 4 | 1.000 | 0.669 | | 37.8 |
+| | | `weighted` | 3 3 4 3 4 3 | 1.000 | 0.665 | | 32.6 |
+| | | `sparse_block` | 2 ×6 | 1.000 | 0.937 | 0.2 ×6 | 228.7 |
+| `n200_delta0.5` | 1 | production | 3 ×6 | 1.000 | 0.905 | | 2.3 |
+| | | `weighted` | 3 ×6 | 1.000 | 0.912 | | 2.2 |
+| | | `sparse_block` | 3 2 3 2 2 2 | 1.000 | 0.903 | 1.0 ×4, 0.5, 0.2 | 12.9 |
+| `n200_delta0.5` | 4 | production | 8 7 4 9 5 7 | 1.000 | 0.716 | | 4.8 |
+| | | `weighted` | 7 5 4 10 7 5 | 1.000 | 0.730 | | 4.9 |
+| | | `sparse_block` | 2 2 3 2 2 2 | 1.000 | 0.864 | 0.1 ×5, 0.2 | 27.7 |
+| `n200_delta0.5` | 16 | production | 8 7 7 7 8 8 | 0.930 | 0.364 | | 36.5 |
+| | | `weighted` | 6 7 6 6 7 6 | 0.951 | 0.377 | | 39.2 |
+| | | `sparse_block` | 4 3 3 3 3 3 | 1.000 | 0.838 | 0.05 ×5, 0.1 | 248.6 |
+| `n500` | 1 | production | 2 2 | 1.000 | 0.992 | | 4.4 |
+| | | `sparse_block` | 2 2 | 1.000 | 0.992 | 1.0 ×2 | 20.0 |
+| `n500` | 4 | production | 2 2 | 1.000 | 0.954 | | 14.5 |
+| | | `sparse_block` | 2 2 | 1.000 | 0.954 | 1.0 ×2 | 73.5 |
+| `n500` | 16 | production | 3 3 | 1.000 | 0.844 | | 183.0 |
+| | | `weighted` | 2 2 | 1.000 | 0.839 | | 89.0 |
+| | | `sparse_block` | 2 2 | 1.000 | 0.938 | 0.5 ×2 | 332.0 |
+| `band_n320` | 1 | production | 4 15 | 0.650 | 0.257 | | 3.2 |
+| | | `sparse_block` | 5 19 | 0.648 | 0.227 | 0.1, 0.5 | 16.2 |
+| `band_n320` | 4 | production | 2 2 | 0.526 | 0.029 | | 7.6 |
+| | | `sparse_block` | 2 2 | 0.536 | 0.040 | 0.05, 1.0 | 39.0 |
+| `band_n320` | 16 | production | 8 2 | 0.508 | 0.010 | | 99.5 |
+| | | `weighted` | 5 2 | 0.515 | 0.014 | | 56.2 |
+| | | `sparse_block` | 5 2 | 0.523 | 0.007 | 0.2, 0.05 | 250.8 |
+
+`weighted` on `n500` and `band_n320` at widths 1 and 4 equalled production to within 0.005 in the capture and is left out of the table. The production timings at width 16 spread widely under the load (13.6–54.6 s at n = 200). At `n500` and `band_n320` the production fit took about twice the `weighted` fit on the same datasets; the smoke times each arm on its own.
+
+**Where the fit's weights sit** (share of the summed squared X weights on the reference features, median): at width 16, production 0.17 (`n80`), 0.34 (`n200`), 0.14 (`n200_delta0.5`) and 0.58 (`n500`); `sparse_block` 0.90, 0.95, 0.65 and 0.94. The reference features are 1 in 16 of the columns.
+
+**Warnings.** In 21 of the 71 processes at least one sparse component reached the estimator's 1,000 iterations (`ConvergenceWarning`, shown once per process).
+
+**What it suggests.**
+- The sparse fit keeps 0.84–0.94 of the stage program at 10,528 features where production keeps 0.36–0.84, and selects rank 2 to 4.
+- `weighted` leaves the capture where production's is and selects a lower rank.
+- At δ = 0.05 nothing is recovered once null features are added: every fit's AUROC is at chance.
+- At δ = 0.5 and width 16 the sparse selection sits at the ladder's floor.
+- None of this says the sparse arm holds size or gains power. No permutation was drawn.
+
+### 3. What an arm's evaluation costs
+
+**Question.** Is the fit the whole cost of a candidate arm?
+
+**Construction.** One anchor dataset (replicate 20), the production fit, then `evaluate_semisynthetic_trajectory` at 999 permutations with `span_capture`, timed; nothing but seconds and peak memory was kept.
+
+| design | width | generate | fit | evaluate, 999 permutations | peak memory |
+|---|---|---|---|---|---|
+| `n80` | 1 | 0.2 s | 1.6 s | 0.4 s | 216 MB |
+| `n200` | 4 | 0.7 s | 3.6 s | 0.6 s | 236 MB |
+| `n80` | 16 | 2.2 s | 7.2 s | 0.3 s | 253 MB |
+| `n200` | 16 | 2.3 s | 22.3 s | 0.3 s | 346 MB |
+
+An arm's cost is its fit plus one to three seconds.
+
+### Projection before the smoke
+
+Per unit, the probe's median fit plus generation and evaluation; `band_n80` taken as `n80`; units as in design D3 (3,200 per `core` design, 1,000 for `n500` at width 16; `band_n320` 2,800, 1,000 at width 16; `band_n80` 1,000).
+
+| arm | width 1 | width 4 | width 16 | workstation core-hours |
+|---|---|---|---|---|
+| `sparse_block` | 69 | 172 | 668 | 910 |
+| `weighted` | 17 | 37 | 123 | 177 |
+| `predictive_orthonormal` (refit, check, evaluation) | 5 | 8 | 14 | 27 |
+| `baseline` | | | | 301 recorded on `ing` by item 30 |
+
+- **By tier**, at 1.8 times the workstation for `ing` (item 28's three tiers ran 2.3, 2.0 and 1.5 times their workstation projection): tier 1 (`baseline`, `predictive_orthonormal`, `weighted`) 301 + 204 × 1.8 ≈ 670; tier 2 (`sparse_block` at widths 1 and 4 and at width 16 on `n80` and `band_n80`) 316 × 1.8 ≈ 570; tier 3 (`sparse_block` at width 16 on `n200`, `n200_delta0.5`, `n500` and `band_n320`) 594 × 1.8 ≈ 1,070. About 2,300 in all.
+- **The largest pieces of tier 3** (workstation core-hours): `n200` 206, `n200_delta0.5` 224, `n500`'s controls 93, `band_n320`'s controls 71.
+- The local smoke (task 5.1) replaces this.
+
+## Implementation log
+
+### The sparse cost change (tasks 1.1–1.3, 2026-12-02)
+
+- `plsda_doubleCV` scores a sparse inner fold in `_sparse_fold_aurocs`: one `_fraction_aurocs` call per keep fraction (one fit at the largest rank, every rank from `_leading_components`), laid out rank-major and fraction-minor; the pool under `n_jobs` maps over the fractions. `_leading_components` also cuts a `SparsePLSDA`'s `keep_` and `support_`, so the leading model is the rank-k sparse fit attribute for attribute (tested), not only in its predictions.
+- The reference route in `tests/test_plsda_single_fit.py` replaces `_sparse_fold_aurocs` wholesale with the replaced per-candidate loop, so it does not share the new layout code it checks; the scripted tests in `tests/test_plsda_sparsity.py` script the new seam (`_single_fit_aurocs`) and still check the selected pair, both tie rules and, through an in-process pool, the parallel layout.
+- Pre-commit gate after tasks 1.1–1.3: 4,041 passed (ruff, mypy clean).
+
+### The driver (tasks 2.1–4.5, 2026-12-02)
+
+Amendments made while implementing (recorded here; the artifacts' intent is unchanged):
+
+- **`--designs` is a run filter, not a setting.** It is recorded with `--arms` outside the hash (`settings.json` → `selections`), so tiers 2 and 3 append `sparse_block` at width 16 to the same profile-width directory; the settings are always the full profile-width.
+- **`lever` subcommand.** The stop and the levers of D9 reach the decision through `levers.json` under the run root (`lever --arm sparse_block --take stop|n500_controls|band_n320_controls`, validated). `decide` records it verbatim, names every design an arm left unrun with its reason (`lever …`, `stop`, `not run`), and judges a declared stop on the readings in hand with every unread width-16 reading at its best case (no rejection of its 500 units): when even that family fails the stop is valid and the arm reads `size_excess`; otherwise the stop is recorded as invalid and changes nothing.
+- **G2 per arm.** `reproduction.json` at width 1 gives each candidate `passed` | `failed` | `pending` (a committed row not yet complete here) | `not_applicable` (`small`). A wide merge refuses while G1 at width 1 has not passed or any candidate arm present in its records has a G2 status other than `passed` / `not_applicable`; `decide` reads `reproduction_failed` when G1 fails anywhere, an arm's G2 failed, or an arm read at width 16 never passed G2.
+- **The candidate wrapper** carries `candidate_simulation_check.arm_catalogue()` with only the sparse arm's descriptive `designs` list replaced by every design (the `integration_params` are the catalogue's, tested).
+- **Tests:** `tests/test_candidate_feature_count_check.py`, 67 tests in about 6 s with fast CV knobs. On real units the baseline record equals `feature_count_check.evaluate_unit`'s, the predictive record equals `candidate_simulation_check`'s (built there on the cross-validated fit) on `n200` and `n200_delta0.5`, and `weighted` / `sparse_block` equal that driver's committed-profile records on `n200`. Pre-commit gate: 4,108 passed.
+
+### Local smoke (task 5.1, 2026-12-02)
+
+Branch `feat/candidates-at-feature-count` (uncommitted, on `main` at `eea6ed7`, MOTCO 0.29.0) on the office workstation (`nixos-office`, Ryzen 9 7900X, 24 threads), Python 3.11.15, numpy 2.3.5, scipy 1.16.3, scikit-learn 1.8.0, pandas 2.3.3, BLAS pinned to one thread, 12 workers. Every profile at every width, every selection run on its own (`production`, then `weighted`, then `sparse_block`, as the tiers will), 2 replicates of every cell, 999 permutations: 350 units per arm, 59 min of wall time (3,526 s), 9.6 recorded core-hours. A scratch wrapper around `evaluate_unit` (not committed) recorded each unit's peak RSS (VmHWM after resetting it through `/proc/self/clear_refs`) and counted sparse fits with a component at the iteration cap. Widths 1 and 4 and `core`'s width-16 `production` and `weighted` ran beside a system build (load up to about 16); `core`'s width-16 `sparse_block` and the rest on an otherwise quiet machine.
+
+**Outcome.** Every unit of every arm completed: no failed, skipped or inconsistent unit (the predictive arm's refit reproduced the baseline's statistics and p-values in all 350 units at every width). All nine merges ran (the six wide ones refused without `--allow-unreproduced`, as designed), and `decide` ran twice with byte-identical output. The reproductions mismatch only because of the smoke's size:
+- **G1**, every profile-width: every differing rate and paired row holds the smoke's 2 units against the committed 200 or 500, no row is unresolved (core 936 / 936 / 738 rate rows compared at widths 1 / 4 / 16, band 198 / 198 / 36, small 36 each), and the agreeing rows are the unavailable `concat` arms.
+- **G2**, width 1: 189 rows for each of `predictive_orthonormal` and `weighted` (378) and 111 for `sparse_block`, every one compared and differing only by the smoke's 2 units; `small` not applicable.
+- The decision reads `reproduction_failed` (and every arm `size_excess`, its readings having 2 available units), as a smoke must.
+
+**The width-1 units are the parents'.** Every width-1 unit was evaluated again by the unchanged parent drivers at the smoke's grade (a scratch script, not committed): all 130 baseline records equal `feature_count_check.evaluate_unit`'s field by field apart from the timings and the `arm` key; on the 126 units of the designs the candidate comparison holds (`band_n80` is new), all 252 `weighted` and `sparse_block` records equal `candidate_simulation_check.evaluate_unit`'s (its sparse arm widened to every design) in p-values, statistics, rank, AUROC, keep fraction, support, captures, measured dimension and population statistics; all 126 `predictive_orthonormal` records built on the refit equal that driver's, built on the cross-validated fit; and its `pls_cv` p-values equal the baseline's in all 126. So the gates' mismatches are the smoke's size, and on the cluster G1 and G2 test the environment, not the route.
+
+**Seconds per unit** (mean over the smoke's units; the predictive arm includes its own generation, refit and two evaluations; an own-fit arm its generation, fit and evaluation) and workstation core-hours at the run's units:
+
+| design | width | units | `baseline` | `predictive_orthonormal` | `weighted` | `sparse_block` |
+|---|---|---|---|---|---|---|
+| `n80` | 1 / 4 / 16 | 3,200 each | 2.5 / 4.1 / 13.0 | 1.0 / 1.7 / 2.7 | 2.2 / 3.4 / 10.6 | 9.2 / 17.0 / 59.0 |
+| `n200` | 1 / 4 / 16 | 3,200 each | 3.0 / 5.8 / 58.7 | 1.0 / 1.7 / 3.9 | 2.5 / 4.8 / 50.7 | 11.6 / 37.8 / 242.7 |
+| `n500` | 1 / 4 / 16 | 3,200 / 3,200 / 1,000 | 4.7 / 18.4 / 92.5 | 1.1 / 2.0 / 3.0 | 3.6 / 14.6 / 82.6 | 16.3 / 75.6 / 339.2 |
+| `n200_delta0.5` | 1 / 4 / 16 | 3,200 each | 3.1 / 12.1 / 60.9 | 1.0 / 2.3 / 4.1 | 2.5 / 11.4 / 51.4 | 11.4 / 31.0 / 233.0 |
+| `band_n320` | 1 / 4 / 16 | 2,800 / 2,800 / 1,000 | 3.9 / 9.0 / 52.1 | 1.0 / 1.7 / 2.8 | 3.2 / 17.0 / 42.1 | 14.4 / 44.2 / 216.4 |
+| `band_n80` | 1 / 4 / 16 | 1,000 each | 2.4 / 3.9 / 8.4 | 0.9 / 1.5 / 2.4 | 2.0 / 3.2 / 7.3 | 8.7 / 15.9 / 48.7 |
+| **core-hours** | 1 / 4 / 16 | | 15.5 / 44.0 / 160.3 = **219.8** | 4.7 / 8.6 / 11.8 = **25.1** | 12.6 / 44.5 / 136.9 = **194.0** | 56.7 / 182.2 / 643.1 = **882.1** |
+
+**Peak memory** per unit (VmHWM of a worker process during the unit): at most 194 MB at width 1, 293 MB at width 4, and at width 16 239–244 MB (`n80`, `band_n80`), 313–381 MB (`n200`, `n200_delta0.5`), 376–488 MB (`band_n320`) and 556–677 MB (`n500`; 677 MB the production call, 565 MB `weighted`, 556 MB `sparse_block`).
+
+**The iteration cap.** Counted directly, 4 of 89,820 sparse fits had a component reach the 1,000 iterations (two in `n500` and one in `n200_delta0.5` at width 1, one in `n200` at width 4, none at width 16). The probe's "21 of 71 processes" counted `ConvergenceWarning`s per process, whose message the full-budget fits (plain `PLSRegression`, the ladder's 1.0) share, so it was not a count of sparse fits. The 89,820 sparse fits are about 257 per unit (60 inner folds × 4 sparse fractions, the outer folds and the refits), where the replaced route made about 4,300 inner sparse fits per unit.
+
+**The ing factor.** The user's reading (2026-12-02): the runs on `ing` were slower because of stuck or low-memory nodes, and switching away from them helped; per core `ing` runs at about workstation speed. The one like-for-like measurement agrees within reason: item 30's baseline recorded 301.3 core-hours on `ing` (with `n1` and `n11` excluded) for the units this smoke projects at 219.8, a ratio of 1.37. The design's 1.8 (item 28's 1.5–2.3, made with nodes that stalled) is replaced by that measured 1.37, rounded to 1.4, as the conservative bound, with 1.0 as the expected case.
+
+**Projection per tier** (core-hours):
+
+| tier | what runs | workstation | `ing` at 1.0 | `ing` at 1.4 |
+|---|---|---|---|---|
+| 1 | `production` (baseline + predictive) and `weighted`, every width | 438.9 | 439 | 608 (the baseline at item 30's recorded 301, the rest × 1.4) |
+| 2 | `sparse_block` at widths 1 and 4, and at width 16 on `n80` and `band_n80` | 304.9 | 305 | 427 |
+| 3 | `sparse_block` at width 16 on `n200`, `n200_delta0.5`, `n500` (controls) and `band_n320` (controls) | 577.2 | 577 | 808 |
+| **all** | | **1,321** | **1,321** | **1,843** |
+
+Tier 3's pieces (workstation): `n200` 215.8, `n200_delta0.5` 207.1, `n500`'s controls 94.2 (lever 2), `band_n320`'s controls 60.1 (lever 3). The proposal's estimate before the smoke was about 2,300.
+
+**Proposed for the cluster** (each tier on its own approval):
+- **Caps** (1.5 × the projection at 1.4, rounded): **tier 1: 900 core-hours; tier 2: 650; tier 3: 1,200.** Within tier 1, width 1 is projected at about 50 core-hours (item 30's recorded 25.7 for the baseline and 24 for the candidates at 1.4); if the width-1 arrays' recorded core-hours run above 75, the wide arrays wait for a new projection. Likewise tier 2's width-1 arrays (projected 79) before its wide arrays.
+- **Memory: 2G per task** (`scripts/candidate_feature_count_array.sbatch`), about three times the largest peak.
+- **Nodes:** `--exclude=n1,n11` as in item 30, and any node that stalls or runs short of memory excluded and its shard indices resubmitted (a resume skips complete (unit, arm) keys).
+- **Order:** tier 1 width 1 for `core`, `band` and `small`; merge each and check `reproduction.json` (G1 everywhere, G2 for `predictive_orthonormal` and `weighted`); only then widths 4 and 16. Tier 2 width 1 first, its G2 for `sparse_block` before its wide arrays are merged; read the width-16 size readings of `n80` and `band_n80` against the stop before tier 3.
+- **Shards** sized for about 1–2 h per task at 1.4: tier 1 `core` 50 / 100 / 200 shards at widths 1 / 4 / 16, `band` 10 / 25 / 25, `small` 5 / 5 / 10; tier 2 `sparse_block` `core` 50 / 100 and 50 at width 16 (`--designs n80`), `band` 10 / 25, `small` 5 / 5 / 10; tier 3 `core` 300 (`--designs n200,n200_delta0.5,n500`) and `band` 50. Each selection keeps its own `N_SHARDS` across resubmissions.
+- **No lever is proposed now**: every tier fits its cap. The stop stays available at the tier-2/3 gate.
