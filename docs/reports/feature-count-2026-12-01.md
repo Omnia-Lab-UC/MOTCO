@@ -242,7 +242,7 @@ At up to 132 features per sample with almost no stage signal, every arm holds it
 
 ## 10. The probe, against the run
 
-The probe (2026-12-01, `openspec/changes/feature-count-axis/notes.md`; 199 permutations, 10 or 11 replicates, seeds
+The probe (2026-12-01, `openspec/changes/archive/2026-12-01-feature-count-axis/notes.md`; 199 permutations, 10 or 11 replicates, seeds
 outside the run) read the same direction: capture 0.94 / 0.77 / 0.43 at `n80` and 0.91 / 0.71 / 0.36 at
 `n200_delta0.5` (the run: 0.934 / 0.767 / 0.433 and 0.905 / 0.712 / 0.352), production's stretch and bend lost by
 width 4, the band's AUROC at chance by width 4. Its 3 of 10 `angle` rejections on the `n200_delta0.5` anchor at width
