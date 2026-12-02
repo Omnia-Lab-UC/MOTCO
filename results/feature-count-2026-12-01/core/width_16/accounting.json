@@ -1,0 +1,31 @@
+{
+ "block_hashes": {
+  "n200": "f14042c15d1293a0ce5fecf4faef2e0d3803d62619eb31457f4b7b07680da604",
+  "n200_delta0.5": "f14042c15d1293a0ce5fecf4faef2e0d3803d62619eb31457f4b7b07680da604",
+  "n500": "b1805b8e06f4c1e679de5c3b599c696e4977a4c7b424da8b1bcc72711487081b",
+  "n80": "f14042c15d1293a0ce5fecf4faef2e0d3803d62619eb31457f4b7b07680da604"
+ },
+ "complete_units": 10600,
+ "duplicate_records": 0,
+ "expected_units": 10600,
+ "failed_units": 0,
+ "failures_by_cell": {},
+ "failures_by_error": {},
+ "missing_units": 0,
+ "profile": "core",
+ "recorded_core_hours": 170.1088217167546,
+ "settings_hash": "99d14a6f07d94b28f702cdda255cecd4daf6c347f31e9d6c2e8721040e1ba5d6",
+ "stage_seconds_median": {
+  "evaluation": 0.43689736747182906,
+  "fit": 29.794611973688006,
+  "pca_matched": 0.7023933350574225,
+  "scan": 4.521024273242801,
+  "split": 0.13379810191690922
+ },
+ "unit_seconds": {
+  "max": 532.3054148769006,
+  "median": 38.760547088459134,
+  "q90": 96.0575342219323
+ },
+ "width": 16
+}

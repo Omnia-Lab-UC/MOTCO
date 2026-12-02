@@ -896,6 +896,7 @@ _SIGNATURE_OMIT_WHEN_NONE: frozenset[str] = frozenset(
         "group_stage_sizes",
         "group_dispersion_scale",
         "stage_dispersion_scale",
+        "null_feature_copies",
         "orientation_estimator",
         "min_components",
         "construction",

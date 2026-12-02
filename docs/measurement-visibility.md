@@ -1420,3 +1420,109 @@ Rejections of 500, `delta` / `angle` / `shape` under within-group draws:
 - **The verdicts.** `small_cells` rests on one reading, `angle` at n = 42, as `unbalance_excess` did
   on `delta` at n = 80. The re-read rule was written after the dispersion rates were known.
 - **Size only.** Power under unequal dispersion is not read.
+
+## Many null features
+
+The data MOTCO is meant for holds far more features than the generator's 658, most of them
+with no stage or group signal. The [feature-count report](reports/feature-count-2026-12-01.md)
+(2026-12-01) appends null copies of the reference to committed designs
+(`null_feature_copies`), at 4 and 16 times the reference features (2,632 and 10,528), and
+reads every unit against its own dataset at 658 features: the reference features and the
+permutations are the same, and only the null features differ. A copy is the generator's own
+draw with no differential feature, matched to InterSIM at `p.DMP` = 0
+(`simulations/FIDELITY.md`).
+
+**The verdict is `baseline_leads`.** At width 16 the per-feature test leads in 18 of 33 signal
+cells and production in none. At width 4 the map is still complementary (production 5,
+per-feature 17), and at width 1 it is the committed one (production 12, per-feature 8).
+
+**Size holds** for `delta`, `angle` and `shape` at every width (36 readings per width family,
+the stage-span paper grade's rule; rejections of 500 on the anchor):
+
+| design | features per sample (widths 1 / 4 / 16) | `delta` | `angle` | `shape` |
+|---|---|---|---|---|
+| `n80` (δ = 2.0) | 8.2 / 32.9 / 131.6 | 30 / 4 / 0 | 27 / 39 / 31 | 23 / 0 / 0 |
+| `n200` (δ = 2.0) | 3.3 / 13.2 / 52.6 | 34 / 17 / 2 | 22 / 29 / 28 | 23 / 8 / 0 |
+| `n500` (δ = 2.0) | 1.3 / 5.3 / 21.1 | 22 / 25 / 7 | 21 / 25 / 31 | 20 / 20 / 12 |
+| `n200_delta0.5` | 3.3 / 13.2 / 52.6 | 27 / 8 / 2 | 25 / 24 / 29 | 17 / 19 / 1 |
+| `band_n320` (δ = 0.05) | 2.1 / 8.2 / 32.9 | 21 / 16 / 27 | 25 / 28 / 25 | 20 / 16 / 29 |
+| `band_n80` (δ = 0.05) | 8.2 / 32.9 / 131.6 | 14 / 19 / 22 | 17 / 26 / 26 | 19 / 21 / 24 |
+
+- `delta` and `shape` turn conservative as null features are added at δ = 0.5 and 2.0.
+- `angle` does not. At n = 80 its translation control reads 41 of 500 at widths 4 and 16, the
+  family's ceiling: at 33 to 132 features per sample and n = 80, an `angle` rejection carries a
+  size near 0.08.
+- The per-feature `fdr` arm holds at every width. The pooled `total` fails at width 4 (n = 80
+  and δ = 0.5), so the width-4 map is read against `fdr` alone.
+
+**What null features cost.** Against its own units at 658 features, the production omnibus
+loses power in 26 of 53 signal cells at width 4 and 25 of 33 at width 16; `fdr` in 11 and 10
+(exact paired test, 0.025 / 86, margin 0.10). At width 16 production loses 7 of 9 stretches,
+7 of 9 in-span rotations, 7 of 9 bends and 4 of 6 out-of-span rotations. The only gains are on
+`angle`: the 20-feature out-of-span rotation at width 16 (0.060 → 0.255 at n = 80, 0.030 →
+0.395 at n = 200), which a higher selected rank brings partly into the span.
+
+**The labels, every signal cell** (production leads P, per-feature test leads B, unresolved ·;
+widths 1 / 4 / 16; `n500` was read on its controls only at width 16):
+
+| cell | `n80` | `n200` | `n500` | `n200_delta0.5` |
+|---|---|---|---|---|
+| stretch e = 0.05 | P / · / · | P / P / · | P / P / — | · / · / · |
+| stretch e = 0.1 | P / · / · | · / · / B | · / · / — | P / · / · |
+| stretch e = 0.25 | · / B / B | · / · / · | · / · / — | P / P / · |
+| rotation e = 0.1 | B / B / B | · / B / B | · / B / — | · / · / · |
+| rotation e = 0.25 | B / B / B | · / B / B | · / · / — | B / B / B |
+| rotation e = 0.5 | · / B / B | · / · / · | · / · / — | · / B / B |
+| bend e = 0.1 | P / · / · | P / · / · | · / · / — | · / · / · |
+| bend e = 0.25 | · / B / B | · / · / B | · / · / — | P / · / · |
+| bend e = 0.5 | · / B / B | · / · / · | · / · / — | P / P / · |
+| out-of-span rotation | B / B / B | B / B / B | · / B / — | B / B / B |
+| out-of-span rotation, 20 features | B / B / B | · / · / B | · / · / — | B / B / B |
+
+`band_n320` (widths 1 / 4; controls only at width 16): production leads on the stretches at
+e = 1 (P / ·) and e = 2 (P / P); its seven other cells are unresolved at both widths.
+
+**The fit.** Production keeps separating the stages, along directions that carry noise:
+
+| design | features per sample | held-out AUROC | rank median | pooled-stage capture |
+|---|---|---|---|---|
+| `n80` | 8.2 / 32.9 / 131.6 | 1.000 / 1.000 / 0.988 | 2 / 3 / 6 | 0.934 / 0.767 / 0.433 |
+| `n200` | 3.3 / 13.2 / 52.6 | 1.000 / 1.000 / 1.000 | 2 / 3 / 5 | 0.973 / 0.889 / 0.675 |
+| `n500` | 1.3 / 5.3 / 21.1 | 1.000 / 1.000 / 1.000 | 2 / 2 / 4 | 0.989 / 0.945 / 0.839 |
+| `n200_delta0.5` | 3.3 / 13.2 / 52.6 | 1.000 / 1.000 / 0.934 | 3 / 7 / 8 | 0.905 / 0.712 / 0.352 |
+| `band_n320` | 2.1 / 8.2 / 32.9 | 0.664 / 0.536 / 0.506 | 10 / 3 / 2 | 0.288 / 0.038 / 0.009 |
+| `band_n80` | 8.2 / 32.9 / 131.6 | 0.541 / 0.513 / 0.503 | 2 / 2 / 2 | 0.034 / 0.009 / 0.003 |
+
+- **At δ = 2.0 the capture follows the features per sample** across sample sizes: 0.989 at
+  1.3, 0.889 at 13, 0.839 at 21, 0.767 at 33, 0.675 at 53 and 0.433 at 132. A weaker stage
+  effect loses it faster (0.352 at 53 for δ = 0.5).
+- **The held-out AUROC does not show the loss** at δ = 0.5 and 2.0; at the case studies' stage
+  signal it falls to chance by width 4.
+- **In-span rotations follow the selected rank.** A rotation at e = 0.1, n = 80 is read by
+  `angle` in 178 of 187 units at rank 2 and 0 of 13 at rank 3 at 658 features. Null features
+  move the rank to 3 at width 4, where the rotation collapses (13 of 142), and to 5–8 at width 16,
+  where it partly recovers. Production's rotation reading is therefore not monotone in the
+  number of features; it follows the rank the fit selects.
+
+**Placing a cohort.** Two numbers place a cohort: its features per sample after any
+filtering, and its held-out stage AUROC (`motco analyze` records it).
+
+- **AUROC near 1 and up to about 13 features per sample** (n = 200 at width 4, or n = 500 at
+  width 4): the map is the complementary one. Production leads on small stretches and bends, the
+  per-feature test on rotations.
+- **AUROC near 1 and 33 or more features per sample** (n = 80 at width 4, or n = 200 at width 16):
+  production led on no signal cell read there. Read the per-feature test first, or filter
+  label-blind upstream to fewer features per sample.
+- **AUROC near the case studies' 0.60–0.66:** at 2 features per sample production leads only on
+  the largest stretches (the band at width 1); by 8 features per sample the stage signal is
+  gone from the fit (AUROC 0.536, capture 0.038), and every plant but the largest stretch reads
+  0.10 or less for both analyses (the largest: production 0.360, `fdr` 0.190).
+- SEA-AD's 125 features per donor at n = 80 sits at the `n80` / `band_n80` width-16 designs; its
+  held-out AUROC of 0.636 places it near the `band_n80` row, where every arm holds size and the
+  span keeps 0.003 of the stage program.
+
+**Limits.** The added features are independent null copies of the reference, with its
+covariance and no signal. Noise shared between copies, a weak stage signal spread over many
+features, blocks widened unequally, unbalanced groups and four stages were not read at width,
+nor were the measurement candidates (sparse stage-PLS first). No real cohort was read
+(roadmap open item 2). The map is an existence reading at 200 replicates per cell.

@@ -1044,6 +1044,8 @@ def _build_generator(raw: Mapping[str, Any]) -> SemiSyntheticTrajectoryParams:
             value = _normalize_group_stage_sizes(value)
         if f.name == "stage_dispersion_scale":
             value = _normalize_stage_dispersion_scale(value)
+        if f.name == "null_feature_copies":
+            value = _normalize_null_feature_copies(value)
         kwargs[f.name] = value
     # Reject an unknown construction variant at load time rather than letting
     # every work unit fail at generation. The selectable set is the generator's
@@ -1123,6 +1125,24 @@ def _normalize_stage_dispersion_scale(value: Any) -> Any:
     return tuple(value)
 
 
+def _normalize_null_feature_copies(value: Any) -> int | None:
+    """Config spelling of ``generator.null_feature_copies`` → the generator's value.
+
+    ``null`` and ``0`` mean no copies, the hash-omitted ``None``; a positive
+    integer is held as an ``int``. Anything else (a negative number, a
+    non-integer, a boolean, a string) fails at load naming the key, in the
+    baseline and on an axis alike.
+    """
+
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise StudyConfigError(
+            f"generator.null_feature_copies must be a positive integer (null or 0 for no copies); got {value!r}."
+        )
+    return None if value == 0 else int(value)
+
+
 _ORIENTATION_ESTIMATOR_DEFAULT = next(
     f.default for f in dataclasses.fields(SimulationEvaluationParams) if f.name == "orientation_estimator"
 )
@@ -1168,6 +1188,7 @@ def _normalize_min_components(value: Any) -> Any:
 _AXIS_VALUE_NORMALIZERS = {
     "generator.group_stage_sizes": _normalize_group_stage_sizes,
     "generator.stage_dispersion_scale": _normalize_stage_dispersion_scale,
+    "generator.null_feature_copies": _normalize_null_feature_copies,
     "evaluation.orientation_estimator": _normalize_orientation_estimator,
     "evaluation.min_components": _normalize_min_components,
 }
@@ -1729,6 +1750,7 @@ _DUMP_OMIT_WHEN_NONE = frozenset(
         "group_stage_sizes",
         "group_dispersion_scale",
         "stage_dispersion_scale",
+        "null_feature_copies",
         "construction",
         "span_layers",
         "span_capture",

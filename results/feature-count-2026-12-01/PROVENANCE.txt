@@ -1,0 +1,38 @@
+# Feature-count validation provenance — profiles core, band and small at widths 1, 4 and 16
+date: 2026-12-01 (local -03); local smoke and projection on the workstation in the morning; width-1 arrays submitted 13:44, first task started 13:44:13; widths 4 and 16 submitted 16:05 after the width-1 gate; last task ended 20:00:06; merges and decide on the ing login node, the last at about 20:30
+change: feature-count-axis (MOTCO 0.28.0: null_feature_copies, one fit per inner CV fold, arrays for inner fits, wide checkpoints in their row space)
+driver: scripts/feature_count_check.py (driver version 1, decision rule version 1; sha256 661cb54e8fd812240bf5a344746bc6fba1e4053ff5160ce3dad6d505f279401e at the run's commit, on both machines); sbatch scripts/feature_count_array.sbatch (2G per task)
+code_revision: 7d181e5db715357ee699e16f741d01111c1ff05a (tree e35fce9c7b465d668674f4115361e7ea27c78810) on feat/feature-count-axis, pushed to GitHub before any array unit ran; clean worktree /home1/tgonza/MOTCO-feature-count-run (no tracked modification; only logs/ and run/ untracked), .venv -> /home1/tgonza/MOTCO/.venv, PYTHONPATH on the worktree's src (motco 0.28.0 imported from it)
+host: cluster.ing.uc.cl (SLURM), partition 512x1024; n11 excluded throughout, n1 excluded from every resubmission and every wide array (NFS stall, below); python 3.11.16, numpy 2.3.5, scikit-learn 1.8.0, scipy 1.16.3, pandas 2.3.3
+blas_threads: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 (the sbatch template, the login-node commands and the workstation shell)
+pre-flight: the package gate on the workstation (ruff, mypy, 4,015 tests); the change's test modules on an ing compute node (278 passed, serial); local smoke of every profile at every width at 2 replicates per cell and 999 permutations (350/350 units, 0 failures; merge, reproduction and decide ran; the reproduction failed on count only; main's parent drivers at cf5bde4 gave identical width-1 records on the same units); projection 565 recorded core-hours; approved by the user: cap 850 recorded core-hours, 2G per task, width 1 first (openspec/changes/feature-count-axis/notes.md)
+parents (read from the worktree's committed results/, sha256 bound in every profile-width's settings and re-checked by run, merge and decide):
+  results/univariate-baseline-2026-11-23/stage_span/{settings.json, rate_table.csv, paired_table.csv, cell_table.csv}
+  results/stage-effect-scaling-2026-11-24/band/{settings.json, rate_table.csv, paired_table.csv, cell_table.csv}
+  (the eight digests are in every <profile>/width_<w>/settings.json under parent_files)
+settings: one per profile and width; the width-1 files written by `run --limit 0` on ing; the six wide files written on the workstation by the same builder and copied, sha256 equal on both sides; hashes core c6639c5902c7 / d3f5a1dca20c / 99d14a6f07d9, band bceb49afac96 / 7c62fc7dac23 / 34ab43fc6a4f, small 8a3e7c19d20c / ec51e499598f / 7e7a9e7e6ef0 (widths 1 / 4 / 16); recorded space pca_matched; 999 permutations
+launch (from /home1/tgonza/MOTCO-feature-count-run, R = its run/):
+  width 1: sbatch --array=0-99%100 (core, N_SHARDS=100) -> 961981; --array=0-24 (band, 25) -> 962072; --array=0-9 (small, 10) -> 962073
+  stall: every task placed on n1 (107: core shards 28-99, all of band and small) hung in an NFS wait (rpc_wait_bit_killable, about 9 s of CPU in 46 min, node load 113) and wrote nothing; cancelled at 14:33 and the same indices resubmitted with --exclude=n1,n11 -> 962117 (core 28-99), 962189 (band), 962190 (small)
+  gate: merge --profile {core,band,small} --width 1 on the login node; core and band reproduction.json passed before any wide array was submitted
+  widths 4 and 16 (--exclude=n1,n11): 962224 (core w4, 100 shards %80), 962225 (band w4, 25), 962226 (small w4, 5), 962227 (core w16, 200 shards %100), 962228 (band w16, 25), 962229 (small w16, 10); the first 30 min of these 156 concurrent tasks were Python imports from the NFS-hosted venv (processes in NFS waits on n2-n4), after which every task computed
+units: core 12,800 / 12,800 / 10,600; band 2,800 / 2,800 / 1,000; small 1,000 / 1,000 / 1,000 (widths 1 / 4 / 16); 45,800 in all; controls at 500 replicates, other cells at 200
+outcome: 500 array tasks COMPLETED (135 on n2, 168 on n3, 197 on n4) and 107 CANCELLED on n1 (sacct.txt); 45,800/45,800 complete units, 0 failed, 0 duplicates, no failed planted fixed point
+cost: 301.3 recorded core-hours (accounting.json; 25.7 at width 1, 51.4 at width 4, 224.2 at width 16) against the cap of 850; 460.7 allocated CPU-hours in the completed tasks (startup waits included) and 94.5 in the cancelled n1 tasks
+unit_timings (accounting.json, median seconds per unit): core 6.0 / 8.6 / 38.8; band 5.2 / 11.4 / 168.0; small 3.3 / 6.5 / 19.8 (widths 1 / 4 / 16)
+merged.jsonl sha256 (per-unit records stay on the cluster under R, not committed):
+  core/width_1 80a257bfdabc4822dabf9b3005c2a967e7c652fed17fcaa353d4c54bac1cb6ee
+  core/width_4 521e025f9f4bab1adc43148b547dffc6b6b2c2297716a111c7ef4bb27d33fc5b
+  core/width_16 087f5c9e68bb054cc2679ea4f0ef728433dc82c31b6a40f041c8f92cbfeb8e1d
+  band/width_1 aaa63b1bea48fb67f3fb0d1853e0f2d0f447730667e6fae4518589fc775b8714
+  band/width_4 1b07f63cfb0060e0632f2e8aa8ba6b290a731e25755a88789f892efcd60b1cf6
+  band/width_16 d24361934ef25c57de485d644279544bf50d55ecb779a5fa6e39c194d922f5c5
+  small/width_1 7232e7253a29a7d781c697516c81bfce9c682fe34d584d585ba496cca60fea29
+  small/width_4 0dd0973728dc89a08f4c2fecabb4b32f35ac7bcdd2d5eecd673f2b6238373e52
+  small/width_16 8e3029b1f60bd85f56ad5e0badca9b277785377c964747c9e96150ba24efca51
+reproduction (width 1): core passed (936 rate rows: every design, cell and arm's available and rejected counts equal to the committed univariate-baseline stage_span rate table; 0 differing, 0 unresolved; paired table 156 rows, 0 differing); band passed (198 rate rows against the committed stage-effect scaling band rate table restricted to band_n320; 0 differing; paired 33 rows, 0 differing)
+decision: feature_count_decision.json (sha256 7b7916eea0037ffe6c3a728199bdb5ba90b71b104a00b353b9d58e4e74748b67) -> baseline_leads (size holds in width_4 and width_16, band_n80's reference holds and it enters both; fdr and total admissible at widths 1 and 16, fdr alone at width 4; labels at width 16: 18 baseline_leads, 15 unresolved, 0 production_leads; width 1 and width 4 complementary); width_pairs.csv sha256 c07d0fb24da973314b0c73363d160103ac864c8b6946df03da5ba2c5c9fdb436
+regenerated on the workstation: the nine merged.jsonl files were copied to the workstation (sha256 equal to the above); from them the rate, paired and cell tables of all nine profile-widths regenerate byte for byte, and the decision and width_pairs.csv regenerate byte for byte from the committed tables and the records
+rank_table.csv: added after the run (driver commit after 7d181e5: merge writes stage_effect_scaling_check.rank_rows per block, imported unchanged); written on the workstation from the copied merged.jsonl files by that code path, in the same step that reproduced the three committed tables byte for byte; descriptive, enters no decision
+committed aggregates: {core,band,small}/width_{1,4,16}/{settings.json, rate_table.csv, paired_table.csv, cell_table.csv, rank_table.csv, accounting.json}; {core,band}/width_1/reproduction.json; feature_count_decision.json; width_pairs.csv; sacct.txt; this file
+findings report: docs/reports/feature-count-2026-12-01.md

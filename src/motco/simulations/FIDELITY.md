@@ -57,6 +57,44 @@ exactly (population moments, type-7 quantiles, same `eta2`/`diff_rate`/`cov_frob
 definitions), so the two sides are comparable by construction. Keep the grid in
 the R script in sync with `fidelity.default_grid()`.
 
+## Null feature copies
+
+`SemiSyntheticTrajectoryParams.null_feature_copies` appends null copies of the
+reference to every block (see `semisynthetic.py`). What is claimed about a copy:
+
+- **Validated, exactly.** A null copy is one `generate_omics` call per group at
+  zero indicators, with the group's effect sizes, cell sizes and noise scales, on
+  the copy's own stream. `tests/test_null_feature_copies.py` checks it equals a
+  direct sampler call bit for bit, so a copy is the validated sampler on the code
+  path of a non-differential feature.
+- **Validated against InterSIM.** With no differential feature the model depends
+  on δ only through whether it is zero (at δ = 0 the cross-omic blend of the
+  expression and protein means is off), so InterSIM at `p.DMP` = 0 and δ = 2 is
+  a null copy's model. That cell is not in the swept grid; it has its own fixture,
+  `tests/data/intersim_null_copy_fixture.npz` (the committed protocol's sample
+  size 500, cluster proportions 0.3 / 0.3 / 0.4, 30 replicates, seed 20260604).
+  `tests/test_generator_fidelity.py` holds the generator at zero indicators to
+  the full battery under the committed criterion, and the 15 null copies of one
+  widened dataset at the same sample size and proportions, as replicates, to the
+  marginal moments and the covariance norm. The swept fixture is unchanged.
+- **Assumed, not validated.** Independence between copies and from the reference
+  features. InterSIM has nothing to compare it with: the widened covariance is
+  block-diagonal with the reference's blocks repeated, so no noise factor runs
+  through several copies.
+
+Regenerating the null-copy fixture (one-time, needs R + InterSIM):
+
+```bash
+nix develop --command Rscript src/motco/simulations/fidelity_intersim.R \
+    --output-dir /tmp/null_copy_export --deltas 2 --p-dmps 0 \
+    --n-sample 500 --n-intersim 30 --seed 20260604
+python -c "from motco.simulations.fidelity import build_fidelity_fixture_from_export as b; \
+    b('/tmp/null_copy_export', 'tests/data/intersim_null_copy_fixture.npz')"
+```
+
+The dev shell's hook creates a `.venv` in the directory it is entered from;
+remove it afterwards in a worktree that runs on another checkout's environment.
+
 ## Paper supplement (quantitative)
 
 `scripts/fidelity_supplement.py` renders a supplementary table (CSV + Markdown)

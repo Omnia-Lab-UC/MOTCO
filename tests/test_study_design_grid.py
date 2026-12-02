@@ -244,3 +244,62 @@ def test_committed_configs_keep_their_cell_ids_and_signatures(name: str) -> None
     grid = enumerate_study(load_study_config(CONFIG_DIR / name))
     actual = sorted([cell.cell_id, parameter_signature(cell)] for cell in grid.cells)
     assert actual == expected
+
+
+# ── generator.null_feature_copies as a design axis (feature-count-axis) ─────
+
+COPIES = "generator.null_feature_copies"
+
+
+def _copies_grid_payload(values: list) -> dict:
+    return {
+        "generator": {"seed": 2, "trajectory_mode": "magnitude", "n_samples": 60, "p_dmp": 0.1},
+        "evaluation": {"integration_method": "concat", "permutations": 0, "seed": 3},
+        "trajectory_modes": ["magnitude"],
+        "effect_sizes": [0.0, 0.5],
+        "n_replicates": 2,
+        "base_seed": 100,
+        "matched_seeds": {"enabled": True, "primary_family": "fam"},
+        "design_grid": {"axes": {COPIES: values}},
+    }
+
+
+def test_null_feature_copies_cross_as_a_design_axis(tmp_path: Path) -> None:
+    path = tmp_path / "grid.json"
+    path.write_text(json.dumps(_copies_grid_payload([None, 3, 15])), encoding="utf-8")
+    config = load_study_config(path)
+    assert config.design_points() == [{COPIES: None}, {COPIES: 3}, {COPIES: 15}]
+    grid = enumerate_study(config)
+    design = [cell for cell in grid.cells if cell.phase == DESIGN_PHASE]
+    counts = {cell.metadata[DESIGN_POINT_KEY][COPIES] for cell in design}
+    assert counts == {3, 15}
+    for cell in design:
+        assert cell.generator_params.null_feature_copies == cell.metadata[DESIGN_POINT_KEY][COPIES]
+    by_count = {}
+    for cell in grid.cells:
+        if cell.metadata.get("zero_effect_anchor"):
+            by_count[cell.generator_params.null_feature_copies] = cell.generator_params
+    assert set(by_count) == {None, 3, 15}
+    assert len({parameter_signature_of(params) for params in by_count.values()}) == 3
+
+
+def parameter_signature_of(params: SemiSyntheticTrajectoryParams) -> str:
+    from motco.simulations.grid import _to_jsonable
+
+    return json.dumps(_to_jsonable(params), sort_keys=True)
+
+
+def test_a_zero_axis_value_is_the_omitted_baseline(tmp_path: Path) -> None:
+    path = tmp_path / "grid.json"
+    path.write_text(json.dumps(_copies_grid_payload([0, 3])), encoding="utf-8")
+    config = load_study_config(path)
+    assert config.design_points() == [{COPIES: None}, {COPIES: 3}]
+    assert config.is_baseline_design_point({COPIES: None})
+
+
+@pytest.mark.parametrize("value", [-2, 2.5, "3"])
+def test_an_invalid_axis_count_fails_at_load(tmp_path: Path, value) -> None:
+    path = tmp_path / "grid.json"
+    path.write_text(json.dumps(_copies_grid_payload([None, value])), encoding="utf-8")
+    with pytest.raises(StudyConfigError, match="generator.null_feature_copies"):
+        load_study_config(path)

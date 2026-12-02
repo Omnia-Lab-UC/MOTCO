@@ -12,6 +12,7 @@ This module provides:
   from a fitted `sklearn.cross_decomposition.PLSRegression` model.
 """
 
+import copy
 import logging
 import multiprocessing
 from dataclasses import dataclass
@@ -21,6 +22,7 @@ from typing import NotRequired, Sequence, TypedDict, Union, overload
 
 import numpy as np
 import pandas as pd
+from scipy.linalg import pinv
 from sklearn.cross_decomposition import PLSRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import RepeatedStratifiedKFold, StratifiedKFold
@@ -246,6 +248,20 @@ def plsda_doubleCV(
     choices are aggregated by mode (parsimony tie-break). One final model is
     refit per repeat on the full input using the modal n_LV.
 
+    Without a sparsity design each inner fold is fitted once, at the largest
+    candidate rank, and every candidate rank is scored from that fit's leading
+    components (:func:`_leading_components`). NIPALS extracts components in
+    sequence, so the first ``k`` components of a fit at a higher rank are the
+    rank-``k`` fit's bit for bit, and each candidate's held-out predictions,
+    AUROC and selection are those of a separate fit exactly. A largest
+    candidate rank an inner training fold cannot fit raises, as it did when
+    that candidate was fitted on its own. With a sparsity design every
+    (rank, keep fraction) candidate keeps its own fit, since its components
+    depend on its support. The inner-loop fits, whose models are scored and
+    discarded, receive their fold's predictors and responses as the float
+    arrays the estimator converts the fold's frames to; the outer-fold scores
+    and the per-repeat refits are fitted as before.
+
     Parameters
     ----------
     X: pd.DataFrame
@@ -264,8 +280,10 @@ def plsda_doubleCV(
     random_state: int
         For reproducibility. Default: 1203.
     n_jobs: int
-        Number of parallel workers for the inner CV loop. Use -1 for all
-        available CPUs. Default: 1 (serial).
+        Number of parallel workers for the inner CV loop, which distributes
+        the candidates of an inner fold. Use -1 for all available CPUs.
+        Without a sparsity design an inner fold is one fit and no pool is
+        started. Default: 1 (serial).
     progress: bool
         Whether to display a tqdm progress bar over outer folds. Default: True.
     scale: bool
@@ -394,6 +412,7 @@ def plsda_doubleCV(
         (n_lv, fraction) for n_lv in range(min_components, max_components) for fraction in fractions
     ]
     n_candidates = len(candidates)
+    ranks = [n_lv for n_lv, _ in candidates]
 
     rep_means: list[float] = []
     rep_stds: list[float] = []
@@ -446,14 +465,21 @@ def plsda_doubleCV(
                     f"{outer_where}, inner fold {v_idx + 1}",
                 )
                 training_dfs.append(train_df)
-            args = zip(
-                candidates,
-                repeat(X_train),
-                repeat(yd_train),
-                repeat(X_val),
-                repeat(yd_val),
+            # The inner-loop models are scored and discarded: hand them the
+            # arrays the estimator would convert the frames to, so the
+            # per-column frame validation is not repeated on every fit.
+            fold = (
+                _fold_array(X_train),
+                _fold_array(yd_train),
+                _fold_array(X_val),
+                _fold_array(yd_val),
             )
             fold_aurocs: list[float]
+            if design is None:
+                fold_aurocs = _single_fit_aurocs(ranks, *fold, scale=scale)
+                inner_aurocs[v_idx, :] = fold_aurocs
+                continue
+            args = zip(candidates, *(repeat(part) for part in fold))
             if n_jobs == 1:
                 fold_aurocs = [auroc(*a) for a in args]
             else:
@@ -572,6 +598,89 @@ def _candidate_auroc(
     return _plsda_auroc(  # type: ignore[return-value]
         n_components, X_train, Y_train, X_test, Y_test, scale=scale, sparsity=sparsity, keep_fraction=keep_fraction
     )
+
+
+def _fold_array(frame: Union[pd.DataFrame, np.ndarray]) -> np.ndarray:
+    """The float array an inner-loop fit receives in place of its fold's frame.
+
+    ``np.asarray(frame, dtype=float64)`` is the conversion
+    ``PLSRegression.fit`` applies to a frame itself, so the estimator sees the
+    same values in the same memory layout; only its per-column validation of
+    the frame's dtypes is skipped.
+    """
+    return np.asarray(frame, dtype=np.float64)
+
+
+def _single_fit_aurocs(
+    ranks: Sequence[int],
+    X_train: np.ndarray,
+    Y_train: np.ndarray,
+    X_test: np.ndarray,
+    Y_test: np.ndarray,
+    *,
+    scale: bool,
+) -> list[float]:
+    """Held-out AUROC of every candidate rank from one fit at the largest.
+
+    Each rank's predictions come from :func:`_leading_components` of the one
+    fit and equal those of a separate fit at that rank exactly.
+    """
+    model = _plsda_estimator(max(ranks), scale=scale).fit(X_train, Y_train)
+    return [roc_auc_score(Y_test, _leading_components(model, rank).predict(X_test)) for rank in ranks]
+
+
+#: Fitted attributes of ``PLSRegression`` holding one column per component.
+_COMPONENT_ATTRIBUTES: tuple[str, ...] = (
+    "x_weights_",
+    "y_weights_",
+    "_x_scores",
+    "_y_scores",
+    "x_loadings_",
+    "y_loadings_",
+)
+
+
+def _leading_components(model: PLSRegression, n_components: int) -> PLSRegression:
+    """The rank-``n_components`` model held in the leading components of a fitted higher-rank one.
+
+    NIPALS extracts components in sequence and a component never depends on
+    the requested rank, so a fit at rank ``k`` is, bit for bit, the first
+    ``k`` columns of a fit at any higher rank (the centring and scaling
+    vectors do not depend on the rank either). The leading columns are copied
+    into arrays of the shape and memory layout a rank-``k`` fit allocates, and
+    the rotations, coefficients and intercept are rebuilt from them with the
+    post-fit expressions of ``PLSRegression.fit`` (scikit-learn 1.8, the
+    expressions ``SparsePLSDA`` also mirrors), so ``predict`` and ``transform``
+    give the separate fit's values exactly. A fit whose response residual
+    became constant before rank ``k`` holds zero columns there, as the
+    separate fit does. The estimator's fitted centring and scaling vectors are
+    private attributes; ``tests/test_plsda_single_fit.py`` and the identity
+    fixture of ``plsda_doubleCV`` fail if a release changes them.
+    """
+    if n_components == model.n_components:
+        return model
+    if not 1 <= n_components < model.n_components:
+        raise ValueError(f"n_components={n_components} must be between 1 and the fitted rank {model.n_components}.")
+    leading = copy.copy(model)
+    leading.n_components = n_components
+    for name in _COMPONENT_ATTRIBUTES:
+        setattr(leading, name, np.ascontiguousarray(getattr(model, name)[:, :n_components]))
+    leading.n_iter_ = list(model.n_iter_[:n_components])
+    leading.x_rotations_ = np.dot(
+        leading.x_weights_,
+        pinv(np.dot(leading.x_loadings_.T, leading.x_weights_), check_finite=False),
+    )
+    leading.y_rotations_ = np.dot(
+        leading.y_weights_,
+        pinv(np.dot(leading.y_loadings_.T, leading.y_weights_), check_finite=False),
+    )
+    leading.coef_ = np.dot(leading.x_rotations_, leading.y_loadings_.T)
+    leading.coef_ = (leading.coef_ * leading._y_std).T / leading._x_std
+    leading.intercept_ = leading._y_mean
+    leading._n_features_out = leading.x_rotations_.shape[1]
+    leading.x_scores_ = leading._x_scores
+    leading.y_scores_ = leading._y_scores
+    return leading
 
 
 def _modal_int_with_parsimony(values: list[int]) -> int:

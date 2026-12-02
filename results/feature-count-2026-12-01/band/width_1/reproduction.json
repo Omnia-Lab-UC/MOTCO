@@ -1,0 +1,23 @@
+{
+ "designs": [
+  "band_n320"
+ ],
+ "differing": [],
+ "files": {
+  "results/stage-effect-scaling-2026-11-24/band/cell_table.csv": "a134579dc4120e3d69063149e4649636d875e6d2fff9211eb3176088caf5179a",
+  "results/stage-effect-scaling-2026-11-24/band/paired_table.csv": "fd1aaf817df8e6ecf29ce3d7f3dde2bb0aed146d81e7ba07d44dca234decd428",
+  "results/stage-effect-scaling-2026-11-24/band/rate_table.csv": "c3903d42051df804e5038cf0e2b2c0636e1646ccd6996dc3434273e3faff6335",
+  "results/stage-effect-scaling-2026-11-24/band/settings.json": "bc9f36b6800b346a489dc7289b85001522b6bd4383d3b8845b83f79b4dd9c904"
+ },
+ "paired": {
+  "differing": [],
+  "passed": true,
+  "rows_compared": 33,
+  "unresolved_rows": []
+ },
+ "passed": true,
+ "profile": "band",
+ "rows_compared": 198,
+ "source": "stage-effect scaling 2026-11-24, band profile",
+ "unresolved_rows": []
+}

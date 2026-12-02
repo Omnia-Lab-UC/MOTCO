@@ -390,3 +390,63 @@ def test_type_i_entries_without_a_mode_dump_without_the_column_scoped_keys(tmp_p
     for entry in json.loads(dumped.read_text(encoding="utf-8"))["acceptance"]["type_i"]:
         assert "trajectory_mode" not in entry and "statistic" not in entry
         assert set(entry) == {"alpha", "se_tolerance", "name", "bound", "kind"}
+
+
+# ── generator.null_feature_copies (feature-count-axis) ──────────────────────
+
+
+def _copies_payload(**generator) -> dict:
+    return {
+        "generator": {"seed": 2, "trajectory_mode": "magnitude", "n_samples": 60, **generator},
+        "evaluation": {"integration_method": "concat", "permutations": 0, "seed": 3},
+        "trajectory_modes": ["magnitude", "orientation"],
+        "effect_sizes": [0.0, 0.5],
+        "axes": {"generator.n_samples": [60, 120]},
+        "n_replicates": 2,
+        "base_seed": 1,
+        "matched_seeds": {"enabled": True, "primary_family": "fam", "shared_zero_effect_anchor": True},
+    }
+
+
+def _load_payload(tmp_path: Path, payload: dict, name: str = "study.json") -> StudyConfig:
+    path = tmp_path / name
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    return load_study_config(path)
+
+
+def test_null_feature_copies_reach_every_cell_and_change_their_identity(tmp_path: Path) -> None:
+    widened = enumerate_study(_load_payload(tmp_path, _copies_payload(null_feature_copies=3), "wide.json"))
+    plain = enumerate_study(_load_payload(tmp_path, _copies_payload(), "plain.json"))
+    assert len(widened.cells) == len(plain.cells)
+    phases = {cell.phase for cell in widened.cells}
+    assert {"power_primary", "type_i_baseline"} <= phases
+    assert any(cell.metadata.get("zero_effect_anchor") for cell in widened.cells)
+    assert any(cell.metadata.get("negative_control") for cell in widened.cells)
+    for cell in widened.cells:
+        assert cell.generator_params.null_feature_copies == 3
+    assert not {cell.cell_id for cell in widened.cells} & {cell.cell_id for cell in plain.cells}
+
+
+@pytest.mark.parametrize("value", [None, 0])
+def test_null_or_zero_null_feature_copies_equal_an_omitted_key(tmp_path: Path, value) -> None:
+    config = _load_payload(tmp_path, _copies_payload(null_feature_copies=value), "set.json")
+    omitted = _load_payload(tmp_path, _copies_payload(), "omitted.json")
+    assert config.generator.null_feature_copies is None
+    assert [c.cell_id for c in enumerate_study(config).cells] == [c.cell_id for c in enumerate_study(omitted).cells]
+    dumped = tmp_path / "dumped.json"
+    dump_study_config(config, dumped)
+    assert "null_feature_copies" not in dumped.read_text(encoding="utf-8")
+
+
+def test_a_set_count_round_trips_through_a_dump(tmp_path: Path) -> None:
+    config = _load_payload(tmp_path, _copies_payload(null_feature_copies=15))
+    dumped = tmp_path / "dumped.json"
+    dump_study_config(config, dumped)
+    assert json.loads(dumped.read_text(encoding="utf-8"))["generator"]["null_feature_copies"] == 15
+    assert load_study_config(dumped).generator == config.generator
+
+
+@pytest.mark.parametrize("value", [-1, 1.5, 3.0, "3", True])
+def test_an_invalid_null_feature_copies_fails_at_load(tmp_path: Path, value) -> None:
+    with pytest.raises(StudyConfigError, match="generator.null_feature_copies"):
+        _load_payload(tmp_path, _copies_payload(null_feature_copies=value))
