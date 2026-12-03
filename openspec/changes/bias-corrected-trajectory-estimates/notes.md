@@ -111,3 +111,13 @@ Engines: a symmetric interval on each statistic (± 1.96 jackknife standard erro
 - **ν̂.** Its median is 7.5–7.9 at 498 features (6.9–9.4 between the 10th and 90th percentiles) and 128 at 7,968.
 - **The variant** subtracting `2·Δ²/ν̂` missed 0–9 and was 0.6–6.2° wider at the base width.
 - **What this does not show.** The interval's form came from probe 3's diagnosis and was read on the same units, with one trace, the saturated model and equal dispersion. Nothing here reads it under a trace per group or per cell, with covariates, or on real noise.
+
+## Approval (2026-12-03)
+
+The user approved the proposal as written on 2026-12-03, after the three decisions the pull request (#124) put to the reviewer were explained to them:
+
+- the split interval is the proposed interval for the angle, with the validation on fresh seeds as its first independent reading;
+- the decision rule keeps its numbers: a resolution floor of 2, a usefulness bound of 1.5 times the real-spread width, and 100 resolved units to judge a reading;
+- a failure on real noise demotes a trace to `simulation_only` and does not veto it.
+
+Nothing is implemented. Rule version 1 can still be amended before any validation unit runs.
