@@ -1,0 +1,90 @@
+{
+ "availability_floor": 0.95,
+ "bias_margin_fraction": 0.1,
+ "dispersion_scale": 2.0,
+ "identity_max_gap": {
+  "population": {
+   "angle": 5.976415523761161e-06,
+   "delta": 2.1316282072803006e-14,
+   "shape": 4.942155971505801e-08
+  },
+  "uncorrected": {
+   "angle": 4.618527782440651e-13,
+   "delta": 1.4210854715202004e-13,
+   "shape": 1.3251493543968429e-12
+  }
+ },
+ "judged": {
+  "orient_e0.5_phi0": {
+   "available": 100,
+   "committed_population_angle": "45.1215",
+   "corrected_error_median": -0.9021569196426036,
+   "margin_degrees": 4.5,
+   "measures": true,
+   "observed_population_angle": "45.1215",
+   "paired_abs_error_difference_median": -2.1894847073874715,
+   "passes_availability": true,
+   "passes_bias": true,
+   "passes_gain": true,
+   "reproduced": true,
+   "uncorrected_error_median": 3.077904150399913,
+   "units": 100,
+   "wilcoxon_p_less": 3.373908553965168e-12
+  },
+  "orient_e0.5_phi30": {
+   "available": 100,
+   "committed_population_angle": "44.4534",
+   "corrected_error_median": -0.8736247552370671,
+   "margin_degrees": 4.5,
+   "measures": true,
+   "observed_population_angle": "44.4534",
+   "paired_abs_error_difference_median": -2.2680881503751102,
+   "passes_availability": true,
+   "passes_bias": true,
+   "passes_gain": true,
+   "reproduced": true,
+   "uncorrected_error_median": 3.177421530041485,
+   "units": 100,
+   "wilcoxon_p_less": 2.525489724680402e-13
+  },
+  "orient_e0.5_phi60": {
+   "available": 100,
+   "committed_population_angle": "42.6947",
+   "corrected_error_median": -0.8227147160191493,
+   "margin_degrees": 4.5,
+   "measures": true,
+   "observed_population_angle": "42.6947",
+   "paired_abs_error_difference_median": -2.488615431569542,
+   "passes_availability": true,
+   "passes_bias": true,
+   "passes_gain": true,
+   "reproduced": true,
+   "uncorrected_error_median": 3.271193899745395,
+   "units": 100,
+   "wilcoxon_p_less": 1.238067387620273e-13
+  },
+  "orient_e0.5_phi90": {
+   "available": 100,
+   "committed_population_angle": "41.6501",
+   "corrected_error_median": -0.6607296778053602,
+   "margin_degrees": 4.5,
+   "measures": true,
+   "observed_population_angle": "41.6501",
+   "paired_abs_error_difference_median": -2.792860981417906,
+   "passes_availability": true,
+   "passes_bias": true,
+   "passes_gain": true,
+   "reproduced": true,
+   "uncorrected_error_median": 3.499372295908209,
+   "units": 100,
+   "wilcoxon_p_less": 5.420860767079765e-14
+  }
+ },
+ "judged_design": "n200",
+ "judged_estimator": "corrected",
+ "level": 0.0125,
+ "parent_settings_hash": "db7fedf3292c42c94d3e44bf869d11a04676919e66a060caf5dc7ac7dd8e6d20",
+ "rule_version": 1,
+ "units": 4400,
+ "verdict": "corrected_measures"
+}
