@@ -414,42 +414,21 @@ options:
   --overwrite           Replace an existing analysis in --out-dir
 ```
 
-Blocks are analysed in the units supplied: MOTCO does not normalize counts,
-filter features or impute values. On success the command prints the selected
-rank with its floor, the estimator, the statistics with their p-values and the
-written paths;
-with covariates it also prints each covariate's kind and the number of samples
-complete-case deletion dropped, and with `--latent-adjustment` the conditioning
-and the residual degrees of freedom of the residualization, and with
-`--residual-correction` the correction it applied to the RRPP null (κ for `df`,
-the leverage and multiplier range for `leverage`). With `--permutation-strata stage`
-it prints the stage sizes the RRPP draws were restricted within and records them
-in `measurement.permutation_strata`; it exits non-zero with `--span-split-test`
-or `--interaction-scan`. See [Within-stage permutation](analysis.md#within-stage-permutation)
-for what the restricted null assumes and its validation status. With `--block-weighting` the
-kind is printed beside the rank floor and recorded in a `block_weighting` block;
-see [Block weighting](analysis.md#block-weighting) for the metric it implies and
-its validation status. With `--sparsity` the scope and the selected keep
-fraction are printed beside the rank floor and recorded in a `sparsity` block;
-`--sparsity-ladder` without `--sparsity`, or a ladder that is not
-comma-separated fractions in (0, 1], exits non-zero before anything is fitted.
-See [Sparse stage-PLS](analysis.md#sparse-stage-pls) for its validation status.
-With `--span-split-test` it prints one line with the three pseudo-F p-values
-and the in-span share and records a `span_split` block; it exits non-zero with
-`--latent-adjustment`. With `--interaction-scan` it prints one line with the
-maximum F and its feature, the global p-value and the hits at adjusted
-p ≤ 0.05, records an `interaction_scan` block and writes `interaction_scan.csv`;
-`--interaction-scan-by-block` (which requires `--interaction-scan`) runs the
-scan within each block and adds the combination and the number of blocks
-tested to that line. See [Split interaction test](analysis.md#split-interaction-test)
-and [Per-feature interaction scan](analysis.md#per-feature-interaction-scan).
-Covariates are
-declared in flag order across `--covariate` and `--categorical-covariate`.
-`--latent-adjustment` without a covariate flag exits non-zero before any data
-are read; see [Latent adjustment](analysis.md#latent-adjustment) for what it
-changes and the mediator caveat, and [Residual correction](analysis.md#residual-correction)
-for the corrected null and its validation status.
-Input and validation errors exit non-zero with an `Error: …` message.
+On success the command prints the selected rank with its floor, the estimator, the
+statistics with their p-values and the written paths, plus one line for each option in
+use (covariate kinds and dropped samples, the residual correction, the permutation
+strata, the block weighting, the sparsity scope and selected keep fraction, the split
+test's p-values, the scan's maximum and hits). Input and validation errors exit non-zero
+with an `Error: …` message before anything is fitted. The options that cannot be combined:
+
+- `--latent-adjustment` needs a covariate flag, and is rejected with `--span-split-test`;
+- `--permutation-strata stage` is rejected with `--span-split-test` and `--interaction-scan`;
+- `--interaction-scan-by-block` needs `--interaction-scan`;
+- `--sparsity-ladder` needs `--sparsity`.
+
+Covariates are declared in flag order across `--covariate` and
+`--categorical-covariate`. What each option does, what it records and its validation
+status are in [Real-Data Analysis](analysis.md#options-at-a-glance).
 
 **Example:**
 

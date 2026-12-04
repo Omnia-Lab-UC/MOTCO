@@ -10,7 +10,7 @@ cache and the fidelity fixtures; the Python bridge to R is kept as the
 ## Semi-synthetic trajectory generation
 
 The semi-synthetic trajectory generator samples directly from the numpy-native
-InterSIM reimplementation (no R at runtime) and returns a MOTCO-ready dataset with:
+InterSIM reimplementation and returns a MOTCO-ready dataset with:
 
 - aligned methylation, gene expression, and proteomics matrices
 - sample metadata containing `sample_id`, `group`, and `stage`
@@ -64,6 +64,17 @@ flag has the same default):
 `'extremes'` and the shape mode's `shape_kind='magnitude'` remain methylation-only scalings; the
 joint default does not extend to them.
 
+**Migration.** Before `default-joint-magnitude-construction` the default was `'all'`. Code that
+relied on the default and wants the old construction must pass `magnitude_kind="all"` (or
+`--magnitude-kind all`). The committed historical study configs under
+`examples/trajectory_power_study/` already pin `"all"`, so their cells, signatures and datasets are
+unchanged.
+
+**Opt-in generator settings.** The settings below default to `None`, and a neutral value (`1`, all
+ones, `0`, φ = 0, `"surgery"`) normalizes to it. While a setting is `None`, generation, truth metadata,
+cell ids, parameter signatures, matched seeds and dumped study configs are byte-identical to the
+generator before the field existed.
+
 **Explicit group × stage sizes.** `group_stage_sizes` replaces proportional sizing
 (`n_samples` × `stage_sample_prop` × `group_ratio`) with an exact table: one tuple of per-stage
 counts per group, rows ordered as `group_labels` and columns as stages. Every group-stage cell gets
@@ -80,9 +91,7 @@ SemiSyntheticTrajectoryParams(
 
 The table must have two rows of `n_stages` integers, each at least 1. Setting it together with a
 non-default `n_samples`, `stage_sample_prop` or `group_ratio` is an error that names the
-conflicting settings. When the table is absent (the default `None`), generation, truth metadata,
-cell ids and parameter signatures are byte-identical to the generator before the field existed:
-hash payloads omit the field while it is `None`.
+conflicting settings.
 
 **Group-specific dispersion.** `group_dispersion_scale` (a positive finite `s`) multiplies the
 noise standard deviation of the second label in `group_labels`, in every block and at every stage,
@@ -109,9 +118,7 @@ it is part of the design and not of the group transform. Under `construction="st
 null and planted pooled SDs take the within-cell variance as `(n_A + s²·n_B) / (n_A + n_B)` times
 the reference variance at the realized group sizes, so the edit stays exact in the scale the data
 have. Truth records `truth["group_dispersion"]` with the scale, the covariance multiplier `s²` and
-the group. `1` normalizes to `None`, the default, under which generation, truth, cell ids,
-parameter signatures, matched seeds and dumped study configs are byte-identical to the generator
-before the field existed. Study configs accept `generator.group_dispersion_scale` in the baseline
+the group. Study configs accept `generator.group_dispersion_scale` in the baseline
 and as an axis; `motco simulate` does not expose it.
 
 **Stage-specific dispersion.** `stage_dispersion_scale` holds one positive finite multiplier per
@@ -136,9 +143,7 @@ the within-cell variance as `Σ_c n_c·m_c² / Σ_c n_c` times the reference var
 cells, with `m_c` each cell's combined multiplier (`dispersion_within_multiplier`), so the edit stays
 exact in the scale the data have; with the group scale alone this is the group term above, computed
 as before. Truth records `truth["stage_dispersion"]` with each stage's multiplier (`scale`) and its
-square (`covariance_multiplier`). A list is held as a tuple of floats, and all ones normalizes to
-`None`, the default, under which generation, truth, cell ids, parameter signatures, matched seeds
-and dumped study configs are byte-identical to the generator before the field existed. A length
+square (`covariance_multiplier`). A list is held as a tuple of floats. A length
 other than `n_stages`, or a value that is not a positive finite number, is rejected before any draw
 with a message naming the setting. Study configs accept `generator.stage_dispersion_scale` in the
 baseline and as an axis, and a wrong length fails when the config loads or, on an axis, at
@@ -170,19 +175,11 @@ stage-span plant with its pooled scales, and the out-of-span direction with its 
 computed as without the setting, and no copy is planted. Truth records
 `truth["null_feature_copies"]` with the count and each block's reference and total feature counts;
 its indicator matrices gain zero rows for the copies, and the population trajectories gain the
-copies' base means. A zero-effect cell keeps the count. `0` normalizes to `None`, the default, under
-which generation, truth, cell ids, parameter signatures, matched seeds and dumped study configs are
-byte-identical to the generator before the field existed; a negative or non-integer count is
+copies' base means. A zero-effect cell keeps the count, and a negative or non-integer count is
 rejected naming the setting. Study configs accept `generator.null_feature_copies` in the baseline
 and as an axis (`null` and `0` mean no copies; an invalid value fails at load); `motco simulate`
 does not expose it. A null copy at a non-zero effect is checked against InterSIM at `p.DMP` = 0
 (`simulations/FIDELITY.md`); independence between copies and from the reference features is assumed.
-
-**Migration.** Before `default-joint-magnitude-construction` the default was `'all'`. Code that
-relied on the default and wants the old construction must pass `magnitude_kind="all"` (or
-`--magnitude-kind all`). The committed historical study configs under
-`examples/trajectory_power_study/` already pin `"all"`, so their cells, signatures and datasets are
-unchanged.
 
 ### Stage-span construction
 
@@ -230,8 +227,7 @@ Truth metadata records `construction`, `span_layers`, the effect parameters unde
 `intended_geometry` (net-displacement `delta`, `angle`, `shape` and path lengths in the
 null-standardized coordinates) and the `plant_norm` per stage. The population trajectories include
 the plant. Stage-span cells draw from no feature pool, so they have no surgery headroom and no
-realized-surgery summary. While both settings are unset every dataset, truth record, cell id and
-signature is byte-identical to the generator before they existed.
+realized-surgery summary.
 
 **Alignment with the stage span.** `span_alignment` (φ, in degrees, 0–90) tilts the stage-span
 `orientation`'s rotation plane out of the stage span. The rotation is made in the plane of `u` and
@@ -271,8 +267,7 @@ SemiSyntheticTrajectoryParams(
 
 Truth records `span_alignment` and `span_support` (top level), `span_alignment` under `transform`, and
 a `stage_span.out_of_span` block: the `span_layers`, the `support_size`, the number of
-`available_features` and a `direction_id` (a hash of the drawn support and the stream seed). Both
-settings are omitted from cell ids, signatures and dumped configs while unset.
+`available_features` and a `direction_id` (a hash of the drawn support and the stream seed).
 
 **Planted scale (0.17.0).** By default the stage-span edit is defined in coordinates divided by the
 **null** population pooled SD, which does not depend on the plant. The measurement's sample scaler
@@ -298,11 +293,9 @@ SemiSyntheticTrajectoryParams(
   in those coordinates.
 - **Convergence.** The iteration starts at the null SD and stops when no feature's SD moves by more than
   `1e-12` (relative). After 200 updates it raises a `SemiSyntheticTrajectoryError` naming the mode,
-  the effect and the last change, rather than returning an inexact plant.
-  - It converged at every paper-grade column in at most 67 updates.
-  - It failed for 12 of 1,000 four-stage orientation units (e = 0.25, 0.5). In those, the configuration
-    with the net displacement removed has two nearly tied singular values, so the rotation plane swings
-    with the scale and the iteration cycles.
+  the effect and the last change, rather than returning an inexact plant. That happens when the
+  configuration with the net displacement removed has two nearly tied singular values, so the rotation
+  plane swings with the scale and the iteration cycles.
 - **Magnitude** needs no iteration: scaling about the centroid commutes with a per-feature scale, so
   the plant is the null-scale plant bit for bit.
 - **Randomness.** The dataset is still the null dataset plus the plant.
@@ -310,13 +303,17 @@ SemiSyntheticTrajectoryParams(
   direction is drawn in null-standardized coordinates.
 
 Truth gains `span_scale`, and the `stage_span` block reads `units: "planted_standardized"` with
-`scale_iterations` and `scale_residual`; its geometry is in the planted coordinates. The setting is
-omitted from cell ids, signatures and dumped configs while unset. The study key
+`scale_iterations` and `scale_residual`; its geometry is in the planted coordinates. The study key
 `generator.span_scale` is refused as an axis: scales are compared as sibling profiles.
 
 ## Evaluation harness
 
 The evaluation harness runs one `SemiSyntheticTrajectoryDataset` through MOTCO integration and trajectory testing. It is the per-replicate layer used before larger Type I error or power grids.
+
+**Opt-in settings.** Every setting below is off by default. Each has one spelling that normalizes to
+`None` (the historical behaviour: an absent key, `"pc1"`, `min_components=1`, `"scores"`, `False`), and a
+`None` setting is left out of every hash payload and record. Evaluations without a setting therefore
+keep the cell ids, parameter signatures and records they had before it existed, byte for byte.
 
 ```python
 from motco.simulations import (
@@ -372,118 +369,95 @@ still generated; only the selected ones enter pooled preprocessing, integration,
 realized-geometry checkpoint (per-block scopes for the selected blocks only, joint scopes over them)
 and orientation attribution. The selection is normalized to canonical order (methylation,
 expression, proteomics) and must be non-empty, duplicate-free and known; integration metadata
-records it as `integration_params.layers`. When the key is absent, all three blocks are measured and
-the evaluation result is byte-identical to the harness before the key existed (no `layers` metadata
-entry is added).
+records it as `integration_params.layers`. When the key is absent, all three blocks are measured.
 
-**Block weighting.** `integration_params["block_weighting"]` (`"equal_variance"` or `"mfa"`; 0.21.0)
-multiplies every pooled-standardized block by one label-blind scalar fitted once on the pooled sample
-with the scalers, so a block's weight in the joint measurement is declared rather than set by its
-feature count (unweighted, methylation's 367 features outweigh expression's 131 by 2.8 to 1 in total
-variance). `equal_variance` is 1/√p_b, constant features included, so every block of non-constant
-features has unit total variance; `mfa` is √n/σ₁(Z_b), the inverse standard deviation of the
-standardized block's leading principal component, so every block's dominant direction has unit
-variance (an `mfa` block with no variance is an error naming it). The weights live on the scalers
-(`BlockScaler.weight`, `fit_block_scalers(..., weighting=)`, `fit_omics_preprocessor(..., weighting=)`,
-`FittedOmicsPreprocessor.block_weighting`), so observed rows and analytic population means are weighted
-alike and every span-capture share and `population_latent` checkpoint is measured on the weighted
-inputs. Every PLS fit of a weighted `pls` space (the cross-validation's and the final one) uses
-`scale=False`, since `scale=True` would re-standardize each column and undo the weights; `delta` is then
-in the weighted metric, while `angle`, `shape` and the p-values are comparable with an unweighted
-evaluation. `concat`, `pca`, `pls_within_group` and `pls_residual_pca` measure the weighted blocks;
-`snf` and the unstandardized `concat` never read the standardized blocks and refuse the setting before
-any preprocessing, as does an unknown kind. A prebuilt preprocessor, latent integration or PLS fit with
-another weighting is refused, naming both. The kind is recorded as `integration_params.block_weighting`
-in the latent metadata only when set. Absent, every weight is 1 (multiplied exactly), and transforms,
-records, cell ids and signatures are byte-identical to 0.20.0; as an integration parameter it is already
-the study-config axis `evaluation.integration_params.block_weighting`. The setting is measured and stays
-opt-in: the `weighted` arm of the production latent-space selection
-([report](../reports/production-latent-space-2026-11-10.md)) read `no_gain` (size, protected power and
-specificity hold; no gain at a weak stage signal or on the SEA-AD plasmode plant).
+**Block weighting.** `integration_params["block_weighting"]` (`"equal_variance"` or `"mfa"`) multiplies
+every pooled-standardized block by one label-blind scalar, fitted once on the pooled sample with the
+scalers. The kinds, the metric and the status are described under
+[Block weighting](analysis.md#block-weighting). The harness adds:
 
-**Sparse stage-PLS.** `integration_params["sparsity"]` (0.22.0) fits the `pls` space with
-[`SparsePLSDA`](pls.md#sparse-pls-da), whose components each load on a budget of features. The value is
-`{"scope": "joint" | "block", "keep_fractions": [...]}`: `joint` counts one budget over all measured
-features, `block` one per measured block (every block keeps its share whatever its size); the optional
-ladder of keep fractions (distinct, in (0, 1], held fullest first) defaults to `1.0, 0.5, 0.2, 0.1, 0.05`,
-and a fraction keeps `max(1, round(f · p))` features per group. The double CV selects the rank and the
-fraction jointly (`plsda_doubleCV(..., sparsity=)`: ties to the smaller rank, then the fuller budget), the
-block membership is the measured blocks in concatenation order (`layer_feature_counts`, never parsed
-from column names), and the final model is fitted at the modal rank and the modal fraction (the fuller on
-ties) with the path's `scale`. The latent metadata records `integration_params.sparsity` (scope and
-ladder) and `integration_params.selected_keep_fraction`, and a top-level `sparsity` block adds, per
-component, the support size per block. It composes with the rank floor, the latent adjustment
-(residualized fit, raw projection), `latent_coordinates="orthonormal"` (the basis spans the sparse
-rotations) and block weighting (`scale=False`). A forced rank skips the CV, so it needs a one-element
-ladder (the model is fitted at it); a longer ladder is rejected before any preprocessing, naming both.
-`pls_residual_pca` builds its residual axes on the sparse PLS fit; `pls_residual_pca_from_pls`,
-`pls_orthonormal_from_pls`, span capture and attribution run unchanged on it, and a prebuilt latent or
-PLS fit with another sparsity setting is refused. Any other integration method, and a malformed value
-(not a mapping, an unknown key or scope, a fraction outside (0, 1], a repeated fraction, an empty
-ladder), is rejected before any preprocessing, naming the offence. Absent, nothing changes: no metadata
-entry is written, the production space is `PLSRegression` and records, cell ids and signatures are
-byte-identical to 0.21.0; as an integration parameter it is already the study-config axis
-`evaluation.integration_params.sparsity`. A ladder of `[1.0]` reproduces the production space exactly. The
-setting is measured and stays opt-in: the `sparse_block` arm of the production latent-space selection
-([report](../reports/production-latent-space-2026-11-10.md)) read `size_excess` (the SEA-AD plasmode
-anchor's `delta` 0.11 at 100 replicates, production's rate on the same replicates) and gained no
-Bonferroni-protected power at a weak stage signal or on the plasmode plant.
+- **Why.** Unweighted, methylation's 367 features outweigh expression's 131 by 2.8 to 1 in total
+  variance.
+- **Where the weights live.** On the scalers (`BlockScaler.weight`, `fit_block_scalers(..., weighting=)`,
+  `fit_omics_preprocessor(..., weighting=)`, `FittedOmicsPreprocessor.block_weighting`), so observed rows
+  and analytic population means are weighted alike, and every span-capture share and `population_latent`
+  checkpoint is measured on the weighted inputs.
+- **The fit.** Every PLS fit of a weighted `pls` space uses `scale=False`, since `scale=True` would
+  re-standardize each column and undo the weights.
+- **Methods.** `concat`, `pca`, `pls_within_group` and `pls_residual_pca` measure the weighted blocks.
+  `snf` and the unstandardized `concat` refuse the setting before any preprocessing, as do an unknown
+  kind and an `mfa` block with no variance. A prebuilt preprocessor, latent integration or PLS fit with
+  another weighting is refused, naming both.
+- **Record and study axis.** `integration_params.block_weighting` in the latent metadata; the
+  study-config axis is `evaluation.integration_params.block_weighting`.
+
+**Sparse stage-PLS.** `integration_params["sparsity"]` fits the `pls` space with
+[`SparsePLSDA`](pls.md#sparse-pls-da). The value is `{"scope": "joint" | "block", "keep_fractions": [...]}`;
+the budget, the ladder, the selection rule and the status are described under
+[Sparse stage-PLS](analysis.md#sparse-stage-pls). The harness adds:
+
+- **Block membership** is the measured blocks in concatenation order (`layer_feature_counts`, never
+  parsed from column names).
+- **Record.** `integration_params.sparsity` (scope and ladder) and
+  `integration_params.selected_keep_fraction`, plus a top-level `sparsity` block with each component's
+  support size per block.
+- **Composition.** The rank floor, the latent adjustment (residualized fit, raw projection),
+  `latent_coordinates="orthonormal"` and block weighting. `pls_residual_pca` builds its residual axes on
+  the sparse fit; `pls_residual_pca_from_pls`, `pls_orthonormal_from_pls`, span capture and attribution
+  run unchanged on it.
+- **Rejections**, before any preprocessing: any other integration method, a malformed value, a forced
+  rank with a ladder longer than one element, and a prebuilt latent or PLS fit with another sparsity
+  setting.
+- **Study axis.** `evaluation.integration_params.sparsity`. A ladder of `[1.0]` reproduces the production
+  space exactly.
 
 **Orientation estimator.** `orientation_estimator` selects how each group's orientation is measured
-for the observed `angle`, every RRPP draw and every realized-geometry checkpoint `angle`. The default
-is `"net_displacement"` (the unit vector from the first to the last stage mean), adopted after the
-[net-displacement power comparison](../reports/net-displacement-power-2026-10-14.md); it is part of the
-cell id and parameter signature and is recorded in `runtime_metadata["orientation_estimator"]`. Pass
-`orientation_estimator="pc1"` to opt out to the principal-axis estimator: `"pc1"` normalizes to
-`None`, which is left out of every hash payload and record, so a PC1 evaluation is byte-identical to
-the harness before the selection existed. The 19 study configs committed before the default changed, and the historical diagnostics, pin
-`"pc1"`; every later config names its estimator explicitly. Only `angle` depends on the selection. The stats primitives (`estimate_difference`, `RRPP`)
-keep `"pc1"` as their default.
+for the observed `angle`, every RRPP draw and every realized-geometry checkpoint; only `angle` depends
+on it.
+
+- The default is `"net_displacement"` (the unit vector from the first to the last stage mean), adopted
+  after the [net-displacement power comparison](../reports/net-displacement-power-2026-10-14.md). It is
+  recorded in `runtime_metadata["orientation_estimator"]`.
+- `"pc1"` selects the principal-axis estimator. The 19 study configs committed before the default
+  changed, and the historical diagnostics, pin it; every later config names its estimator explicitly.
+- The stats primitives (`estimate_difference`, `RRPP`) keep `"pc1"` as their default.
 
 **Rank floor.** `min_components` is the smallest rank the stage-supervised double CV may select for
-`pls` integration: the candidates are `min_components … max_components − 1`, so every outer-fold
-selection, the modal rank and the pooled fit are at or above it. The default is `2`, so `angle` and
-`shape` are measured in a space of at least two dimensions (at rank 1 two orientations are parallel or
-antiparallel by construction and `angle`'s null is a two-point distribution). The default is hashed
-into the cell id and parameter signature and recorded in `runtime_metadata["min_components"]` and in
-the latent metadata's `integration_params.min_components`. Pass `min_components=1` for the unfloored
-rule: `1` normalizes to `None`, which is left out of every hash payload and record, so a floor-1
-evaluation is byte-identical to the harness before the floor existed. Those 19 historical study configs
-pin `"min_components": 1` beside `"pc1"`, as do the historical diagnostics. `max_components` is
-clamped to `[min_components + 1, min(n_features, n_samples)]`; a sample that cannot satisfy the floor
-raises an error naming the floor and the counts. The diagnostic `forced_components` override keeps its
-own range (`[2, max]`) and ignores the floor; `pca` and `pls_within_group` have fixed ranks by
-construction. In a study config `evaluation.min_components` is a field and a design axis: `null`
-names the evaluator's default and `1` the unfloored rule, as distinct values. The floor guarantees two
-dimensions, not a second axis with signal; it was validated by `scripts/rank_floor_check.py` (the 2026-10-23 run
-returned `adopt_floor` at both calibrated strengths, [report](../reports/rank-floor-2026-10-23.md)).
+`pls` integration. What the floor is for is described under
+[What is measured and recorded](analysis.md#what-is-measured-and-recorded).
+
+- The default is `2`: the candidates are `min_components … max_components − 1`, and the floor is recorded
+  in `runtime_metadata["min_components"]` and in the latent metadata's `integration_params.min_components`.
+- `min_components=1` is the unfloored rule, which the 19 historical study configs pin beside `"pc1"`.
+- `max_components` is clamped to `[min_components + 1, min(n_features, n_samples)]`; a sample that cannot
+  satisfy the floor raises an error naming the floor and the counts.
+- `forced_components` keeps its own range (`[2, max]`) and ignores the floor; `pca` and
+  `pls_within_group` have fixed ranks by construction.
+- In a study config `evaluation.min_components` is a field and a design axis: `null` names the
+  evaluator's default and `1` the unfloored rule, as distinct values.
 
 **Latent coordinates.** `latent_coordinates` names the coordinate system the `pls` latent space is
-measured in. Absent (the default) it is the PLS scores X_in·R, R = `x_rotations_`, which are a sheared
-image of the fitted span (see [measurement visibility](../measurement-visibility.md)). Pass
-`latent_coordinates="orthonormal"` to measure X_in·Q instead, X_in = (X − x_mean) / x_std the final
-model's input coordinates and Q = qr(R), the basis span capture already uses. Q equals the PLS weights
-up to column signs, and `delta`, `angle` and `shape` are invariant to any orthogonal map of the latent
-coordinates, so every orthonormal basis of the span gives the same statistics and p-values. Only the
-coordinates change: the fitted model, the cross-validation and the selected or forced rank are those of
-the scores, and the span-capture shares are identical. The latent matrix, the `pls_latent` checkpoint,
-the configuration spectrum, every RRPP draw and the `population_latent` checkpoint are measured in the
-new coordinates. The setting is recorded as `integration_params.latent_coordinates` in the latent
-metadata and in `runtime_metadata["latent_coordinates"]`. It is rejected before any preprocessing or
-fit with any integration method other than `pls` and with attribution (attribution's PLS-captured
-reconstruction is defined only in score coordinates), and an unknown value is rejected naming the
-allowed values. `"scores"` normalizes to `None`, which is left out of every hash payload and record, so
-an evaluation without the setting is byte-identical to the harness before it existed
-(`tests/data/orthonormal_coordinates_prechange_fixture.json`). `pls_orthonormal_from_pls(dataset, pls,
-params)` builds the orthonormal integration from an existing score-coordinate `pls` integration of the
-same dataset without refitting, equal to the fit from scratch, so one fit can be measured in both
-coordinate systems; it refuses an integration that is not `pls`, has no fitted artifacts or is already
-orthonormal, and `evaluate_semisynthetic_trajectory(..., latent=)` refuses a prebuilt integration whose
-coordinates differ from its parameters. The setting is opt-in, and
-`scripts/orthonormal_coordinates_check.py` validated it on 2026-11-09. That run returned `power_loss`:
-size holds and the shear's off-target leak goes, but target power is lost at small, unequal and
-four-stage designs ([report](../reports/orthonormal-coordinates-2026-11-09.md)). The production
-measurement and `motco analyze` therefore use the scores, and the setting stays a diagnostic.
+measured in. Absent, it is the PLS scores X_in·R, R = `x_rotations_`, a sheared image of the fitted span
+([measurement visibility](../measurement-visibility.md#score-coordinates-the-span-is-seen-through-a-shear)).
+`"orthonormal"` measures X_in·Q instead, with X_in = (X − x_mean) / x_std the final model's input
+coordinates and Q = qr(R), the basis span capture already uses.
+
+- **What changes.** Only the coordinates: the fitted model, the cross-validation, the rank and the
+  span-capture shares are those of the scores. The latent matrix, the `pls_latent` checkpoint, the
+  configuration spectrum, every RRPP draw and the `population_latent` checkpoint are measured in the new
+  coordinates. Any orthonormal basis of the span gives the same statistics and p-values.
+- **Record.** `integration_params.latent_coordinates` in the latent metadata and
+  `runtime_metadata["latent_coordinates"]`.
+- **Rejections**, before any preprocessing or fit: any integration method other than `pls`, attribution
+  (its PLS-captured reconstruction is defined only in score coordinates) and an unknown value.
+- **Prebuilt fit.** `pls_orthonormal_from_pls(dataset, pls, params)` builds the orthonormal integration
+  from an existing score-coordinate `pls` integration without refitting, so one fit can be measured in
+  both coordinate systems. `evaluate_semisynthetic_trajectory(..., latent=)` refuses a prebuilt
+  integration whose coordinates differ from its parameters.
+- **Status.** A diagnostic: its validation read `power_loss`
+  ([report](../reports/orthonormal-coordinates-2026-11-09.md);
+  [measurement visibility](../measurement-visibility.md#orthonormal-span-coordinates-measured-not-adopted)),
+  so production and `motco analyze` use the scores.
 
 **Predictive-subspace coordinates.** The CV rank A does two jobs: it regularizes the stage fit, and it is
 the number of dimensions the statistics are measured in. Three further values of `latent_coordinates`
@@ -514,19 +488,15 @@ space and span(R·V) in the model's input space, of dimension r = min(A, K − 1
 - **Rejections**, all before any preprocessing or fit: any integration method other than `pls`,
   attribution, and fewer than three stages (the subspace would have one dimension, where `angle` is 0°
   or 180° by construction), each naming the value.
-- **Absent, nothing changes.** `None` is hash-omitted, so every committed cell id, signature and record
-  is unchanged (`tests/test_predictive_coordinates.py`).
 - **Prebuilt fit.** `pls_coordinates_from_pls(dataset, pls, params)` builds the integration of any
   value other than the scores from an existing score-coordinate `pls` integration of the same dataset
   without refitting, equal to the fit from scratch, so one fit can be measured four ways;
   `pls_orthonormal_from_pls` is its orthonormal case. Both refuse an integration that is not `pls`, has
   no fitted artifacts or is not in score coordinates.
-- **Status.** Measured and not adopted. `scripts/predictive_subspace_check.py`, the paired pilot of the
-  three values against production, read **`keep_production`** on 2026-11-12
-  ([report](../reports/predictive-subspace-2026-11-12.md)). In simulation they hold size, lose no protected
-  power and gain strongly. On the SEA-AD plasmode's real noise all three exceed size (`delta` 0.13, `shape`
-  0.08, against production's 0.042 and 0.026). Production and `motco analyze` measure in the scores, and the
-  values stay diagnostics.
+- **Status.** Measured and not adopted (`keep_production`;
+  [report](../reports/predictive-subspace-2026-11-12.md);
+  [measurement visibility](../measurement-visibility.md#the-measured-dimension-fit-rank-against-predictive-subspace)).
+  Production and `motco analyze` measure in the scores.
 
 Set `permutations=0` for observed statistics only. When `permutations > 0`, the harness runs RRPP and computes upper-tail empirical p-values with plus-one correction:
 
@@ -540,10 +510,7 @@ gives each sample's position in the design's stage order, which the harness pass
 `RRPP(..., strata=)`. The integration, the rank, the coordinates and the observed statistics are
 unchanged, so the setting applies with every method, every coordinate system and a prebuilt `latent=`;
 only the p-values and the null summary move. `runtime_metadata["permutation_strata"]` names it when set.
-`None` (the unrestricted draws) is hash-omitted, so every committed cell id, signature and record is
-unchanged (`tests/test_permutation_strata.py`). The within-stage permutation pilot read
-**`specificity_excess`** (2026-11-16): the null holds size but adds off-target `delta` and `shape` on in-span
-rotations, so it stays opt-in; see [Within-stage permutation](analysis.md#within-stage-permutation).
+It stays opt-in; see [Within-stage permutation](analysis.md#within-stage-permutation).
 
 The result includes observed `delta`, `angle`, and `shape` matrices, scalar two-group pair statistics, optional p-values, latent matrix metadata, generator truth metadata, runtime metadata, group/stage levels, and the trajectory contrast. Shape pair statistics and p-values are reported as unavailable for datasets with fewer than three stages.
 
@@ -635,6 +602,33 @@ Each `SimulationCell` stores a stable `cell_id`, phase, `SemiSyntheticTrajectory
 Initial persistence is JSON Lines. Each row records cell and replicate IDs, deterministic seeds, a parameter signature, status, p-values, pair statistics, realized-geometry diagnostics, truth metadata, runtime metadata, cell metadata, and optional error details. The diagnostic schema version participates in the parameter signature. With `resume=True`, completed rows with matching parameter signatures are skipped. A matching cell/replicate with a different parameter signature raises unless `overwrite=True`; legacy rows remain readable but have no realized-geometry payload.
 
 `summarize_rejection_rates` groups completed replicate rows by cell and statistic, then reports available replicate count, rejection count, rejection rate, Monte Carlo standard error, and unavailable replicate count. Missing statistics, such as shape p-values for two-stage datasets, remain unavailable rather than being counted as non-significant.
+
+## Declarative power study
+
+The paper-grade studies run through `motco.simulations.study`: a declarative config enumerates the
+cells, shards run on a cluster, and the merged records become rejection-rate tables, the specificity
+matrix, power curves and an acceptance report. Its handbook is
+[`simulations/study/README.md`](https://github.com/Omnia-Lab-UC/MOTCO/blob/main/src/motco/simulations/study/README.md); the committed configs and
+their schema are under [`examples/trajectory_power_study/`](https://github.com/Omnia-Lab-UC/MOTCO/blob/main/examples/trajectory_power_study/README.md).
+
+## Phase 4 diagnostics and study gate
+
+Phase 4 adds two optional, additive layers on top of the existing harness: a
+bounded orientation-attribution diagnostic computed from the *same* fitted PLS
+estimator that produced the trajectory scores, and a predeclared gate that turns
+the study's operating characteristics into an explicit `proceed` / `hold` /
+`indeterminate` decision for the paper-grade study.
+
+Both are off by default. `SimulationEvaluationParams.attribution` is a disabled
+`AttributionDiagnosticSettings`, and a study configuration without an
+`attribution` or `matched_seeds` block behaves exactly as before. Enabling
+attribution requires `integration_method="pls"`; `concat` and `snf` produce no
+fitted estimator to condition on and are rejected with a descriptive error.
+
+Every gate threshold lives in the study configuration's `acceptance.gate` block,
+never in the summary or report code. See
+`examples/trajectory_power_study/README.md` for the config fields, the matched-
+seed and shared-anchor semantics, the gate rules, and the full output inventory.
 
 ## Legacy InterSIM bridge
 
@@ -743,24 +737,7 @@ clusters = result.clusters
 
 ::: motco.simulations.summarize_rejection_rates
 
-## Phase 4 diagnostics and study gate
-
-Phase 4 adds two optional, additive layers on top of the existing harness: a
-bounded orientation-attribution diagnostic computed from the *same* fitted PLS
-estimator that produced the trajectory scores, and a predeclared gate that turns
-the study's operating characteristics into an explicit `proceed` / `hold` /
-`indeterminate` decision for the paper-grade study.
-
-Both are off by default. `SimulationEvaluationParams.attribution` is a disabled
-`AttributionDiagnosticSettings`, and a study configuration without an
-`attribution` or `matched_seeds` block behaves exactly as before. Enabling
-attribution requires `integration_method="pls"`; `concat` and `snf` produce no
-fitted estimator to condition on and are rejected with a descriptive error.
-
-Every gate threshold lives in the study configuration's `acceptance.gate` block,
-never in the summary or report code. See
-`examples/trajectory_power_study/README.md` for the config fields, the matched-
-seed and shared-anchor semantics, the gate rules, and the full output inventory.
+### Attribution diagnostics, study enumeration and the Phase 4 gate
 
 ::: motco.simulations.AttributionDiagnosticSettings
 
@@ -780,18 +757,6 @@ seed and shared-anchor semantics, the gate rules, and the full output inventory.
 
 ::: motco.simulations.study.summarize_realized_geometry
 
-## Angle-pivotality diagnostic
-
-::: motco.simulations.pivotality.association_table
-
-::: motco.simulations.pivotality.rejection_split_table
-
-::: motco.simulations.pivotality.standardized_counterfactual_table
-
-::: motco.simulations.pivotality.replicate_z
-
-::: motco.simulations.pivotality.write_pivotality_tables
-
 ::: motco.simulations.study.summarize_pls_selection
 
 ::: motco.simulations.study.summarize_attribution
@@ -809,3 +774,15 @@ seed and shared-anchor semantics, the gate rules, and the full output inventory.
 ::: motco.simulations.study.write_phase4_report
 
 ::: motco.simulations.study.render_phase4_figures
+
+### Angle-pivotality diagnostic
+
+::: motco.simulations.pivotality.association_table
+
+::: motco.simulations.pivotality.rejection_split_table
+
+::: motco.simulations.pivotality.standardized_counterfactual_table
+
+::: motco.simulations.pivotality.replicate_z
+
+::: motco.simulations.pivotality.write_pivotality_tables

@@ -1,6 +1,6 @@
 # Real-Data Trajectory Analysis
 
-`motco.analysis` runs the measurement the simulation studies validated on your
+`motco.analysis` runs the production measurement on your
 own data: pooled per-feature standardization, a stage-supervised PLS-DA latent
 space with the double-CV rank rule, `delta` / `angle` / `shape` between two
 groups in that space with the net-displacement orientation estimator, and RRPP
@@ -32,7 +32,6 @@ and record neither the selected rank, the null summary nor the spectrum.
   this order. Stage order is never inferred by sorting labels, because
   `High` < `Intermediate` < `Low` alphabetically. Group order is optional and
   defaults to the labels sorted as strings.
-
 - **Covariates (optional).** `covariate_cols` names metadata columns, in model
   order; see [Covariates](#covariates).
 
@@ -93,12 +92,34 @@ null is a two-point distribution, and collinear stage means carry no bend for
 signal supports one component the second is the best of the remaining
 candidates, and `angle`'s null widens accordingly. Read the record's
 `config_spectrum` relative eigengap and `null_summary.angle` together: they say
-how resolvable orientation is in each analysis. The floor was validated on a
-small-n construction calibrated to select rank 1 by `scripts/rank_floor_check.py`
-(`rank_floor_decision.json`), with the floor-1 arm reported beside it: the
-2026-10-23 run returned `adopt_floor` at both calibrated strengths
-([report](../reports/rank-floor-2026-10-23.md)), with power at the null in both
-arms, so the floor defines `angle` and `shape` without making them powerful.
+how resolvable orientation is in each analysis. The floor holds size and
+defines `angle` and `shape`; it does not make them powerful
+([report](../reports/rank-floor-2026-10-23.md), `adopt_floor`).
+
+## Options at a glance
+
+Every option below is off by default. An invalid value is rejected before
+anything is fitted, an unset option is omitted from the record, and without it
+every output is identical to the release before the option existed
+(`tests/test_analysis_identity.py` and each option's own test file pin that).
+
+| Option | CLI | Since | Status |
+| --- | --- | --- | --- |
+| [Covariates](#covariates) | `--covariate`, `--categorical-covariate`, `--missing-covariates` | 0.8.0 | validated for size; with many covariates at small n add `df` |
+| [Latent adjustment](#latent-adjustment) | `--latent-adjustment` | 0.9.0 | `stage` only, as a sensitivity analysis |
+| [Residual correction](#residual-correction) | `--residual-correction` | 0.13.0 | `df` validated |
+| [Attribution](#attribution) with covariates | `--attribution` | 0.14.0 | validated on semi-synthetic data |
+| [Split interaction test](#split-interaction-test) | `--span-split-test` | 0.18.0 | validated |
+| [Per-feature interaction scan](#per-feature-interaction-scan) | `--interaction-scan` | 0.20.0 | validated |
+| [Scan by block](#by-block) | `--interaction-scan-by-block` | 0.23.0 | validated at two blocks |
+| [Block weighting](#block-weighting) | `--block-weighting` | 0.21.0 | measured, not adopted; a sensitivity analysis |
+| [Sparse stage-PLS](#sparse-stage-pls) | `--sparsity`, `--sparsity-ladder` | 0.22.0 | measured, not adopted; a sensitivity analysis |
+| [Predictive-subspace coordinates](#predictive-subspace-coordinates) | none | 0.24.0 | diagnostic only |
+| [Within-stage permutation](#within-stage-permutation) | `--permutation-strata` | 0.25.0 | opt-in null, not a reported test |
+
+What each validation measured, and at which designs, is on the
+[measurement visibility](../measurement-visibility.md) page and in the
+[roadmap](../roadmap.md).
 
 ## Equivalence to the simulation harness
 
@@ -137,26 +158,18 @@ CLI prints `Attribution: covariate-adjusted means at the reference row; <k> of
 means](attribution.md#covariate-adjusted-means) for the definition and its
 interpretation boundary.
 
-**Validation.** `scripts/adjusted_attribution_check.py` returned
-**`adjusted_attribution_validated`** at the case study's configuration (astrocyte
-`cohort_30` table, six covariate columns with one confounded and injected,
-rank floor 2, `df`, at the Phase 6 stage effect; 500 × 999 × B = 200). Against
-an oracle that removes the injection exactly, the adjusted attribution's top-20
-contamination is within 0.005, its residual tilt toward the covariate is under
-1 % of the unadjusted one, and truth precision and bootstrap stability are
-non-inferior. The PLS-captured and residual views keep 3–15 % of the
-confounding, so read drivers from the observed component. See [the
-report](../reports/adjusted-attribution-2026-11-02.md).
-
-**On real blocks.** The plasmode demonstration on SEA-AD astrocytes
-(`scripts/plasmode_check.py`) planted an orientation difference on 20 of the
-10,000 RNA and ATAC features and returned **`attribution_leg_failed`**. Size
-held at the case study's configuration, but the plant was not detected at any
-strength up to 3 within-stage SDs: it lies almost entirely outside the
-stage-PLS latent space the statistics are measured in. Attribution's observed
-contrast recovered part of the planted set, unstably. A difference confined to
-a few features is therefore not something this analysis can detect or trace at
-n = 80. See [the report](../reports/plasmode-2026-11-02.md).
+**Status.** Covariate-adjusted attribution is validated on semi-synthetic data
+at the case study's configuration (`adjusted_attribution_validated`;
+[report](../reports/adjusted-attribution-2026-11-02.md)): against an oracle that
+removes an injected confounder exactly, its top-20 contamination is within
+0.005. The PLS-captured and residual views keep 3–15 % of the confounding, so
+read drivers from the observed component. On SEA-AD's real blocks an orientation
+difference planted on 20 of 10,000 features was not detected at up to 3
+within-stage SDs, because it lies almost entirely outside the stage-PLS span
+(`attribution_leg_failed`; [report](../reports/plasmode-2026-11-02.md)). A
+difference confined to a few features is not something this analysis can detect
+or trace at n = 80; the [per-feature interaction scan](#per-feature-interaction-scan)
+is the test for it.
 
 **Not with latent adjustment.** Attribution together with
 `covariate_latent_adjustment` raises an error before any fitting: that basis
@@ -253,15 +266,20 @@ has 9–28 donors per cell) and many covariate columns can make the model
 near-singular or the null unstable. The record's `design_columns` states the
 degrees of freedom used.
 
-**Type I validation.** `scripts/covariate_type_i_check.py` measures size at the
-Phase 6 design with covariates confounded with group, stage and their
-interaction (adjusted vs unadjusted arms on a shared latent fit); see
-[the report](../reports/covariate-type-i-2026-10-16.md). Report covariate-adjusted
-results only under its `covariates_validated` decision.
+**Status: validated for size (`covariates_validated`).** At the Phase 6 design,
+with covariates confounded with group, stage and their interaction, the
+adjusted analysis holds size where the unadjusted one does not
+([report](../reports/covariate-type-i-2026-10-16.md)). Two limits apply:
 
-Without covariates the record, the artifact and every output are identical to
-MOTCO 0.7.0 (except the runtime); the `covariates` key is absent and the schema
-version is unchanged (`tests/test_analysis_identity.py`).
+- **Many covariates at small n.** With six covariate columns at n = 80 the
+  uncorrected null is liberal for `delta` (about 0.066), because RRPP's permuted
+  residuals shrink with the reduced model's column count
+  ([diagnosis](../reports/case-study-diagnosis-2026-10-30.md)). Use the opt-in
+  [residual correction](#residual-correction) `df` there.
+- **Large n with a weak stage signal.** At a design like ADNI's (n = 1,501,
+  held-out AUROC about 0.60) size holds and no statistic reaches the 0.80 power
+  floor, so a non-rejection is uninformative
+  ([report](../reports/adni-design-2026-11-02.md)).
 
 ## Latent adjustment
 
@@ -346,111 +364,29 @@ mediator. Choosing and justifying the covariate set is the analysis's job, not
 MOTCO's: a technical variable that is itself downstream of disease stage (a
 cell-quality metric that worsens with pathology, say) is a mediator candidate.
 
-**Validation.** `scripts/latent_adjustment_type_i_check.py` measures size at
-the Phase 6 design under a covariate-aligned nuisance axis calibrated so that
-the unadjusted basis spends its first component on it (median |Spearman| ≥ 0.8).
-It runs three arms per replicate (unadjusted basis, `stage`, `group_stage`) at
-8 declared covariates, and its decision file names the admissible
-conditionings (`adopt_stage` | `adopt_group_stage` | `diagnose_latent_excess`).
-The 2026-10-20 run returned **`adopt_stage`**
-([report](../reports/latent-adjustment-type-i-2026-10-20.md)). `stage` held
-`delta` 0.031, `angle` 0.067 and `shape` 0.058 against 0.0706. `group_stage`
-exceeded the bound on `angle` (0.082) and is not admissible. About 10 % of
-replicates lost an arm to a rare factor level.
-`scripts/latent_adjustment_power_comparison.py` compares power with and without
-such an axis against the unadjusted basis. Its 2026-10-20 run
-([report](../reports/latent-adjustment-power-2026-10-20.md)) returned
-`candidate_fails` for both conditionings. `stage` raised orientation power
-(`angle` 0.92–0.93 against 0.64–0.78 at the top effect) but lost `shape` power
-when the nuisance axis was present, and small-magnitude power without it.
-`group_stage` lost most orientation and shape power. Residualizing on
-covariates confounded with the design removes signal even when they have no
-effect. Report latent-adjusted results only with `stage` conditioning, as a
-sensitivity analysis beside the covariate-adjusted analysis rather than as a
-replacement, under the conditions of both reports.
+**Status: `stage` only, as a sensitivity analysis.**
 
-**Validation at the case study's configuration.** `scripts/case_study_type_i_check.py`
-measures size where the SEA-AD case study is actually run: the rank floor of 2,
-six numeric covariate design columns (one confounded with group × stage and
-injected into the features, five pure noise), a stage signal weakened to a
-held-out CV AUROC of 0.69–0.70 and a nuisance the covariate-blind basis follows
-(median |Spearman| 0.92), with three arms per unit on the same data and
-permutation draws: covariates in the trajectory model only (`adjusted`, the
-primary analysis), none (`unadjusted`, descriptive) and the `stage` latent
-adjustment (`latent_stage`, the fallback). Its decision names
-`primary_validated` | `adopt_latent_stage` | `diagnose_configuration_excess`
-over the anchor and the translation control. The 2026-10-29 run (500 × 999 at
-δ = 0.1 and 0.05, conjunction) returned **`diagnose_configuration_excess`**
-([report](../reports/case-study-type-i-2026-10-29.md)): the adjusted model held
-every statistic at δ = 0.05 and exceeded the 0.0695 bound on translation
-`delta` at δ = 0.1 (0.072; `delta` 0.060–0.072 in every reading, 0.066 pooled),
-and the `stage` adjustment exceeded at the anchor on `angle` (0.084–0.090) and
-`shape` (0.078–0.092) at both strengths. At that configuration, read
-covariate-adjusted `delta` p-values against a realized size of about 0.066, and
-do not interpret `stage`-adjusted `angle` or `shape` rejections, until the
-diagnosis the report names is done.
+- **Size.** `stage` held size at the Phase 6 design under a covariate-aligned
+  nuisance axis; `group_stage` exceeded the bound on `angle` (0.082) and is not
+  admissible ([report](../reports/latent-adjustment-type-i-2026-10-20.md),
+  `adopt_stage`).
+- **Power.** Neither conditioning beats the unadjusted basis
+  ([report](../reports/latent-adjustment-power-2026-10-20.md),
+  `candidate_fails`). `stage` raised orientation power but lost `shape` power
+  when the nuisance axis was present, and small-magnitude power without it.
+  Residualizing on covariates confounded with the design removes signal even
+  when they have no effect.
+- **At the SEA-AD case study's configuration** (rank floor 2, six covariate
+  columns, a weak stage signal) the `stage` adjustment exceeded size on anchor
+  `angle` and `shape`, and still did at a fixed rank of 2
+  ([check](../reports/case-study-type-i-2026-10-29.md),
+  [diagnosis](../reports/case-study-diagnosis-2026-10-30.md),
+  `residualized_basis`). Do not interpret `stage`-adjusted `angle` or `shape`
+  rejections there.
 
-**Diagnosis of that excess.** `scripts/case_study_diagnosis.py` reran the same
-units, with the committed `adjusted` and `latent_stage` p-values reproduced
-exactly (0 mismatches over 6,000 per strength), under arms that separate the
-candidate causes:
-
-- on the covariate-blind basis, the confounded covariate estimated or its
-  injection removed exactly, crossed with 0, 2 or 5 noise covariates;
-- each of those rerun with the Freedman–Lane residuals rescaled by
-  √(n / (n − p_red));
-- the `stage` adjustment at a forced rank of 2.
-
-The 2026-10-30 run
-([report](../reports/case-study-diagnosis-2026-10-30.md)) returned two verdicts:
-
-- **`residual_df_shrinkage`** for the adjusted `delta`. RRPP's permuted residuals
-  shrink with the reduced model's column count, so pooled `delta` rises from
-  0.0545 to 0.066 between one and six covariate columns at n = 80. The corrected
-  permutation holds every reading.
-- **`residualized_basis`** for the `stage` adjustment. It still exceeds on anchor
-  `angle` at a fixed rank of 2 (0.084 / 0.082).
-
-With many covariates at small n, use the opt-in
-[residual correction](#residual-correction) `df`, which the corrected-permutation
-check validated at this configuration
-([report](../reports/corrected-permutation-2026-10-30.md)). Without it,
-read covariate-adjusted p-values against their realized size.
-
-**Validation at the ADNI design.** `scripts/adni_design_check.py` measures size
-and power where the second case study (ADNI serum metabolomics) is run:
-
-- **The design.** n = 1,501 in ADNI's sex × stage cells, two blocks, and six
-  covariate design columns of ADNI's kinds. They are a confounded numeric, a
-  three-level factor declared with `categorical_covariates` (two drop-first
-  columns), a phase-like binary nuisance injected into one block, and two noise
-  columns.
-- **The regime.** The stage signal is calibrated to ADNI's held-out AUROC
-  (0.606 against 0.600), with a basis that follows the nuisance as ADNI's does.
-- **The analysis.** One covariate-adjusted analysis per unit, as the primary is
-  issued: the rank floor of 2, net displacement and no residual correction.
-
-The 2026-11-02 run (14 cells × 500 × 999;
-[report](../reports/adni-design-2026-11-02.md)) returned
-**`non_rejections_uninformative`**:
-
-- **Size holds** at the anchor and the translation control: every statistic
-  reads 0.034–0.068 against the 0.0695 bound. `delta` is conservative
-  (0.034), since six columns cost almost nothing in residual df at this n.
-- **No statistic reaches the 0.80 power floor.** Magnitude/`delta` reaches
-  0.530 at a doubled stage effect in one group. Orientation/`angle`
-  (0.056–0.076) and shape/`shape` (0.034–0.062) stay at the null rate at
-  every construction effect.
-- **The rank.** The CV-selected rank sits at the cap of 19 in 95–100 % of
-  units, against ADNI's 8.
-
-At a design of this kind (large n, a weak stage signal at AUROC ≈ 0.60), a
-non-rejection of `delta`, `angle` or `shape` is uninformative. The
-measurement covers this table, stage signal and covariate set only, on
-InterSIM-analogue blocks.
-
-Without the setting, every output is identical to MOTCO 0.8.0 except the
-runtime, `record["params"]` included (`tests/test_analysis_identity.py`).
+Report latent-adjusted results only with `stage` conditioning, beside the
+covariate-adjusted analysis and not as a replacement, under the conditions of
+those reports.
 
 ## Residual correction
 
@@ -505,42 +441,23 @@ stage columns at three stages), so κ = 1.026 at n = 80.
   `residual_correction_scale(model_reduced, correction)` returns the per-sample
   multipliers.
 
-**Validation status: `df` validated (`adopt_df`, 2026-10-30).** The
-corrected-permutation check (`scripts/corrected_permutation_check.py`;
-[report](../reports/corrected-permutation-2026-10-30.md)) measured both
-corrections. It used a fresh seed family at the case study's configuration:
-six covariate columns, the rank floor of 2 and a weak stage signal, on both
-case-study cohort tables (n = 80 and 76) at 500 replicates × 999 permutations.
-
-- **Size.** Both corrections hold every pooled rate and every reading. Under
-  `df`, `delta` reads 0.029–0.031, `angle` 0.0425–0.050 and `shape`
-  0.052–0.058 pooled per table, against a bound of 0.0597.
-- **The uncorrected null.** On the same data it was liberal: pooled `shape`
-  0.0675–0.0685, and anchor `angle` 0.086 at the Phase 6 stage effect.
-- **Power cost.** At the Phase 6 stage effect, `df` gives up 0.024–0.034 of
-  `angle` and `shape` power, and up to 0.054 of `delta` power, against the
-  uncorrected null.
-- **`leverage`.** It holds size as well but showed no paired power advantage,
-  so `df` is the validated choice.
-
-The validation covers n = 76–80 with six covariate columns. Smaller tables
-(for example n = 63) and other covariate sets are inferred, not measured. The
-correction stays opt-in, and the default is the uncorrected null.
-
-Without the setting, every output is identical to MOTCO 0.12.0 except the
-runtime (`tests/test_analysis_identity.py`).
+**Status: `df` validated (`adopt_df`).** The corrected-permutation check
+([report](../reports/corrected-permutation-2026-10-30.md)) measured both
+corrections at the case study's configuration (six covariate columns, the rank
+floor of 2 and a weak stage signal, on both cohort tables, n = 80 and 76). Both
+hold size where the uncorrected null was liberal. `df` gives up 0.024–0.034 of
+`angle` and `shape` power and up to 0.054 of `delta` power; `leverage` showed no
+paired power advantage, so `df` is the validated choice. Smaller tables and
+other covariate sets are inferred, not measured. The correction stays opt-in,
+and the default is the uncorrected null.
 
 ## Within-stage permutation
 
 RRPP permutes the reduced model's residuals across all samples, which assumes
 they are exchangeable across stages. When the residual spread differs by stage,
 that assumption fails and the null is mis-sized, in a direction the design sets.
-The predictive size-excess
-[diagnosis](../reports/predictive-size-excess-2026-11-13.md) found this on the
-SEA-AD plasmode anchor: restricting the draws within stage brought the
-predictive coordinates' `delta` from 0.130–0.136 to 0.056–0.062. The opt-in
-`permutation_strata` restricts every draw to exchange residuals among samples of
-the same stage:
+The opt-in `permutation_strata` restricts every draw to exchange residuals among
+samples of the same stage:
 
 ```python
 params = TrajectoryAnalysisParams(permutations=999, seed=1, permutation_strata="stage")
@@ -577,27 +494,15 @@ motco analyze ... --permutation-strata stage
   order; the simulation harness takes the same setting as
   `SimulationEvaluationParams.permutation_strata`.
 
-**Validation status: `specificity_excess` (2026-11-16).** The within-stage
-permutation pilot (`scripts/within_stage_permutation_check.py`;
-[report](../reports/within-stage-permutation-2026-11-16.md)) read it against the
-unrestricted null on 19,800 units under a decision fixed in advance.
-
-- **Size holds** in all four families: the simulated controls, the weak design,
-  500 SEA-AD label draws no run had read, and Gaussian data with stage-unequal
-  dispersion, where the unrestricted null reads 0.024–0.102 and the within-stage
-  one 0.034–0.066.
-- **Protected power holds at its limit**, with three `angle` losses on rotations.
-- **Specificity fails in the stage-effect band.** On in-span rotations it adds
-  off-target `delta` and `shape` rejections above the bound and in excess of the
-  unrestricted null's (7 readings against the 4 allowed).
-
-The setting stays opt-in, the default is the unrestricted null, and a case study
-does not report within-stage p-values as its test. Read beside an `angle`
-difference, a within-stage `delta` or `shape` rejection is not evidence of a size
-or shape change.
-
-Without the setting, every output is identical to MOTCO 0.24.0 except the
-runtime (`tests/test_analysis_identity.py`).
+**Status: opt-in, not a reported test (`specificity_excess`).** The within-stage
+null holds size, including under stage-unequal dispersion, but on in-span
+rotations at a weak stage effect it adds off-target `delta` and `shape`
+rejections ([report](../reports/within-stage-permutation-2026-11-16.md);
+[measurement visibility](../measurement-visibility.md#the-permutation-null-unrestricted-or-within-stage)).
+The default is the unrestricted null, and a case study does not report
+within-stage p-values as its test. Read beside an `angle` difference, a
+within-stage `delta` or `shape` rejection is not evidence of a size or shape
+change.
 
 ## Split interaction test
 
@@ -641,9 +546,7 @@ serial one. The CLI prints one line with the three pseudo-F p-values and the
 in-span share.
 
 - **Unchanged outputs.** Latent scores, rank, statistics, p-values, null
-  summary and stage means are identical with and without the setting; without
-  it every output equals MOTCO 0.17.0's (`tests/test_analysis_identity.py`,
-  `tests/test_analysis_span_split.py`).
+  summary and stage means are identical with and without the setting.
 - **Latent adjustment.** The test is defined on the covariate-blind basis, so
   requesting it with `covariate_latent_adjustment` (`--latent-adjustment`) is an
   error before fitting.
@@ -700,9 +603,7 @@ or adjusted p-value and never enter the maximum.
 
 - **Unchanged outputs.** Latent scores, rank, statistics, p-values, null
   summary, stage means, any `span_split` block and any attribution output are
-  identical with and without the setting; without it every output equals MOTCO
-  0.19.0's (`tests/test_analysis_identity.py`,
-  `tests/test_analysis_interaction_scan.py`).
+  identical with and without the setting.
 - **Latent adjustment, attribution and block weighting.** The scan reads only
   the standardized features and the trajectory models, so it is allowed with
   all three and is identical with and without latent adjustment. It reads the
@@ -752,9 +653,7 @@ draws, and each of the K blocks with a non-degenerate feature tested at α/K.
   the by-block adjusted p-values, and the F and group differences are
   unchanged.
 - **Unchanged outputs.** Every output other than the scan's p-values and hits
-  is identical between the joint and by-block scans, and without the setting
-  every output equals MOTCO 0.22.0's (`tests/test_analysis_scan_by_block.py`,
-  `tests/test_analysis_identity.py`).
+  is identical between the joint and by-block scans.
 - **Reading.** A by-block hit keeps the familywise error over all scanned
   features at 0.05, now split equally across the blocks, so each block has the
   same chance of a false hit whatever its size or noise. Detection moves from
@@ -798,17 +697,14 @@ motco analyze ... --permutations 999 --seed 1 --block-weighting equal_variance
   [split interaction test](#split-interaction-test) runs in the weighted metric
   of the fitted space; the [per-feature scan](#per-feature-interaction-scan)
   does not depend on it.
-- **Absent.** Nothing is written and every output equals MOTCO 0.20.0's
-  (`tests/test_analysis_identity.py`, `tests/test_analysis_block_weighting.py`).
-- **Status.** The setting is **measured and stays opt-in**. Its size and
-  power check, the `weighted` arm of the production latent-space selection
-  ([report](../reports/production-latent-space-2026-11-10.md)), read
-  `no_gain`: size, protected power and specificity hold, and it gains no
-  power at a weak stage signal or on the SEA-AD plasmode's stage-span plant.
-  A case study may declare it as a sensitivity analysis. On blocks with equal
-  feature counts the weights are equal, so the only change is the fit without
-  per-fold re-standardization. An unknown kind is rejected before anything is
-  fitted.
+- **Status.** Measured and not adopted; a case study may declare it as a
+  sensitivity analysis, with `delta` in the weighted metric. Size, protected
+  power and specificity held in its first comparison with no gain at a weak
+  stage signal; see
+  [measurement visibility](../measurement-visibility.md#which-stage-supervised-space-weighting-and-sparsity).
+  On blocks with equal feature counts the weights are equal, so the only change
+  is the fit without per-fold re-standardization. An unknown kind is rejected
+  before anything is fitted.
 
 ## Sparse stage-PLS
 
@@ -851,17 +747,13 @@ motco analyze ... --permutations 999 --seed 1 --sparsity block --sparsity-ladder
   the [per-feature scan](#per-feature-interaction-scan) (which never reads the
   fit), [latent adjustment](#latent-adjustment) and [block weighting](#block-weighting)
   run unchanged on a sparse space.
-- **Absent.** Nothing is written and every output equals MOTCO 0.21.0's
-  (`tests/test_analysis_identity.py`, `tests/test_analysis_sparsity.py`).
-- **Status.** The setting is **measured and stays opt-in**. The production
-  latent-space selection's `sparse_block` arm
-  ([report](../reports/production-latent-space-2026-11-10.md)) read
-  `size_excess`: on the SEA-AD plasmode anchor `delta` reads 0.11 at 100
-  replicates, as production does on the same replicates, and it gains no
-  Bonferroni-protected power at a weak stage signal or on the plasmode plant
-  (best `delta` 0.51 → 0.62 at e = 0.5, p = 0.0096). It loses no protected
-  power and costs about seven to nine production fits. A malformed setting is
-  rejected before anything is fitted.
+- **Status.** Measured and not adopted; a case study may declare it as a
+  sensitivity analysis at many features per sample, with the per-feature test
+  beside it. At the generator's feature count it gains nothing over the dense
+  fit, costs about seven to nine production fits, and has no real-noise size
+  reading at a wide design; see
+  [measurement visibility](../measurement-visibility.md#which-stage-supervised-space-weighting-and-sparsity).
+  A malformed setting is rejected before anything is fitted.
 
 ## Predictive-subspace coordinates
 
@@ -892,15 +784,13 @@ params = TrajectoryAnalysisParams(permutations=999, seed=1, latent_coordinates="
   (both are defined on the fitted span). Covariates, latent adjustment, the
   residual correction, a forced rank, block weighting, sparsity and the
   interaction scan compose with it.
-- **Absent.** Nothing is written and every output equals MOTCO 0.23.0's
-  (`tests/test_analysis_identity.py`).
 - **Status.** It has **no CLI flag**, and it is a diagnostic, not a test to
-  report. The predictive-subspace pilot read `keep_production` on 2026-11-12
-  ([report](../reports/predictive-subspace-2026-11-12.md)). On this entry
-  point's own case-study configuration, on the SEA-AD plasmode, the three
-  values reject `delta` at about 0.13 and `shape` at about 0.08 under
-  permuted labels, where the scores read 0.042 and 0.026. `motco analyze`
-  measures in the scores.
+  report: the three values exceed size on the SEA-AD plasmode at this entry
+  point's case-study configuration (`delta` about 0.13 and `shape` about 0.08
+  under permuted labels, where the scores read 0.042 and 0.026). What the
+  candidates gain and give up in simulation is on the
+  [measurement visibility](../measurement-visibility.md#the-measured-dimension-fit-rank-against-predictive-subspace)
+  page. `motco analyze` measures in the scores.
 
 ## Example: SEA-AD-style design
 
