@@ -1,0 +1,3552 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-omics Trajectory Comparison — latent spaces (PLS, SNF) and group differences">
+      
+      
+      
+      
+        <link rel="prev" href="../measurement-visibility/">
+      
+      
+        <link rel="next" href="../glossary/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Background Reading - MOTCO</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#background-reading-from-features-to-the-latent-space" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MOTCO" class="md-header__button md-logo" aria-label="MOTCO" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MOTCO
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Background Reading
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Omnia-Lab-UC/MOTCO" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Omnia-Lab-UC/MOTCO
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MOTCO" class="md-nav__button md-logo" aria-label="MOTCO" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MOTCO
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Omnia-Lab-UC/MOTCO" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Omnia-Lab-UC/MOTCO
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scientific Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap History
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../measurement-visibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement Visibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background Reading
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background Reading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-a-feature-change-need-not-move-the-latent-trajectory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why a feature change need not move the latent trajectory
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Why a feature change need not move the latent trajectory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-the-projection-drops-dimensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 The projection drops dimensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-variance-covariance-with-the-label-and-features-per-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Variance, covariance with the label, and features per sample
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-the-similarity-graph-is-a-modelling-choice-snf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 The similarity graph is a modelling choice (SNF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-high-dimensional-and-flat-euclidean-geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 High-dimensional and flat-Euclidean geometry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-a-template-for-characterizing-a-black-box-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 A template for characterizing a black-box map
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-trajectory-geometry-size-orientation-and-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Trajectory geometry: size, orientation and shape
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-trajectory-methods-beyond-adams-and-collyer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Trajectory methods beyond Adams and Collyer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-permutation-inference-for-high-dimensional-trajectories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Permutation inference for high-dimensional trajectories
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-latent-factors-and-generative-factors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Latent factors and generative factors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-multi-omic-simulators-and-semi-synthetic-benchmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Multi-omic simulators and semi-synthetic benchmarks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#suggested-reading-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suggested reading order
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study Reports
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Study Reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement visibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Measurement visibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/candidate-feature-count-2026-12-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candidates at feature count (2026-12-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/feature-count-2026-12-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature count (2026-12-01)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/dispersion-diagnosis-2026-11-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The dispersion excess, diagnosed (2026-11-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/candidate-simulation-2026-11-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation-only candidate comparison (2026-11-25)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/unbalance-diagnosis-2026-11-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unbalance at equal dispersion, diagnosed (2026-11-25)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/group-dispersion-2026-11-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group-specific dispersion (2026-11-24)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/stage-effect-scaling-2026-11-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage-effect sample-size scaling (2026-11-24)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/univariate-baseline-2026-11-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Univariate interaction baseline (2026-11-23)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/adni-latent-plasmode-diagnosis-2026-11-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI latent plasmode, diagnosed (2026-11-18)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/adni-latent-plasmode-2026-11-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI latent plasmode (2026-11-18)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/adni-gain-specificity-2026-11-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI gain and specificity (2026-11-17)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/adni-real-noise-anchor-2026-11-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI real-noise anchor (2026-11-17)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/within-stage-permutation-2026-11-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Within-stage permutation (2026-11-16)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/predictive-size-excess-2026-11-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictive-subspace size excess (2026-11-13)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/predictive-subspace-2026-11-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictive-subspace coordinates (2026-11-12)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/production-latent-space-2026-11-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production latent-space selection (2026-11-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/interaction-scan-blocks-2026-11-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interaction scan by block (2026-11-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/orthonormal-coordinates-2026-11-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orthonormal span coordinates (2026-11-09)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/interaction-scan-2026-11-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per-feature interaction scan (2026-11-09)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/span-split-2026-11-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Split interaction test (2026-11-05)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/stage-span-paper-grade-2026-11-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage-span paper grade (2026-11-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/stage-span-pilot-2026-11-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage-span pilot (2026-11-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/latent-space-comparison-2026-11-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-space comparison (2026-11-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-data case study (Phase 6)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-data case study (Phase 6)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/phase6-exit-review-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 6 exit review (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/plasmode-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plasmode attribution demonstration (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/adjusted-attribution-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Covariate-adjusted attribution (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/adni-design-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operating characteristics at the ADNI design (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/corrected-permutation-2026-10-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corrected-permutation check (2026-10-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/case-study-diagnosis-2026-10-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case-study configuration diagnosis (2026-10-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/case-study-type-i-2026-10-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case-study configuration Type I check (2026-10-29)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/rank-floor-2026-10-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rank-floor check (2026-10-23)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/latent-adjustment-power-2026-10-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-adjustment power comparison (2026-10-20)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/latent-adjustment-type-i-2026-10-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-adjustment Type I check (2026-10-20)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/covariate-type-i-2026-10-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Covariate-adjustment Type I check (2026-10-16)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/phase6-small-n-2026-10-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Small-n operating study at the SEA-AD design (2026-10-09)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design guidance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Design guidance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/design-guidance-slice-2026-10-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper-grade slice (2026-10-29)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/design-guidance-pilot-2026-10-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pilot (2026-10-28)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation estimator
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Orientation estimator
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/net-displacement-power-2026-10-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Net-displacement power comparison (2026-10-14)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/net-displacement-type-i-2026-10-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Net-displacement Type I study (2026-10-13)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/orientation-measurement-probe-2026-10-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation measurement probe (2026-10-12)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 5 paper-grade study
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phase 5 paper-grade study
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/phase5-magnitude-remeasurement-2026-10-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Magnitude re-measurement, joint construction (2026-10-08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/phase5-exit-review-2026-09-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 5 exit review (2026-09-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/phase5-paper-grade-2026-09-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper-grade trajectory power study (2026-09-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/magnitude-construction-diagnostic-2026-09-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Magnitude-construction diagnostic (2026-09-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/phase5-design-point-pilot-2026-09-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-point pilot (2026-09-08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/latent-rank-ladder-2026-09-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-rank ladder (2026-09-08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phases 1–4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phases 1–4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/latent-config-spectrum-2026-09-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent configuration spectrum (2026-09-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/geometry-audit-2026-09-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry audit (2026-09-01)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/angle-null-pivotality-2026-09-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Angle-null pivotality (2026-09-01)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/orientation-sign-anchor-2026-08-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation sign anchor (2026-08-28)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/phase4-medium-pls-pilot-2026-08-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 4 medium PLS pilot (2026-08-27)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/realized-generator-geometry-2026-08-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Realized generator geometry (2026-08-05)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/procrustes-shape-invariance-audit-2026-08-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procrustes shape invariance audit (2026-08-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/mvalue-pls-pilot-2026-07-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M-value/PLS specificity pilot (2026-07-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-Data Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/pls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PLS-DA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/snf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SNF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/sd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trajectory Analysis (SD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/attribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation Driver Attribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/simulations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-a-feature-change-need-not-move-the-latent-trajectory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why a feature change need not move the latent trajectory
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Why a feature change need not move the latent trajectory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-the-projection-drops-dimensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 The projection drops dimensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-variance-covariance-with-the-label-and-features-per-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Variance, covariance with the label, and features per sample
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-the-similarity-graph-is-a-modelling-choice-snf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 The similarity graph is a modelling choice (SNF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-high-dimensional-and-flat-euclidean-geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 High-dimensional and flat-Euclidean geometry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-a-template-for-characterizing-a-black-box-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 A template for characterizing a black-box map
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-trajectory-geometry-size-orientation-and-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Trajectory geometry: size, orientation and shape
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-trajectory-methods-beyond-adams-and-collyer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Trajectory methods beyond Adams and Collyer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-permutation-inference-for-high-dimensional-trajectories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Permutation inference for high-dimensional trajectories
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-latent-factors-and-generative-factors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Latent factors and generative factors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-multi-omic-simulators-and-semi-synthetic-benchmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Multi-omic simulators and semi-synthetic benchmarks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#suggested-reading-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suggested reading order
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="background-reading-from-features-to-the-latent-space">Background reading: from features to the latent space</h1>
+<p>A curated reading list on one recurring problem of the simulation strategy: a perturbation
+applied in feature space (the feature-set surgeries on the per-stage differential
+indicators) is meant to move one trajectory statistic (<code>delta</code>, <code>angle</code> or <code>shape</code>), and it
+often does not move the latent trajectory the way intuition says. The entries explain why,
+give the lineage of the three statistics, and place the generator among other simulators.</p>
+<p>This page is background. What MOTCO itself measured about the problem is in
+<a href="../measurement-visibility/">Measurement visibility</a>, and each mechanism below links to the
+section that measured it.</p>
+<p>Compiled 2026-06-10 from PubMed and Google Scholar searches. Checked and extended
+2026-12-04: every
+entry's bibliographic record was matched against Crossref, DataCite, mEDRA or PubMed, and
+the annotations were re-read against the abstracts and against the current pipeline.</p>
+<h2 id="1-why-a-feature-change-need-not-move-the-latent-trajectory">1. Why a feature change need not move the latent trajectory</h2>
+<p>The intuition "perturb these features by this much and the latent trajectory moves
+<em>thus</em>" assumes the feature → latent map transmits the perturbation faithfully. It does
+not, through at least four mechanisms that fail in different ways:</p>
+<ol>
+<li><strong>The projection drops dimensions.</strong> A linear map onto a few components keeps the part
+   of a difference inside the fitted span and discards the rest. A perturbation in a
+   dropped direction vanishes (§1.1).</li>
+<li><strong>The span is fitted, and estimated.</strong> PCA picks directions by variance. MOTCO's
+   stage-PLS picks them by covariance with the <strong>stage</strong> label, both groups pooled. Neither
+   criterion follows the direction a group perturbation moves, and with many features per
+   sample the fitted directions are themselves poorly estimated (§1.2).</li>
+<li><strong>The similarity graph is a modelling choice.</strong> For affinity-based methods (SNF), the
+   kernel bandwidth, the neighbour count and the Laplacian normalization shape the spectral
+   embedding as much as the data does (§1.3).</li>
+<li><strong>High-dimensional geometry is counterintuitive.</strong> Distances concentrate, and lengths
+   and angles depend on how the variables are scaled, before any projection (§1.4).</li>
+</ol>
+<p>In MOTCO's terms, §1.1 and §1.2 govern the production measurement: the stage-PLS latent
+space is where <code>delta</code>, <code>angle</code> and <code>shape</code> are estimated, so a perturbation outside its
+span is not measured at all. §1.3 concerns the SNF path, whose use with the Euclidean
+statistics is deferred (<a href="../roadmap/#phases">roadmap</a>, Phase 7). §1.4 concerns the
+standardized concatenation (<code>concat</code>), which is a baseline and not the measurement.</p>
+<blockquote>
+<p><strong>Why almost no t-SNE/UMAP literature.</strong> The critiques of neighbour embeddings (Kobak &amp;
+Berens; Kobak &amp; Linderman) are left out. t-SNE and UMAP optimize a low-dimensional layout
+to match a similarity matrix through attractive and repulsive forces, and their known
+pathologies (initialization dependence, exaggerated cluster separation, a global layout
+driven by hyperparameters) belong to that optimization. PCA and PLS are linear maps: they
+truncate, and their failure is "the signal was in a discarded direction". SNF is
+similarity-based, but its embedding is an eigendecomposition of a graph Laplacian, so its
+distortions are spectral (graph construction, eigenvector instability). Two papers from
+that literature are kept for stated reasons: Chari &amp; Pachter (§1.1) for its general
+argument about extreme dimension reduction, and Wang et al. (§1.5) for its protocol.</p>
+</blockquote>
+<h3 id="11-the-projection-drops-dimensions">1.1 The projection drops dimensions</h3>
+<ul>
+<li>
+<p>Chari, T., &amp; Pachter, L. (2023). The specious art of single-cell genomics. <em>PLOS
+  Computational Biology, 19</em>(8), e1011288.
+  <a href="https://doi.org/10.1371/journal.pcbi.1011288">doi:10.1371/journal.pcbi.1011288</a>
+  (erratum 2025, <a href="https://doi.org/10.1371/journal.pcbi.1013655">doi:10.1371/journal.pcbi.1013655</a>)</p>
+<p>Shows that reducing hundreds or thousands of dimensions to 2 inevitably distorts the
+data, so claims read off a 2D scatter are often products of the compression. Its
+targets are mostly t-SNE and UMAP. The part that transfers to a linear map is the
+truncation: a 2-component view shows two directions, and a real perturbation can sit
+almost entirely in the others.</p>
+</li>
+</ul>
+<p><strong>For MOTCO.</strong> The operative question is whether the perturbation lies in the fitted span
+(<a href="../measurement-visibility/#the-span-principle">the span principle</a>). The feature-set
+orientation and shape surgeries keep about the share a random direction keeps, which is why
+their power is low. A second point is specific to PLS. An orthonormal projection (PCA
+scores) preserves lengths and angles inside the span it keeps. PLS scores do not: they are
+the span seen through a shear, so a difference that is pure in one statistic can leak into
+another (<a href="../measurement-visibility/#score-coordinates-the-span-is-seen-through-a-shear">score coordinates</a>).</p>
+<h3 id="12-variance-covariance-with-the-label-and-features-per-sample">1.2 Variance, covariance with the label, and features per sample</h3>
+<ul>
+<li>
+<p>Johnstone, I. M., &amp; Lu, A. Y. (2009). On consistency and sparsity for principal
+  components analysis in high dimensions. <em>Journal of the American Statistical Association,
+  104</em>(486), 682–693. <a href="https://doi.org/10.1198/jasa.2009.0121">doi:10.1198/jasa.2009.0121</a></p>
+<p>The classic result: when the number of features grows in proportion to the sample size
+(p/n does not go to 0), the leading sample principal component is an inconsistent
+estimate of the population one. Sparsity is the remedy, not the cause: if the signal
+is concentrated in a few coordinates, selecting them first restores consistency. It
+explains "the features changed but the latent space barely moved" as an estimation
+problem and not only a truncation problem.</p>
+</li>
+<li>
+<p>Johnstone, I. M., &amp; Paul, D. (2018). PCA in high dimensions: An orientation. <em>Proceedings
+  of the IEEE, 106</em>(8), 1277–1292.
+  <a href="https://doi.org/10.1109/JPROC.2018.2846730">doi:10.1109/JPROC.2018.2846730</a></p>
+<p>A review of the spiked-covariance model that makes the previous result quantitative.
+Below a threshold set by the features per sample and the signal's strength, the sample
+direction carries no information about the population one. Above it, the angle between
+them has a nonzero limit that depends on both. It is the unsupervised picture of a
+capture share falling as features per sample grow or the stage effect weakens.</p>
+</li>
+<li>
+<p>Chun, H., &amp; Keleş, S. (2010). Sparse partial least squares regression for simultaneous
+  dimension reduction and variable selection. <em>Journal of the Royal Statistical Society:
+  Series B, 72</em>(1), 3–25.
+  <a href="https://doi.org/10.1111/j.1467-9868.2009.00723.x">doi:10.1111/j.1467-9868.2009.00723.x</a></p>
+<p>The same result for PLS: the estimated PLS direction is inconsistent unless p/n goes to
+0, which motivates sparse PLS. This is the entry closest to the production space, whose
+fitted span degrades as null features are added
+(<a href="../measurement-visibility/#many-null-features">many null features</a>) and for which
+sparse stage-PLS is an opt-in candidate.</p>
+</li>
+<li>
+<p>Lê Cao, K.-A., Boitard, S., &amp; Besse, P. (2011). Sparse PLS discriminant analysis:
+  Biologically relevant feature selection and graphical displays for multiclass problems.
+  <em>BMC Bioinformatics, 12</em>, 253.
+  <a href="https://doi.org/10.1186/1471-2105-12-253">doi:10.1186/1471-2105-12-253</a></p>
+<p>The multiclass discriminant form of sparse PLS, implemented in mixOmics as <code>splsda</code>.
+It is the reference <code>motco.stats.sparse_pls.SparsePLSDA</code> is checked against
+(<a href="../measurement-visibility/#which-stage-supervised-space-weighting-and-sparsity">weighting and sparsity</a>).</p>
+</li>
+<li>
+<p>Barker, M., &amp; Rayens, W. (2003). Partial least squares for discrimination. <em>Journal of
+  Chemometrics, 17</em>(3), 166–173. <a href="https://doi.org/10.1002/cem.785">doi:10.1002/cem.785</a></p>
+<p>States what PLS-DA optimizes: its directions come from the between-class structure of
+the label, which ties it to linear discriminant analysis. For MOTCO the label is the
+stage, so the span is built from the pooled stage means and a group difference is seen
+only through its component along them.</p>
+</li>
+<li>
+<p>Trygg, J., &amp; Wold, S. (2002). Orthogonal projections to latent structures (O-PLS).
+  <em>Journal of Chemometrics, 16</em>(3), 119–128.
+  <a href="https://doi.org/10.1002/cem.695">doi:10.1002/cem.695</a></p>
+<p>Separates the variation in X that predicts the label from the variation orthogonal to
+it, which ordinary PLS components mix. The prediction is unchanged, and the number of
+predictive directions is fixed by the label, not by the number of components. This is
+the idea behind the predictive-subspace coordinates: components beyond K − 1 follow
+within-stage covariance and do not move the fitted stage labels
+(<a href="../measurement-visibility/#the-measured-dimension-fit-rank-against-predictive-subspace">fit rank against predictive subspace</a>).</p>
+</li>
+<li>
+<p>Westerhuis, J. A., Hoefsloot, H. C. J., Smit, S., Vis, D. J., Smilde, A. K., van Velzen,
+  E. J. J., van Duijnhoven, J. P. M., &amp; van Dorsten, F. A. (2008). Assessment of PLSDA
+  cross validation. <em>Metabolomics, 4</em>(1), 81–89.
+  <a href="https://doi.org/10.1007/s11306-007-0099-6">doi:10.1007/s11306-007-0099-6</a></p>
+<p>Shows how readily PLS-DA overfits when features outnumber samples: the scores of the
+training samples separate the classes even without a real difference. It argues for
+double cross-validation, with the number of components chosen in an inner loop, and for
+permutation tests of the classification. <code>plsda_doubleCV</code> selects the rank by a scheme
+of this kind.</p>
+</li>
+<li>
+<p>Szymańska, E., Saccenti, E., Smilde, A. K., &amp; Westerhuis, J. A. (2012). Double-check:
+  Validation of diagnostic statistics for PLS-DA models in metabolomics studies.
+  <em>Metabolomics, 8</em>(Suppl 1), 3–16.
+  <a href="https://doi.org/10.1007/s11306-011-0330-3">doi:10.1007/s11306-011-0330-3</a></p>
+<p>Compares the statistics used to select and judge a PLS-DA model (misclassifications,
+AUROC, Q² and a discriminant Q²) under double cross-validation and permutation.
+Relevant because the rank that the held-out AUROC selects sets the dimension of the
+measurement, and the AUROC can sit at its ceiling while the rank keeps growing.</p>
+</li>
+<li>
+<p>Ruiz-Perez, D., Guan, H., Madhivanan, P., Mathee, K., &amp; Narasimhan, G. (2020). So you
+  think you can PLS-DA? <em>BMC Bioinformatics, 21</em>(Suppl 1), 2.
+  <a href="https://doi.org/10.1186/s12859-019-3310-7">doi:10.1186/s12859-019-3310-7</a></p>
+<p>Synthetic experiments comparing PLS-DA with PCA across signal-to-noise ratios and data
+models, with cases where the label-free PCA does better. A worked example that the
+choice of projector is part of the experiment.</p>
+</li>
+</ul>
+<p><strong>Several blocks.</strong> With concatenated omics, a block's share of every fitted direction
+grows with its feature count and its leading variance, whatever signal it carries.</p>
+<ul>
+<li>
+<p>Escofier, B., &amp; Pagès, J. (1994). Multiple factor analysis (AFMULT package).
+  <em>Computational Statistics &amp; Data Analysis, 18</em>(1), 121–140.
+  <a href="https://doi.org/10.1016/0167-9473%2894%2990135-X">doi:10.1016/0167-9473(94)90135-X</a></p>
+<p>Multiple factor analysis: each block is divided by the first singular value of its own
+PCA before the joint analysis, so no block sets the first axis alone. The <code>mfa</code> value
+of MOTCO's opt-in <code>block_weighting</code>.</p>
+</li>
+<li>
+<p>Singh, A., Shannon, C. P., Gautier, B., Rohart, F., Vacher, M., Tebbutt, S. J., &amp; Lê Cao,
+  K.-A. (2019). DIABLO: An integrative approach for identifying key molecular drivers from
+  multi-omics assays. <em>Bioinformatics, 35</em>(17), 3055–3062.
+  <a href="https://doi.org/10.1093/bioinformatics/bty1054">doi:10.1093/bioinformatics/bty1054</a></p>
+<p>The supervised alternative to concatenation: one sparse discriminant component set per
+block, linked across blocks by a design matrix. A comparison point for what MOTCO's
+single concatenated stage-PLS gives up and keeps. MOTCO does not implement it.</p>
+</li>
+</ul>
+<p><strong>For MOTCO.</strong> The same perturbation can be prominent in one space and absent in another.
+The latent-space comparison measured it: PCA at the production rank keeps 0.53–0.54 of the
+pooled stage means where stage-PLS keeps 0.93–0.97
+(<a href="../measurement-visibility/#visibility-profiles-across-alignment">visibility profiles</a>).</p>
+<h3 id="13-the-similarity-graph-is-a-modelling-choice-snf">1.3 The similarity graph is a modelling choice (SNF)</h3>
+<p>SNF builds one affinity matrix per omic, fuses them by iterative message passing, and
+takes its coordinates from the eigenvectors of the fused graph's Laplacian. The geometry
+read off it inherits how the affinity graph is built and how the Laplacian is normalized,
+whatever the perturbation.</p>
+<ul>
+<li>
+<p>Wang, B., Mezlini, A. M., Demir, F., Fiume, M., Tu, Z., Brudno, M., Haibe-Kains, B., &amp;
+  Goldenberg, A. (2014). Similarity network fusion for aggregating data types on a genomic
+  scale. <em>Nature Methods, 11</em>(3), 333–337.
+  <a href="https://doi.org/10.1038/nmeth.2810">doi:10.1038/nmeth.2810</a></p>
+<p>The method <code>motco.stats.snf</code> implements. The affinity construction (the kernel
+bandwidth hyperparameter μ and the K nearest neighbours) sets what "close" means before
+any eigenvector is computed, so a feature perturbation moves the embedding only as far
+as it survives that encoding.</p>
+</li>
+<li>
+<p>von Luxburg, U. (2007). A tutorial on spectral clustering. <em>Statistics and Computing,
+  17</em>(4), 395–416. <a href="https://doi.org/10.1007/s11222-007-9033-z">doi:10.1007/s11222-007-9033-z</a></p>
+<p>What the spectral step does: it embeds samples by the leading eigenvectors of a graph
+Laplacian, and the result depends on the graph-construction rule and on the Laplacian
+used (unnormalized, symmetric or random-walk). Spectral coordinates are defined only up
+to sign, and up to rotation within near-degenerate eigenspaces, and are unstable when
+eigenvalues are close. A trajectory's orientation in an SNF embedding is therefore not
+a fixed property.</p>
+</li>
+</ul>
+<h3 id="14-high-dimensional-and-flat-euclidean-geometry">1.4 High-dimensional and flat-Euclidean geometry</h3>
+<ul>
+<li>
+<p>Aggarwal, C. C., Hinneburg, A., &amp; Keim, D. A. (2001). On the surprising behavior of
+  distance metrics in high dimensional space. In <em>Database Theory — ICDT 2001</em> (Lecture
+  Notes in Computer Science, Vol. 1973, pp. 420–434). Springer.
+  <a href="https://doi.org/10.1007/3-540-44503-X_27">doi:10.1007/3-540-44503-X_27</a></p>
+<p>Distance concentration: as dimension grows, pairwise distances become nearly equal and
+the contrast between near and far collapses, less so for L1 and fractional norms than
+for L2. Lengths and angles measured on all features carry the noise of every feature,
+which is one reason <code>concat</code> is a baseline and not the measurement.</p>
+</li>
+<li>
+<p>Hall, P., Marron, J. S., &amp; Neeman, A. (2005). Geometric representation of high dimension,
+  low sample size data. <em>Journal of the Royal Statistical Society: Series B, 67</em>(3),
+  427–444.
+  <a href="https://doi.org/10.1111/j.1467-9868.2005.00510.x">doi:10.1111/j.1467-9868.2005.00510.x</a></p>
+<p>With the sample size fixed and the dimension growing, the data points tend to the
+vertices of a regular simplex: every pairwise distance is nearly the same and is set by
+the noise. For means over a few samples this is a predictable excess in every squared
+length, about tr(Σ) / n per cell. It is the excess the roadmap's bias-corrected
+trajectory estimates subtract in closed form (<a href="../roadmap/#open-item-3-bias-corrected-trajectory-estimates-in-the-full-feature-space">roadmap</a>).</p>
+</li>
+<li>
+<p>Xu, Y., Zang, Z., Hu, B., Yuan, Y., Tan, C., Xia, J., &amp; Li, S. Z. (2024). Complex
+  hierarchical structures analysis in single-cell data with Poincaré deep manifold
+  transformation. <em>Briefings in Bioinformatics, 26</em>(1), bbae687.
+  <a href="https://doi.org/10.1093/bib/bbae687">doi:10.1093/bib/bbae687</a></p>
+<p>Maps single-cell data to a hyperbolic (Poincaré) disk, on the argument that flat
+Euclidean embeddings distort hierarchical and branching structure. The method is out of
+scope for a linear pipeline. The assumption it questions is MOTCO's too: <code>delta</code>,
+<code>angle</code> and <code>shape</code> are computed under a flat Euclidean metric, so on a curved
+trajectory they measure chords. Nonlinear maps are deferred in the roadmap.</p>
+</li>
+</ul>
+<h3 id="15-a-template-for-characterizing-a-black-box-map">1.5 A template for characterizing a black-box map</h3>
+<p>Included for its method, not its conclusions.</p>
+<ul>
+<li>
+<p>Wang, Y., Huang, H., Rudin, C., &amp; Shaposhnik, Y. (2021). Understanding how dimension
+  reduction tools work: An empirical approach to deciphering t-SNE, UMAP, TriMap, and
+  PaCMAP for data visualization. <em>Journal of Machine Learning Research, 22</em>(201), 1–73.
+  <a href="https://jmlr.org/papers/v22/20-1061.html">https://jmlr.org/papers/v22/20-1061.html</a></p>
+<p>Decomposes neighbour-embedding methods into attractive and repulsive forces, then
+varies one design choice at a time and records which aspect of the output geometry
+moves. The protocol is the projection-side counterpart of the feature-surgery program:
+vary one knob, hold the rest fixed, attribute the geometric change.</p>
+</li>
+</ul>
+<h2 id="2-trajectory-geometry-size-orientation-and-shape">2. Trajectory geometry: size, orientation and shape</h2>
+<p>The decomposition MOTCO uses (<code>delta</code>, <code>angle</code> and Procrustes <code>shape</code> on LS-mean
+trajectories) comes from phenotypic trajectory analysis. These papers define each statistic
+and the kind of change that moves it.</p>
+<ul>
+<li>
+<p>Collyer, M. L., &amp; Adams, D. C. (2007). Analysis of two-state multivariate phenotypic
+  change in ecological studies. <em>Ecology, 88</em>(3), 683–692.
+  <a href="https://doi.org/10.1890/06-0727">doi:10.1890/06-0727</a></p>
+<p>The two-state case: a change vector is decomposed into magnitude (length) and direction
+(the angle between vectors), with a residual-permutation test. The cleanest statement
+of the separation of size from orientation.</p>
+</li>
+<li>
+<p>Adams, D. C., &amp; Collyer, M. L. (2009). A general framework for the analysis of
+  phenotypic trajectories in evolutionary studies. <em>Evolution, 63</em>(5), 1143–1154.
+  <a href="https://doi.org/10.1111/j.1558-5646.2009.00649.x">doi:10.1111/j.1558-5646.2009.00649.x</a></p>
+<p>Generalizes to trajectories over several levels and introduces the three attributes
+(size, direction, shape) that MOTCO's estimators mirror. The paper takes a
+trajectory's direction from its first principal component; <code>motco analyze</code> defaults to
+the net displacement from the first stage to the last
+(<a href="../api/analysis/">Real-Data Analysis</a>).</p>
+</li>
+<li>
+<p>Collyer, M. L., &amp; Adams, D. C. (2013). Phenotypic trajectory analysis: Comparison of
+  shape change patterns in evolution and ecology. <em>Hystrix, 24</em>(1), 75–83.
+  <a href="https://doi.org/10.4404/hystrix-24.1-6298">doi:10.4404/hystrix-24.1-6298</a></p>
+<p>An accessible synthesis with worked comparisons of trajectory size, direction and
+shape. Good for seeing what a shape difference looks like next to a size or
+orientation difference.</p>
+</li>
+<li>
+<p>Collyer, M. L., Sekora, D. J., &amp; Adams, D. C. (2015). A method for analysis of phenotypic
+  change for phenotypes described by high-dimensional data. <em>Heredity, 115</em>(4), 357–365.
+  <a href="https://doi.org/10.1038/hdy.2014.75">doi:10.1038/hdy.2014.75</a></p>
+<p>Extends the machinery to more variables than subjects, where parametric MANOVA
+statistics cannot be computed, with a permutation-based effect size. The methods paper
+closest to the shape of omics data.</p>
+</li>
+<li>
+<p>Schönemann, P. H. (1966). A generalized solution of the orthogonal Procrustes problem.
+  <em>Psychometrika, 31</em>(1), 1–10. <a href="https://doi.org/10.1007/BF02289451">doi:10.1007/BF02289451</a></p>
+<p>The closed-form solution, by a singular value decomposition, for the orthogonal
+transform that best aligns one configuration with another, reflections included. The
+alignment step of the <code>shape</code> statistic, which MOTCO takes over all orthogonal
+transforms.</p>
+</li>
+</ul>
+<h2 id="3-trajectory-methods-beyond-adams-and-collyer">3. Trajectory methods beyond Adams and Collyer</h2>
+<p>Two largely independent lineages compare ontogenetic trajectories. They formalize
+direction and size–shape space differently, which is useful for testing which feature
+change should move which statistic.</p>
+<p><strong>The Vienna school: trajectories in size–shape space</strong></p>
+<ul>
+<li>
+<p>Mitteroecker, P., Gunz, P., Bernhard, M., Schaefer, K., &amp; Bookstein, F. L. (2004).
+  Comparison of cranial ontogenetic trajectories among great apes and humans. <em>Journal of
+  Human Evolution, 46</em>(6), 679–697.
+  <a href="https://doi.org/10.1016/j.jhevol.2004.03.006">doi:10.1016/j.jhevol.2004.03.006</a></p>
+<p>Compares multi-stage ontogenetic trajectories with relative warps in size–shape space
+and finds that pure heterochrony (species differing only in rate or timing along one
+shared trajectory) does not explain the differences. An empirical case of extent along
+a path and direction of the path not being interchangeable.</p>
+</li>
+<li>
+<p>Mitteroecker, P., Gunz, P., Windhager, S., &amp; Schaefer, K. (2013). A brief review of
+  shape, form, and allometry in geometric morphometrics, with applications to human facial
+  morphology. <em>Hystrix, 24</em>(1), 59–66.
+  <a href="https://doi.org/10.4404/hystrix-24.1-6369">doi:10.4404/hystrix-24.1-6369</a></p>
+<p>A compact review of the distinction between shape, form and size and of how allometric
+trajectories sit in each space. It shows why the same trajectory looks different
+depending on whether size is in the space.</p>
+</li>
+<li>
+<p>Huttegger, S. M., &amp; Mitteroecker, P. (2011). Invariance and meaningfulness in phenotype
+  spaces. <em>Evolutionary Biology, 38</em>(3), 335–351.
+  <a href="https://doi.org/10.1007/s11692-011-9123-x">doi:10.1007/s11692-011-9123-x</a></p>
+<p>Argues that many phenotype spaces have only an affine structure: when the variables
+have no common scale, distances and angles change with the scaling and are not
+meaningful as such. The counterpoint to the <code>angle</code> statistic. In MOTCO the metric is
+set by pooled standardization and then by the PLS score coordinates, and the choice has
+measured consequences
+(<a href="../measurement-visibility/#score-coordinates-the-span-is-seen-through-a-shear">score coordinates</a>).</p>
+</li>
+</ul>
+<p><strong>Parallel transport: removing between-group variation before comparing deformation</strong></p>
+<ul>
+<li>
+<p>Piras, P., Teresi, L., Traversetti, L., Varano, V., Gabriele, S., Kotsakis, T., Raia, P.,
+  Puddu, P. E., &amp; Scalici, M. (2016). The conceptual framework of ontogenetic trajectories:
+  Parallel transport allows the recognition and visualization of pure deformation patterns.
+  <em>Evolution &amp; Development, 18</em>(3), 182–200.
+  <a href="https://doi.org/10.1111/ede.12186">doi:10.1111/ede.12186</a></p>
+<p>Argues that Procrustes analysis followed by PCA on pooled groups mixes intra- and
+inter-group variation, and uses parallel transport to isolate each group's deformation.
+The outside reference closest to the worry that a pooled projection confounds a
+group's own trajectory with the differences between groups.</p>
+</li>
+</ul>
+<p><strong>Allometry and disparity</strong></p>
+<ul>
+<li>
+<p>Klingenberg, C. P. (2016). Size, shape, and form: Concepts of allometry in geometric
+  morphometrics. <em>Development Genes and Evolution, 226</em>(3), 113–137.
+  <a href="https://doi.org/10.1007/s00427-016-0539-2">doi:10.1007/s00427-016-0539-2</a></p>
+<p>Compares how allometry, a size-driven trajectory, is represented in shape space, form
+space and size–shape space. Relevant to the <code>magnitude</code> construction: a pure size
+change is expressed differently depending on the space.</p>
+</li>
+<li>
+<p>Zelditch, M. L., Sheets, H. D., &amp; Fink, W. L. (2003). The ontogenetic dynamics of shape
+  disparity. <em>Paleobiology, 29</em>(1), 139–156.
+  <a href="https://doi.org/10.1666/0094-8373%282003%29029%3C0139:TODOSD%3E2.0.CO;2">doi:10.1666/0094-8373(2003)029&lt;0139:TODOSD&gt;2.0.CO;2</a></p>
+<p>Treats trajectories as what makes disparity (the spread in shape space) grow or shrink
+along development. A view of the cloud and not only the mean vector, useful when an
+effect appears as dispersion.</p>
+</li>
+</ul>
+<h2 id="4-permutation-inference-for-high-dimensional-trajectories">4. Permutation inference for high-dimensional trajectories</h2>
+<p>Whether a latent difference is called real depends on the null as much as on the
+statistic. These entries cover the permutation scheme, what it assumes to be exchangeable,
+and what happens when the groups' dispersions differ.</p>
+<ul>
+<li>
+<p>Collyer, M. L., &amp; Adams, D. C. (2018). RRPP: An R package for fitting linear models to
+  high-dimensional data using residual randomization. <em>Methods in Ecology and Evolution,
+  9</em>(7), 1772–1779. <a href="https://doi.org/10.1111/2041-210X.13029">doi:10.1111/2041-210X.13029</a></p>
+<p>The residual-randomization procedure <code>motco.stats.permutation.RRPP</code> reimplements. Read
+it for which residuals are assumed exchangeable: a misspecified reduced model, or
+residuals that are not exchangeable across stages or groups, is a common reason an
+effect appears or vanishes
+(<a href="../measurement-visibility/#the-permutation-null-unrestricted-or-within-stage">the permutation null</a>).</p>
+</li>
+<li>
+<p>Freedman, D., &amp; Lane, D. (1983). A nonstochastic interpretation of reported significance
+  levels. <em>Journal of Business &amp; Economic Statistics, 1</em>(4), 292–298.
+  <a href="https://doi.org/10.1080/07350015.1983.10509354">doi:10.1080/07350015.1983.10509354</a></p>
+<p>The origin of the scheme RRPP uses: fit the reduced model, permute its residuals, add
+them back to its fitted values and refit the full model.</p>
+</li>
+<li>
+<p>Anderson, M. J., &amp; ter Braak, C. J. F. (2003). Permutation tests for multi-factorial
+  analysis of variance. <em>Journal of Statistical Computation and Simulation, 73</em>(2), 85–113.
+  <a href="https://doi.org/10.1080/00949650215733">doi:10.1080/00949650215733</a></p>
+<p>Works out which units are exchangeable under each null hypothesis of a multi-factor
+design. No exact permutation test exists for an interaction, and permuting the
+residuals of the reduced model is the approximate test that behaves best. The
+group × stage interaction is the hypothesis every MOTCO statistic tests.</p>
+</li>
+<li>
+<p>Winkler, A. M., Ridgway, G. R., Webster, M. A., Smith, S. M., &amp; Nichols, T. E. (2014).
+  Permutation inference for the general linear model. <em>NeuroImage, 92</em>, 381–397.
+  <a href="https://doi.org/10.1016/j.neuroimage.2014.01.060">doi:10.1016/j.neuroimage.2014.01.060</a></p>
+<p>Compares the permutation schemes for a linear model with nuisance variables, recommends
+Freedman–Lane, and formalizes exchangeability blocks: permuting only within blocks when
+observations are not exchangeable across them. The framework for the within-stage and
+within-group draws.</p>
+</li>
+<li>
+<p>Anderson, M. J. (2001). A new method for non-parametric multivariate analysis of
+  variance. <em>Austral Ecology, 26</em>(1), 32–46.
+  <a href="https://doi.org/10.1111/j.1442-9993.2001.01070.pp.x">doi:10.1111/j.1442-9993.2001.01070.pp.x</a></p>
+<p>The pseudo-F statistic computed from sums of squares in any number of variables and
+tested by permutation. The statistic of the
+<a href="../measurement-visibility/#testing-outside-the-span-the-split-interaction-test">split interaction test</a>.</p>
+</li>
+<li>
+<p>Anderson, M. J., &amp; Walsh, D. C. I. (2013). PERMANOVA, ANOSIM, and the Mantel test in the
+  face of heterogeneous dispersions: What null hypothesis are you testing? <em>Ecological
+  Monographs, 83</em>(4), 557–574. <a href="https://doi.org/10.1890/12-2010.1">doi:10.1890/12-2010.1</a></p>
+<p>Shows by simulation that a permutation test of location tolerates unequal dispersions
+when the design is balanced and not when it is unbalanced: it is liberal when the
+smaller group is the more dispersed and conservative when the larger one is. The
+outside reference for the question MOTCO measured on its own statistics
+(<a href="../measurement-visibility/#unequal-group-dispersion-and-unbalance">unequal group dispersion and unbalance</a>).</p>
+</li>
+</ul>
+<h2 id="5-latent-factors-and-generative-factors">5. Latent factors and generative factors</h2>
+<p>The disentanglement literature formalizes the assumption the intuition makes, that a
+change in one generative factor changes the representation in a sparse, localized way, and
+documents when it fails.</p>
+<ul>
+<li>
+<p>Wang, X., Chen, H., Tang, S., Wu, Z., &amp; Zhu, W. (2024). Disentangled representation
+  learning. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence, 46</em>(12),
+  9677–9696. <a href="https://doi.org/10.1109/TPAMI.2024.3420937">doi:10.1109/TPAMI.2024.3420937</a>
+  (<a href="https://arxiv.org/abs/2211.11695">arXiv:2211.11695</a>)</p>
+<p>A survey that gives the two standard definitions of disentanglement (the intuitive one,
+one latent variable per generative factor, and the group-theoretic one) and catalogues
+the methods and their limits. The vocabulary for the mismatch between features and
+latent dimensions.</p>
+</li>
+<li>
+<p>Liu, J., Huang, Y., Singh, R., Vert, J.-P., &amp; Noble, W. S. (2019). Jointly embedding
+  multiple single-cell omics measurements. In <em>19th International Workshop on Algorithms in
+  Bioinformatics (WABI 2019)</em> (LIPIcs, Vol. 143, pp. 10:1–10:13).
+  <a href="https://doi.org/10.4230/LIPIcs.WABI.2019.10">doi:10.4230/LIPIcs.WABI.2019.10</a></p>
+<p>A manifold-alignment method (MMD-MA) whose objective includes a distortion term that
+penalizes a mismatch between the structure of the input and of the latent space. A
+concrete form of "structure preservation" when modalities are integrated.</p>
+</li>
+</ul>
+<h2 id="6-multi-omic-simulators-and-semi-synthetic-benchmarks">6. Multi-omic simulators and semi-synthetic benchmarks</h2>
+<p>Comparison points for the generator: how other groups parameterize cross-omic
+relationships and inject effects.</p>
+<ul>
+<li>
+<p>Chalise, P., Raghavan, R., &amp; Fridley, B. L. (2016). InterSIM: Simulation tool for
+  multiple integrative 'omic datasets'. <em>Computer Methods and Programs in Biomedicine, 128</em>,
+  69–74. <a href="https://doi.org/10.1016/j.cmpb.2016.02.011">doi:10.1016/j.cmpb.2016.02.011</a></p>
+<p>The generative model <code>motco.simulations.generator</code> reimplements, with its intra- and
+inter-omic correlation structure (methylation → expression → protein). Its
+effect-injection mechanism is what the surgeries edit.</p>
+</li>
+<li>
+<p>Chung, R.-H., &amp; Kang, C.-Y. (2019). A multi-omics data simulator for complex disease
+  studies and its application to evaluate multi-omics data analysis methods for disease
+  classification. <em>GigaScience, 8</em>(5), giz045.
+  <a href="https://doi.org/10.1093/gigascience/giz045">doi:10.1093/gigascience/giz045</a></p>
+<p>OmicsSIMLA: models QTL-style links (meQTL, eQTL, methylation on expression) and their
+coupling to disease status. A more mechanistic parameterization of which feature
+changes cause which downstream changes.</p>
+</li>
+<li>
+<p>Wieder, C., Lai, R. P. J., &amp; Ebbels, T. M. D. (2022). Single sample pathway analysis in
+  metabolomics: Performance evaluation and application. <em>BMC Bioinformatics, 23</em>, 481.
+  <a href="https://doi.org/10.1186/s12859-022-05005-1">doi:10.1186/s12859-022-05005-1</a></p>
+<p>Benchmarks pathway-scoring methods on semi-synthetic metabolomics data with controlled
+effect sizes. The methods based on clustering or dimension reduction gain precision
+only at moderate to high effects: a worked example of the relation between effect size
+and detectability.</p>
+</li>
+<li>
+<p>Li, Z., Katz, S., Saccenti, E., Fardo, D. W., Claes, P., Martins Dos Santos, V. A. P.,
+  Van Steen, K., &amp; Roshchupkin, G. V. (2024). Novel multi-omics deconfounding variational
+  autoencoders can obtain meaningful disease subtyping. <em>Briefings in Bioinformatics,
+  25</em>(6), bbae512. <a href="https://doi.org/10.1093/bib/bbae512">doi:10.1093/bib/bbae512</a></p>
+<p>Simulates linear, nonlinear and categorical confounding effects on real TCGA omics and
+follows how each reaches the latent clustering, and which ones a model can remove. A
+direct study of a feature-level perturbation's path into latent geometry.</p>
+</li>
+</ul>
+<p><strong>Real noise with a planted truth, and reporting a simulation study</strong></p>
+<ul>
+<li>
+<p>Vaughan, L. K., Divers, J., Padilla, M. A., Redden, D. T., Tiwari, H. K., Pomp, D., &amp;
+  Allison, D. B. (2009). The use of plasmodes as a supplement to simulations: A simple
+  example evaluating individual admixture estimation methodologies. <em>Computational
+  Statistics &amp; Data Analysis, 53</em>(5), 1755–1766.
+  <a href="https://doi.org/10.1016/j.csda.2008.02.032">doi:10.1016/j.csda.2008.02.032</a></p>
+<p>Makes the case for plasmodes: real datasets in which some truth is known by
+construction, used beside simulations because a simulation's noise model is only as
+realistic as its assumptions.</p>
+</li>
+<li>
+<p>Franklin, J. M., Schneeweiss, S., Polinski, J. M., &amp; Rassen, J. A. (2014). Plasmode
+  simulation for the evaluation of pharmacoepidemiologic methods in complex healthcare
+  databases. <em>Computational Statistics &amp; Data Analysis, 72</em>, 219–226.
+  <a href="https://doi.org/10.1016/j.csda.2013.10.018">doi:10.1016/j.csda.2013.10.018</a></p>
+<p>The usual modern form: resample real records, keep their covariance structure and plant
+a known effect. MOTCO's SEA-AD and ADNI plasmodes follow it, with within-stage-permuted
+labels as the null and edits of the stage configuration as the plant.</p>
+</li>
+<li>
+<p>Morris, T. P., White, I. R., &amp; Crowther, M. J. (2019). Using simulation studies to
+  evaluate statistical methods. <em>Statistics in Medicine, 38</em>(11), 2074–2102.
+  <a href="https://doi.org/10.1002/sim.8086">doi:10.1002/sim.8086</a></p>
+<p>A tutorial on planning and reporting simulation studies (aims, data-generating
+mechanisms, estimands, methods, performance measures), with the Monte Carlo standard
+error of each measure. The standard the validation reports' predeclared decisions and
+bounds answer to.</p>
+</li>
+</ul>
+<h2 id="suggested-reading-order">Suggested reading order</h2>
+<ol>
+<li>Chari &amp; Pachter (2023), Johnstone &amp; Lu (2009) and Chun &amp; Keleş (2010): why the
+   projection defeats the naive expectation, by truncation and by estimation. Trygg &amp; Wold
+   (2002) for what the components beyond K − 1 hold.</li>
+<li>Adams &amp; Collyer (2009) and Collyer et al. (2015): the definitions of the statistics the
+   surgeries are meant to move.</li>
+<li>Chalise et al. (2016): what the generator does to features.</li>
+<li>Huttegger &amp; Mitteroecker (2011): what an angle means once the metric is a choice.</li>
+<li>Anderson &amp; ter Braak (2003) and Anderson &amp; Walsh (2013): what the permutation null
+   assumes, and when unequal dispersion breaks it.</li>
+<li>Wang et al. (2024) and Li et al. (2024): when a controlled feature change does and does
+   not appear as a clean latent change.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4057 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-omics Trajectory Comparison — latent spaces (PLS, SNF) and group differences">
+      
+      
+      
+      
+        <link rel="prev" href="../../glossary/">
+      
+      
+        <link rel="next" href="../feature-count-2026-12-01/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Candidates at feature count (2026-12-02) - MOTCO</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#candidates-at-feature-count-report-2026-12-02" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MOTCO" class="md-header__button md-logo" aria-label="MOTCO" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MOTCO
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Candidates at feature count (2026-12-02)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Omnia-Lab-UC/MOTCO" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Omnia-Lab-UC/MOTCO
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MOTCO" class="md-nav__button md-logo" aria-label="MOTCO" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MOTCO
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Omnia-Lab-UC/MOTCO" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Omnia-Lab-UC/MOTCO
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scientific Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap History
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../measurement-visibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement Visibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background-reading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background Reading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study Reports
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Study Reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement visibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Measurement visibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candidates at feature count (2026-12-02)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candidates at feature count (2026-12-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-configuration-and-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Configuration and provenance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The gates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-size-by-arm-and-width" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Size by arm and width
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-maps-at-three-widths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The maps at three widths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-led-cells-at-10528-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The led cells at 10,528 features
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-against-production-on-the-same-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Against production on the same units
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-against-width-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Against width 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-the-fit-by-design-width-and-arm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. The fit by design, width and arm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-the-grade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. The grade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-recorded-readings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Recorded readings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-the-probe-against-the-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. The probe, against the run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-what-follows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. What follows
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feature-count-2026-12-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature count (2026-12-01)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dispersion-diagnosis-2026-11-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The dispersion excess, diagnosed (2026-11-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../candidate-simulation-2026-11-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation-only candidate comparison (2026-11-25)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unbalance-diagnosis-2026-11-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unbalance at equal dispersion, diagnosed (2026-11-25)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group-dispersion-2026-11-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group-specific dispersion (2026-11-24)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-effect-scaling-2026-11-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage-effect sample-size scaling (2026-11-24)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../univariate-baseline-2026-11-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Univariate interaction baseline (2026-11-23)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-latent-plasmode-diagnosis-2026-11-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI latent plasmode, diagnosed (2026-11-18)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-latent-plasmode-2026-11-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI latent plasmode (2026-11-18)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-gain-specificity-2026-11-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI gain and specificity (2026-11-17)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-real-noise-anchor-2026-11-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI real-noise anchor (2026-11-17)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../within-stage-permutation-2026-11-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Within-stage permutation (2026-11-16)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../predictive-size-excess-2026-11-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictive-subspace size excess (2026-11-13)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../predictive-subspace-2026-11-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictive-subspace coordinates (2026-11-12)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../production-latent-space-2026-11-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production latent-space selection (2026-11-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interaction-scan-blocks-2026-11-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interaction scan by block (2026-11-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../orthonormal-coordinates-2026-11-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orthonormal span coordinates (2026-11-09)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interaction-scan-2026-11-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per-feature interaction scan (2026-11-09)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../span-split-2026-11-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Split interaction test (2026-11-05)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-span-paper-grade-2026-11-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage-span paper grade (2026-11-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-span-pilot-2026-11-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage-span pilot (2026-11-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-space-comparison-2026-11-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-space comparison (2026-11-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-data case study (Phase 6)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-data case study (Phase 6)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase6-exit-review-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 6 exit review (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plasmode-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plasmode attribution demonstration (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adjusted-attribution-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Covariate-adjusted attribution (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-design-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operating characteristics at the ADNI design (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../corrected-permutation-2026-10-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corrected-permutation check (2026-10-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-study-diagnosis-2026-10-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case-study configuration diagnosis (2026-10-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-study-type-i-2026-10-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case-study configuration Type I check (2026-10-29)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rank-floor-2026-10-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rank-floor check (2026-10-23)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-adjustment-power-2026-10-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-adjustment power comparison (2026-10-20)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-adjustment-type-i-2026-10-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-adjustment Type I check (2026-10-20)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../covariate-type-i-2026-10-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Covariate-adjustment Type I check (2026-10-16)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase6-small-n-2026-10-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Small-n operating study at the SEA-AD design (2026-10-09)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design guidance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Design guidance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design-guidance-slice-2026-10-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper-grade slice (2026-10-29)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design-guidance-pilot-2026-10-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pilot (2026-10-28)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation estimator
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Orientation estimator
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../net-displacement-power-2026-10-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Net-displacement power comparison (2026-10-14)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../net-displacement-type-i-2026-10-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Net-displacement Type I study (2026-10-13)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../orientation-measurement-probe-2026-10-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation measurement probe (2026-10-12)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 5 paper-grade study
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phase 5 paper-grade study
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase5-magnitude-remeasurement-2026-10-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Magnitude re-measurement, joint construction (2026-10-08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase5-exit-review-2026-09-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 5 exit review (2026-09-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase5-paper-grade-2026-09-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper-grade trajectory power study (2026-09-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../magnitude-construction-diagnostic-2026-09-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Magnitude-construction diagnostic (2026-09-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase5-design-point-pilot-2026-09-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-point pilot (2026-09-08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-rank-ladder-2026-09-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-rank ladder (2026-09-08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phases 1–4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phases 1–4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-config-spectrum-2026-09-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent configuration spectrum (2026-09-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../geometry-audit-2026-09-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry audit (2026-09-01)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../angle-null-pivotality-2026-09-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Angle-null pivotality (2026-09-01)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../orientation-sign-anchor-2026-08-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation sign anchor (2026-08-28)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase4-medium-pls-pilot-2026-08-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 4 medium PLS pilot (2026-08-27)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../realized-generator-geometry-2026-08-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Realized generator geometry (2026-08-05)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../procrustes-shape-invariance-audit-2026-08-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procrustes shape invariance audit (2026-08-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mvalue-pls-pilot-2026-07-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M-value/PLS specificity pilot (2026-07-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-Data Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/pls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PLS-DA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/snf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SNF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/sd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trajectory Analysis (SD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation Driver Attribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/simulations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-configuration-and-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Configuration and provenance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The gates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-size-by-arm-and-width" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Size by arm and width
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-maps-at-three-widths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The maps at three widths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-led-cells-at-10528-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The led cells at 10,528 features
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-against-production-on-the-same-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Against production on the same units
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-against-width-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Against width 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-the-fit-by-design-width-and-arm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. The fit by design, width and arm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-the-grade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. The grade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-recorded-readings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Recorded readings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-the-probe-against-the-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. The probe, against the run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-what-follows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. What follows
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="candidates-at-feature-count-report-2026-12-02">Candidates at feature count — report (2026-12-02)</h1>
+<p><strong>Change:</strong> <code>candidates-at-feature-count</code> (MOTCO 0.29.0: one sparse fit per inner fold and keep fraction; roadmap
+open item 19). <strong>Reads:</strong> <code>results/candidate-feature-count-2026-12-02/</code> (<code>candidate_feature_count_decision.json</code>; per
+profile and width <code>settings.json</code>, <code>rate_table.csv</code>, <code>paired_table.csv</code>, <code>cell_table.csv</code>, <code>rank_table.csv</code>,
+<code>candidate_rate_table.csv</code>, <code>candidate_paired_table.csv</code>, <code>candidate_cell_table.csv</code>, <code>accounting.json</code>,
+<code>reproduction.json</code>; <code>PROVENANCE.txt</code>, <code>sacct.txt</code>). <strong>Parents:</strong> the <a href="../feature-count-2026-12-01/">feature-count validation</a>
+(every profile-width's settings, rate and paired tables) and the <a href="../candidate-simulation-2026-11-25/">simulation-only candidate
+comparison</a>'s <code>committed</code> profile (its settings and rate table), bound by sha256.
+<strong>Concept page:</strong> <a href="../../measurement-visibility/#many-null-features">measurement visibility</a>.</p>
+<p>The feature-count validation found that production loses its detection advantage as null features are added: at 16
+times the reference features (10,528) the per-feature test leads on 18 of 33 signal cells and production on none
+(<code>baseline_leads</code>). This run reads the three measurement candidates on the same units: <code>predictive_orthonormal</code>
+(production's fit measured on its K − 1 stage-predictive directions), <code>weighted</code> (its own fit on blocks scaled to equal
+total variance) and <code>sparse_block</code> (its own sparse stage-PLS fit with a feature budget per block). Every arm reads the
+same datasets under the same permutations as production and the per-feature test, so each comparison is within unit.
+The decision was fixed before any unit ran.</p>
+<p><strong>In one paragraph.</strong> <strong>The verdict is <code>candidate_restores</code>.</strong> At 10,528 features <code>sparse_block</code> leads the per-feature
+test on 11 of 33 signal cells and <code>predictive_orthonormal</code> on 7. <code>weighted</code> leads on none, as production. Every arm
+holds size at every width.</p>
+<ul>
+<li><strong>The sparse fit leads where production led at 658 features.</strong> At 10,528 features it leads on every cell production
+  led on at 658 features among the three designs read at width 16 (9 cells), and on two more. All 11 are stretches and
+  bends. The per-feature test still leads on 6 rotations, 4 of them outside the span.</li>
+<li><strong>It keeps the stage program.</strong> At width 16 the sparse fit's span holds 0.84 to 0.94 of the pooled stage program at
+  rank 2 or 3, where production's holds 0.35 to 0.84 at ranks 4 to 8. Against its own units at 658 features it loses
+  the omnibus on 8 of 33 cells at width 16, 6 of them at δ = 0.5, where 93 % of its units sit at the ladder's floor.</li>
+<li><strong>Its size does not drift.</strong> On the <code>n80</code> anchor at width 16 its <code>delta</code>, <code>angle</code> and <code>shape</code> read 31, 28 and 26 of
+  500, where production's read 0, 31 and 0. The <code>width_16</code> family has one reading above the bound (<code>band_n80</code>'s anchor
+  <code>angle</code>, 35 of 500), and none above the ceiling.</li>
+<li><strong><code>predictive_orthonormal</code> restores less.</strong> It measures production's own fit, so it inherits production's width cost
+  (the omnibus lost on 22 of 33 cells against width 1) from a higher start. It leads on 7 cells and trails on 9.</li>
+<li><strong><code>weighted</code> reads like production at width 16</strong>: 0 led, 17 trailing. At 658 features it leads on 13.</li>
+<li><strong>The gates passed.</strong> The baseline reproduced the feature-count validation's committed tables at all nine
+  profile-widths, and each candidate reproduced the candidate comparison's committed counts at 658 features. 183,200
+  (unit, arm) records completed, with no failed or inconsistent unit.</li>
+<li><strong>What it holds for.</strong> The added features are independent null copies of the reference, with no signal. No real
+  cohort was read, and every candidate keeps its recorded real-noise and specificity limits (§12). No verdict changes
+  what <code>motco analyze</code> runs.</li>
+</ul>
+<h2 id="1-configuration-and-provenance">1. Configuration and provenance</h2>
+<ul>
+<li><strong>The units are the feature-count validation's.</strong> Three profiles at widths 1, 4 and 16 (658, 2,632 and 10,528
+  features: null copies of the reference appended by <code>null_feature_copies</code>), base seed 2043, three stages, equal
+  groups, 999 permutations, controls at 500 replicates and other cells at 200:<ul>
+<li><code>core</code>: <code>n80</code>, <code>n200</code>, <code>n500</code> at δ = 2.0 and <code>n200_delta0.5</code>, thirteen cells each (anchor, translation, stretches
+  at e = 0.05 / 0.1 / 0.25, in-span rotations and bends at e = 0.1 / 0.25 / 0.5, the out-of-span rotation at
+  e = 0.5, φ = 90 and its 20-feature form). Width 16 keeps every cell of <code>n80</code>, <code>n200</code> and <code>n200_delta0.5</code> and
+  <code>n500</code>'s controls.</li>
+<li><code>band</code>: <code>band_n320</code> (δ = 0.05, n = 320) and its eleven cells; controls only at width 16.</li>
+<li><code>small</code>: <code>band_n80</code>, controls only.</li>
+</ul>
+</li>
+<li><strong>The arms</strong>, on one dataset and one RRPP seed per unit:<ul>
+<li><code>baseline</code>: the feature-count validation's unit, imported unchanged. It gives production (the omnibus, min p ≤
+  0.05 / 3, and <code>delta</code> / <code>angle</code> / <code>shape</code> at p &lt; 0.05), the per-feature arms <code>fdr</code> and <code>total</code>, and the rank.</li>
+<li><code>predictive_orthonormal</code>: production refitted at the baseline's rank (no second cross-validation) and measured
+  on its predictive subspace. The refit's statistics and p-values must equal the baseline's; a unit that differs
+  is <code>inconsistent</code>. None did.</li>
+<li><code>weighted</code> (<code>equal_variance</code> block weighting) and <code>sparse_block</code> (block-scope sparse stage-PLS over the keep
+  fractions 1.0 / 0.5 / 0.2 / 0.1 / 0.05): each its own cross-validated fit through the candidate comparison's
+  unit, imported unchanged.</li>
+</ul>
+</li>
+<li><strong>Units.</strong> 45,800 per arm (16,600 / 16,600 / 12,600 at widths 1 / 4 / 16), 183,200 (unit, arm) records.</li>
+<li><strong>The run</strong> (<code>PROVENANCE.txt</code>, <code>sacct.txt</code>). The pushed commit <code>e69926b</code> in a clean worktree on <code>ing</code>, in three tiers,
+  each on its own approval and core-hour cap: <code>production</code> and <code>weighted</code> at every width (827.8 recorded core-hours,
+  cap 900); <code>sparse_block</code> at widths 1 and 4 and at width 16 on <code>n80</code> and <code>band_n80</code> (385.6, cap 650); <code>sparse_block</code>
+  at width 16 on the other designs (684.6, cap 1,400). Width 1 was merged and reproduced before any wide array. The
+  predeclared stop after tier 2 was not valid: the sparse arm's <code>width_16</code> family held with every unread reading at its
+  best case. All 1,048 tasks completed. In all, 1,898.0 recorded core-hours, 1,070.2 of them <code>sparse_block</code>'s. The
+  tables and the decision regenerate byte for byte on the workstation from the merged records.</li>
+</ul>
+<h2 id="2-the-gates">2. The gates</h2>
+<p><strong>G1: the baseline is the feature-count validation</strong>, at every profile-width: its rate and paired tables equal the
+committed ones in every row (at width 1, <code>core</code> 936 rate and 156 paired rows, <code>band</code> 198 and 33, <code>small</code> 36 and 6).</p>
+<p><strong>G2: each candidate is the candidate comparison</strong> at 658 features: its <code>delta</code>, <code>angle</code> and <code>shape</code> counts equal that
+run's committed rate table on every design it read there.</p>
+<table>
+<thead>
+<tr>
+<th>arm</th>
+<th><code>core</code> rows</th>
+<th><code>band</code> rows</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>predictive_orthonormal</code></td>
+<td>156</td>
+<td>33</td>
+<td>passed</td>
+</tr>
+<tr>
+<td><code>weighted</code></td>
+<td>156</td>
+<td>33</td>
+<td>passed</td>
+</tr>
+<tr>
+<td><code>sparse_block</code></td>
+<td>78</td>
+<td>33</td>
+<td>passed</td>
+</tr>
+</tbody>
+</table>
+<p>So the cost change of 0.29.0 (one sparse fit per inner fold and keep fraction), the refit route of the predictive arm
+and the cluster's environment leave every committed count where it was. The predictive arm's refit reproduced the
+baseline's statistics and p-values in all 45,800 units.</p>
+<h2 id="3-size-by-arm-and-width">3. Size by arm and width</h2>
+<p><code>delta</code>, <code>angle</code> and <code>shape</code> (p &lt; 0.05) on the anchor and translation of every design the arm ran, under the
+stage-span paper grade's count-plus-ceiling rule. A reading exceeds above 34 of 500 rejections; a family of 36 readings
+allows 3 such readings and none above 41. <code>band_n80</code>'s six width-1 readings (1 allowed, ceiling 37) decide whether it
+enters the wide families.</p>
+<table>
+<thead>
+<tr>
+<th>arm</th>
+<th><code>band_n80</code> at width 1</th>
+<th>width 1</th>
+<th>width 4</th>
+<th>width 16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>production (the feature-count validation)</td>
+<td>holds, 0 above</td>
+<td>—</td>
+<td>holds, 3 above: <code>angle</code> <code>n80</code> anchor 39, translation 41, <code>n500</code> translation 37</td>
+<td>holds, 1 above: <code>angle</code> <code>n80</code> translation 41</td>
+</tr>
+<tr>
+<td><code>predictive_orthonormal</code></td>
+<td>holds, 0 above</td>
+<td>holds, 0 above</td>
+<td>holds, 0 above</td>
+<td>holds, 2 above: <code>shape</code> <code>n80</code> anchor 37, <code>delta</code> <code>n80</code> translation 38</td>
+</tr>
+<tr>
+<td><code>weighted</code></td>
+<td>holds, 0 above</td>
+<td>holds, 2 above: <code>delta</code> <code>n200</code> anchor 35, translation 37</td>
+<td>holds, 0 above</td>
+<td>holds, 2 above: <code>angle</code> <code>n80</code> anchor 37, translation 38</td>
+</tr>
+<tr>
+<td><code>sparse_block</code></td>
+<td>holds, 0 above</td>
+<td>holds, 1 above: <code>delta</code> <code>n200</code> anchor 35</td>
+<td>holds, 1 above: <code>angle</code> <code>n500</code> translation 36</td>
+<td>holds, 1 above: <code>angle</code> <code>band_n80</code> anchor 35</td>
+</tr>
+</tbody>
+</table>
+<p><code>band_n80</code> enters every arm's wide families. No candidate's reading comes within 3 of the ceiling; production's
+<code>angle</code> on the <code>n80</code> translation sits at it (41).</p>
+<p><strong>Production's statistics turn conservative at width; the sparse arm's and the predictive arm's do not.</strong> Anchor
+rejections of 500 for <code>delta</code> / <code>angle</code> / <code>shape</code> at width 16:</p>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th>production</th>
+<th><code>predictive_orthonormal</code></th>
+<th><code>weighted</code></th>
+<th><code>sparse_block</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n80</code></td>
+<td>0 / 31 / 0</td>
+<td>32 / 34 / 37</td>
+<td>1 / 37 / 0</td>
+<td>31 / 28 / 26</td>
+</tr>
+<tr>
+<td><code>n200</code></td>
+<td>2 / 28 / 0</td>
+<td>25 / 28 / 23</td>
+<td>12 / 24 / 8</td>
+<td>24 / 19 / 31</td>
+</tr>
+<tr>
+<td><code>n200_delta0.5</code></td>
+<td>2 / 29 / 1</td>
+<td>20 / 29 / 22</td>
+<td>1 / 26 / 0</td>
+<td>18 / 22 / 16</td>
+</tr>
+<tr>
+<td><code>n500</code></td>
+<td>7 / 31 / 12</td>
+<td>21 / 25 / 25</td>
+<td>17 / 27 / 22</td>
+<td>26 / 25 / 27</td>
+</tr>
+</tbody>
+</table>
+<p>Production's <code>delta</code> and <code>shape</code> fall to 0 or near it on every δ ≥ 0.5 design but <code>n500</code>; the sparse arm's stay
+between 16 and 31. The predictive arm sits near nominal and, at <code>n80</code>, at the edge of its family: 37 and 38 of 500 are two of
+its three allowed exceedances.</p>
+<h2 id="4-the-maps-at-three-widths">4. The maps at three widths</h2>
+<p>Each signal cell is labelled by the univariate baseline's rule, imported unchanged, with the candidate's omnibus in
+production's place: exact paired tests against each admissible per-feature arm on the same units, with a 0.10 margin.
+The admissible arms are <code>fdr</code> and <code>total</code> at widths 1 and 16 and <code>fdr</code> alone at width 4 (<code>total</code> fails size at width
+4). The level is 0.025 over the signal cells times the three candidates: 0.025 / 159 at widths 1 and 4 and 0.025 / 99
+at width 16. Production's labels are the feature-count validation's, at 0.025 / 53 and 0.025 / 33, a level three
+times as lenient.</p>
+<table>
+<thead>
+<tr>
+<th>arm</th>
+<th>width 1 (53 cells): leads / per-feature test leads / unresolved</th>
+<th>width 4 (53)</th>
+<th>width 16 (33)</th>
+<th>verdict at width 16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>production</td>
+<td>12 / 8 / 33</td>
+<td>5 / 17 / 31</td>
+<td>0 / 18 / 15</td>
+<td>(<code>baseline_leads</code>)</td>
+</tr>
+<tr>
+<td><code>predictive_orthonormal</code></td>
+<td>17 / 5 / 31</td>
+<td>16 / 6 / 31</td>
+<td><strong>7</strong> / 9 / 17</td>
+<td><strong><code>restores_leads</code></strong></td>
+</tr>
+<tr>
+<td><code>weighted</code></td>
+<td>13 / 4 / 36</td>
+<td>9 / 9 / 35</td>
+<td>0 / 17 / 16</td>
+<td><code>baseline_leads</code></td>
+</tr>
+<tr>
+<td><code>sparse_block</code></td>
+<td>13 / 6 / 34</td>
+<td>15 / 7 / 31</td>
+<td><strong>11</strong> / 6 / 16</td>
+<td><strong><code>restores_leads</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>By plant family (candidate leads / per-feature test leads / unresolved):</p>
+<table>
+<thead>
+<tr>
+<th>plant family</th>
+<th>arm</th>
+<th>width 1</th>
+<th>width 4</th>
+<th>width 16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stretch of the stage program</td>
+<td>production</td>
+<td>8 / 0 / 7</td>
+<td>4 / 1 / 10</td>
+<td>0 / 2 / 7</td>
+</tr>
+<tr>
+<td></td>
+<td><code>predictive_orthonormal</code></td>
+<td>10 / 0 / 5</td>
+<td>8 / 0 / 7</td>
+<td>3 / 1 / 5</td>
+</tr>
+<tr>
+<td></td>
+<td><code>weighted</code></td>
+<td>8 / 0 / 7</td>
+<td>6 / 0 / 9</td>
+<td>0 / 1 / 8</td>
+</tr>
+<tr>
+<td></td>
+<td><code>sparse_block</code></td>
+<td>8 / 0 / 7</td>
+<td>9 / 0 / 6</td>
+<td>6 / 0 / 3</td>
+</tr>
+<tr>
+<td>rotation inside the span</td>
+<td>production</td>
+<td>0 / 3 / 12</td>
+<td>0 / 8 / 7</td>
+<td>0 / 7 / 2</td>
+</tr>
+<tr>
+<td></td>
+<td><code>predictive_orthonormal</code></td>
+<td>2 / 0 / 13</td>
+<td>2 / 0 / 13</td>
+<td>1 / 2 / 6</td>
+</tr>
+<tr>
+<td></td>
+<td><code>weighted</code></td>
+<td>0 / 1 / 14</td>
+<td>0 / 4 / 11</td>
+<td>0 / 7 / 2</td>
+</tr>
+<tr>
+<td></td>
+<td><code>sparse_block</code></td>
+<td>1 / 1 / 13</td>
+<td>1 / 1 / 13</td>
+<td>0 / 2 / 7</td>
+</tr>
+<tr>
+<td>bend inside the span</td>
+<td>production</td>
+<td>4 / 0 / 11</td>
+<td>1 / 2 / 12</td>
+<td>0 / 3 / 6</td>
+</tr>
+<tr>
+<td></td>
+<td><code>predictive_orthonormal</code></td>
+<td>5 / 0 / 10</td>
+<td>6 / 0 / 9</td>
+<td>3 / 1 / 5</td>
+</tr>
+<tr>
+<td></td>
+<td><code>weighted</code></td>
+<td>5 / 0 / 10</td>
+<td>3 / 0 / 12</td>
+<td>0 / 3 / 6</td>
+</tr>
+<tr>
+<td></td>
+<td><code>sparse_block</code></td>
+<td>4 / 0 / 11</td>
+<td>5 / 0 / 10</td>
+<td>5 / 0 / 4</td>
+</tr>
+<tr>
+<td>rotation outside the span</td>
+<td>production</td>
+<td>0 / 5 / 3</td>
+<td>0 / 6 / 2</td>
+<td>0 / 6 / 0</td>
+</tr>
+<tr>
+<td></td>
+<td><code>predictive_orthonormal</code></td>
+<td>0 / 5 / 3</td>
+<td>0 / 6 / 2</td>
+<td>0 / 5 / 1</td>
+</tr>
+<tr>
+<td></td>
+<td><code>weighted</code></td>
+<td>0 / 3 / 5</td>
+<td>0 / 5 / 3</td>
+<td>0 / 6 / 0</td>
+</tr>
+<tr>
+<td></td>
+<td><code>sparse_block</code></td>
+<td>0 / 5 / 3</td>
+<td>0 / 6 / 2</td>
+<td>0 / 4 / 2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The sparse arm's map barely moves with width.</strong> It leads on 13, 15 and 11 cells at widths 1, 4 and 16, where
+  production goes from 12 to 5 to 0. It never trails on a stretch or a bend.</li>
+<li><strong>The per-feature test keeps the rotations.</strong> No candidate leads on a rotation outside the span at any width, and at
+  width 16 only the predictive arm leads on an in-span one (<code>n200_delta0.5</code>, e = 0.1).</li>
+<li><strong><code>weighted</code> follows production down.</strong> It starts level with production at 658 features (13 leads against 12) and
+  leads on nothing at 10,528.</li>
+</ul>
+<h2 id="5-the-led-cells-at-10528-features">5. The led cells at 10,528 features</h2>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th>production at 658 features</th>
+<th><code>sparse_block</code> at 10,528</th>
+<th><code>predictive_orthonormal</code> at 10,528</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n80</code></td>
+<td>stretch e = 0.05, 0.1; bend e = 0.1</td>
+<td>stretch e = 0.05, 0.1; bend e = 0.1, <strong>0.25</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>n200</code></td>
+<td>stretch e = 0.05; bend e = 0.1</td>
+<td>stretch e = 0.05, <strong>0.1</strong>; bend e = 0.1</td>
+<td>stretch e = 0.05, 0.1; bend e = 0.1</td>
+</tr>
+<tr>
+<td><code>n200_delta0.5</code></td>
+<td>stretch e = 0.1, 0.25; bend e = 0.25, 0.5</td>
+<td>stretch e = 0.1, 0.25; bend e = 0.25, 0.5</td>
+<td>stretch e = 0.25; bend e = 0.25, 0.5; in-span rotation e = 0.1</td>
+</tr>
+</tbody>
+</table>
+<p>Production at 658 features also led on <code>n500</code>'s stretch at e = 0.05 and the band's stretches at e = 1 and 2, designs
+read on their controls only at width 16. On the three designs read at width 16, the sparse arm at 10,528 features
+leads on all nine of production's cells at 658 features and on two more (bold), at a level three times as strict.</p>
+<p>Rates on cells the text cites (widths 1 / 4 / 16): the omnibus of each arm, the sparse arm's target statistic and the
+per-feature arms.</p>
+<table>
+<thead>
+<tr>
+<th>design, cell</th>
+<th>production</th>
+<th><code>predictive_orthonormal</code></th>
+<th><code>weighted</code></th>
+<th><code>sparse_block</code></th>
+<th>its target statistic</th>
+<th><code>fdr</code></th>
+<th><code>total</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n80</code>, stretch e = 0.05</td>
+<td>0.345 / 0.045 / 0.030</td>
+<td>0.390 / 0.225 / 0.110</td>
+<td>0.595 / 0.180 / 0.050</td>
+<td>0.385 / 0.270 / 0.235</td>
+<td><code>delta</code> 0.520 / 0.400 / 0.345</td>
+<td>0.060 / 0.050 / 0.060</td>
+<td>0.050 / 0.090 / 0.065</td>
+</tr>
+<tr>
+<td><code>n80</code>, stretch e = 0.1</td>
+<td>0.750 / 0.185 / 0.040</td>
+<td>0.780 / 0.630 / 0.230</td>
+<td>0.955 / 0.500 / 0.060</td>
+<td>0.790 / 0.690 / 0.590</td>
+<td><code>delta</code> 0.875 / 0.800 / 0.680</td>
+<td>0.310 / 0.170 / 0.095</td>
+<td>0.045 / 0.095 / 0.070</td>
+</tr>
+<tr>
+<td><code>n200</code>, stretch e = 0.05</td>
+<td>0.815 / 0.255 / 0.050</td>
+<td>0.835 / 0.555 / 0.425</td>
+<td>0.955 / 0.620 / 0.160</td>
+<td>0.835 / 0.630 / 0.640</td>
+<td><code>delta</code> 0.870 / 0.780 / 0.750</td>
+<td>0.235 / 0.090 / 0.075</td>
+<td>0.045 / 0.055 / 0.050</td>
+</tr>
+<tr>
+<td><code>n200_delta0.5</code>, stretch e = 0.25</td>
+<td>0.810 / 0.625 / 0.110</td>
+<td>1.000 / 1.000 / 0.655</td>
+<td>0.985 / 0.845 / 0.190</td>
+<td>0.875 / 0.925 / 0.760</td>
+<td><code>delta</code> 0.910 / 0.955 / 0.885</td>
+<td>0.345 / 0.190 / 0.120</td>
+<td>0.090 / 0.060 / 0.040</td>
+</tr>
+<tr>
+<td><code>n80</code>, bend e = 0.25</td>
+<td>0.880 / 0.290 / 0.055</td>
+<td>0.885 / 0.820 / 0.315</td>
+<td>0.985 / 0.640 / 0.095</td>
+<td>0.890 / 0.780 / 0.810</td>
+<td><code>shape</code> 0.930 / 0.845 / 0.865</td>
+<td>0.885 / 0.650 / 0.425</td>
+<td>0.055 / 0.095 / 0.080</td>
+</tr>
+<tr>
+<td><code>n200</code>, bend e = 0.1</td>
+<td>0.860 / 0.305 / 0.075</td>
+<td>0.865 / 0.615 / 0.470</td>
+<td>0.980 / 0.615 / 0.185</td>
+<td>0.865 / 0.685 / 0.760</td>
+<td><code>shape</code> 0.915 / 0.770 / 0.860</td>
+<td>0.420 / 0.195 / 0.145</td>
+<td>0.055 / 0.045 / 0.050</td>
+</tr>
+<tr>
+<td><code>n200_delta0.5</code>, bend e = 0.5</td>
+<td>0.725 / 0.385 / 0.095</td>
+<td>1.000 / 0.945 / 0.340</td>
+<td>0.965 / 0.670 / 0.150</td>
+<td>0.750 / 0.845 / 0.460</td>
+<td><code>shape</code> 0.855 / 0.905 / 0.585</td>
+<td>0.390 / 0.155 / 0.080</td>
+<td>0.085 / 0.060 / 0.040</td>
+</tr>
+<tr>
+<td><code>n80</code>, rotation e = 0.1</td>
+<td>0.820 / 0.040 / 0.095</td>
+<td>0.885 / 0.815 / 0.340</td>
+<td>0.990 / 0.555 / 0.110</td>
+<td>0.885 / 0.835 / 0.775</td>
+<td><code>angle</code> 0.955 / 0.900 / 0.840</td>
+<td>0.970 / 0.835 / 0.635</td>
+<td>0.055 / 0.100 / 0.075</td>
+</tr>
+<tr>
+<td><code>n200_delta0.5</code>, rotation e = 0.1</td>
+<td>0.090 / 0.035 / 0.060</td>
+<td>0.990 / 0.820 / 0.180</td>
+<td>0.130 / 0.060 / 0.060</td>
+<td>0.270 / 0.515 / 0.115</td>
+<td><code>angle</code> 0.265 / 0.575 / 0.150</td>
+<td>0.095 / 0.055 / 0.035</td>
+<td>0.070 / 0.055 / 0.040</td>
+</tr>
+<tr>
+<td><code>n200_delta0.5</code>, rotation e = 0.25</td>
+<td>0.410 / 0.450 / 0.225</td>
+<td>1.000 / 0.995 / 0.780</td>
+<td>0.190 / 0.475 / 0.280</td>
+<td>0.500 / 0.415 / 0.100</td>
+<td><code>angle</code> 0.490 / 0.460 / 0.165</td>
+<td>0.995 / 0.895 / 0.695</td>
+<td>0.125 / 0.100 / 0.045</td>
+</tr>
+<tr>
+<td><code>n80</code>, out-of-span rotation</td>
+<td>0.255 / 0.040 / 0.040</td>
+<td>0.300 / 0.155 / 0.080</td>
+<td>0.785 / 0.175 / 0.085</td>
+<td>0.310 / 0.560 / 0.760</td>
+<td><code>angle</code> 0.040 / 0.130 / 0.150</td>
+<td>1.000 / 1.000 / 1.000</td>
+<td>0.860 / 0.305 / 0.140</td>
+</tr>
+<tr>
+<td><code>n200</code>, out-of-span rotation</td>
+<td>0.720 / 0.145 / 0.065</td>
+<td>0.725 / 0.350 / 0.260</td>
+<td>1.000 / 0.735 / 0.215</td>
+<td>0.730 / 0.830 / 0.975</td>
+<td><code>angle</code> 0.055 / 0.080 / 0.200</td>
+<td>1.000 / 1.000 / 1.000</td>
+<td>1.000 / 0.935 / 0.435</td>
+</tr>
+<tr>
+<td><code>n200</code>, out-of-span rotation, 20 features</td>
+<td>0.995 / 0.930 / 0.425</td>
+<td>0.995 / 0.990 / 0.930</td>
+<td>1.000 / 1.000 / 0.865</td>
+<td>0.995 / 0.990 / 0.995</td>
+<td><code>angle</code> 0.035 / 0.050 / 0.095</td>
+<td>1.000 / 1.000 / 1.000</td>
+<td>0.995 / 0.370 / 0.125</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>At 658 features the sparse arm is production in most units.</strong> It keeps the full budget in 78–88 % of the <code>core</code>
+  designs' units (§8), and its omnibus is at or above production's on every cell above, within 0.07 on the stretches
+  and bends.</li>
+<li><strong>The predictive arm's in-span rotation at δ = 0.5</strong> is item 28's gain where the CV rank exceeds K − 1: 0.990
+  against production's 0.090 at 658 features, 0.180 at 10,528 (still a lead over <code>fdr</code>'s 0.035).</li>
+<li><strong>The sparse arm reads a rotation outside the span by <code>shape</code> and <code>delta</code>.</strong> On <code>n80</code> its omnibus rises from 0.310 to
+  0.760 with width while its <code>angle</code> reads 0.150; at width 16 <code>shape</code> reads 0.805 and <code>delta</code> 0.345 of the 200 units
+  (<code>candidate_rate_table.csv</code>). The detection is real, the statistic that names it is not the one the plant changes.</li>
+</ul>
+<h2 id="6-against-production-on-the-same-units">6. Against production on the same units</h2>
+<p>Each candidate's omnibus and its cell's target statistic against production's on the same units, at widths 4 and 16:
+<code>candidate_gains</code>, <code>candidate_loses</code> or <code>unresolved</code> by the exact test on discordant pairs at 0.025 / 258 with the 0.10
+margin. Recorded, deciding nothing.</p>
+<table>
+<thead>
+<tr>
+<th>arm</th>
+<th>width 4 omnibus (53 cells): gains / loses / unresolved</th>
+<th>width 4 target</th>
+<th>width 16 omnibus (33)</th>
+<th>width 16 target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>predictive_orthonormal</code></td>
+<td>28 / 0 / 25</td>
+<td>22 / 0 / 31</td>
+<td>20 / 0 / 13</td>
+<td>22 / 2 / 9</td>
+</tr>
+<tr>
+<td><code>weighted</code></td>
+<td>22 / 0 / 31</td>
+<td>15 / 0 / 38</td>
+<td>6 / 0 / 27</td>
+<td>7 / 0 / 26</td>
+</tr>
+<tr>
+<td><code>sparse_block</code></td>
+<td>30 / 0 / 23</td>
+<td>21 / 0 / 32</td>
+<td>23 / 0 / 10</td>
+<td>21 / 2 / 10</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>No candidate loses the omnibus to production anywhere.</strong> The four target-statistic losses at width 16 are <code>angle</code>
+  readings: the 20-feature out-of-span rotation at <code>n80</code> and <code>n200</code> for the predictive arm and at <code>n200</code> for the
+  sparse arm, and the in-span rotation at e = 0.25 at δ = 0.5 for the sparse arm.</li>
+<li><strong>The predictive arm gains on 20 of 33 cells over production</strong> at width 16 and leads the per-feature test on 7: it
+  lifts production, which has fallen below the per-feature test, without overtaking it.</li>
+</ul>
+<h2 id="7-against-width-1">7. Against width 1</h2>
+<p>Each arm's omnibus and target statistic at widths 4 and 16 against its own units at 658 features: <code>width_costs</code>,
+<code>width_gains</code> or <code>unresolved</code> at 0.025 / 258 with the 0.10 margin. Production's row is the feature-count validation's,
+at 0.025 / 86.</p>
+<table>
+<thead>
+<tr>
+<th>arm</th>
+<th>width 4 omnibus (53 cells): costs / gains / unresolved</th>
+<th>width 4 target</th>
+<th>width 16 omnibus (33)</th>
+<th>width 16 target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>production</td>
+<td>26 / 0 / 27</td>
+<td>19 / 1 / 33</td>
+<td>25 / 0 / 8</td>
+<td>23 / 2 / 8</td>
+</tr>
+<tr>
+<td><code>predictive_orthonormal</code></td>
+<td>16 / 0 / 37</td>
+<td>14 / 0 / 39</td>
+<td>22 / 0 / 11</td>
+<td>16 / 0 / 17</td>
+</tr>
+<tr>
+<td><code>weighted</code></td>
+<td>19 / 1 / 33</td>
+<td>15 / 2 / 36</td>
+<td>25 / 0 / 8</td>
+<td>20 / 2 / 11</td>
+</tr>
+<tr>
+<td><code>sparse_block</code></td>
+<td>5 / 3 / 45</td>
+<td>2 / 1 / 50</td>
+<td>8 / 2 / 23</td>
+<td>7 / 2 / 24</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The sparse arm's width cost sits at δ = 0.5.</strong> Six of its eight omnibus costs at width 16 are <code>n200_delta0.5</code>'s
+  (stretch e = 0.1, rotations at e = 0.1, 0.25 and 0.5, bends at e = 0.25 and 0.5), the design where its keep fraction
+  sits at the ladder's floor (§8). The other two are <code>n80</code>'s stretch at e = 0.1 (0.790 → 0.590) and <code>n200</code>'s at
+  e = 0.05 (0.835 → 0.640).</li>
+<li><strong>Its gains at width 16 are the out-of-span rotation</strong> at <code>n80</code> (0.310 → 0.760) and <code>n200</code> (0.730 → 0.975), on the
+  omnibus and on <code>angle</code> (§5).</li>
+<li><strong><code>weighted</code> costs as production does</strong> (25 of 33 at width 16), and the predictive arm nearly so (22).</li>
+</ul>
+<h2 id="8-the-fit-by-design-width-and-arm">8. The fit by design, width and arm</h2>
+<p>From <code>recorded.fit</code> in the decision (the anchor's rank, held-out stage AUROC and share of the pooled stage program
+inside the fitted span; the sparse arm's keep fractions over all cells of the design). The predictive arm measures
+production's fit, so its rank and capture are production's.</p>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th>width</th>
+<th>features per sample</th>
+<th>production: rank (q10–q90), capture</th>
+<th><code>weighted</code></th>
+<th><code>sparse_block</code></th>
+<th>sparse modal keep fraction (share of units)</th>
+<th>at the floor 0.05</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n80</code></td>
+<td>1</td>
+<td>8.2</td>
+<td>2 (2–2), 0.934</td>
+<td>2 (2–2), 0.940</td>
+<td>2 (2–2), 0.934</td>
+<td>1.0 (0.83)</td>
+<td>0.008</td>
+</tr>
+<tr>
+<td></td>
+<td>4</td>
+<td>32.9</td>
+<td>3 (3–4), 0.767</td>
+<td>2 (2–2), 0.752</td>
+<td>2 (2–2), 0.886</td>
+<td>0.5 (0.68)</td>
+<td>0.019</td>
+</tr>
+<tr>
+<td></td>
+<td>16</td>
+<td>131.6</td>
+<td>6 (5–7), 0.433</td>
+<td>4 (4–5), 0.440</td>
+<td>2 (2–2), 0.844</td>
+<td>0.2 (0.55)</td>
+<td>0.181</td>
+</tr>
+<tr>
+<td><code>n200</code></td>
+<td>1</td>
+<td>3.3</td>
+<td>2 (2–2), 0.973</td>
+<td>2 (2–2), 0.976</td>
+<td>2 (2–2), 0.973</td>
+<td>1.0 (0.88)</td>
+<td>0.011</td>
+</tr>
+<tr>
+<td></td>
+<td>4</td>
+<td>13.2</td>
+<td>3 (2–3), 0.889</td>
+<td>2 (2–2), 0.883</td>
+<td>2 (2–2), 0.951</td>
+<td>0.5 (0.73)</td>
+<td>0.013</td>
+</tr>
+<tr>
+<td></td>
+<td>16</td>
+<td>52.6</td>
+<td>5 (4–6), 0.675</td>
+<td>3 (3–4), 0.668</td>
+<td>2 (2–2), 0.938</td>
+<td>0.2 (0.76)</td>
+<td>0.037</td>
+</tr>
+<tr>
+<td><code>n500</code></td>
+<td>1</td>
+<td>1.3</td>
+<td>2 (2–2), 0.989</td>
+<td>2 (2–2), 0.990</td>
+<td>2 (2–2), 0.989</td>
+<td>1.0 (0.87)</td>
+<td>0.023</td>
+</tr>
+<tr>
+<td></td>
+<td>4</td>
+<td>5.3</td>
+<td>2 (2–3), 0.945</td>
+<td>2 (2–2), 0.950</td>
+<td>2 (2–2), 0.946</td>
+<td>1.0 (0.71)</td>
+<td>0.008</td>
+</tr>
+<tr>
+<td></td>
+<td>16</td>
+<td>21.1</td>
+<td>4 (3–4), 0.839</td>
+<td>2 (2–3), 0.820</td>
+<td>2 (2–2), 0.928</td>
+<td>0.2 (0.50)</td>
+<td>0.019</td>
+</tr>
+<tr>
+<td><code>n200_delta0.5</code></td>
+<td>1</td>
+<td>3.3</td>
+<td>3 (3–3), 0.905</td>
+<td>3 (2–3), 0.910</td>
+<td>3 (2–3), 0.902</td>
+<td>1.0 (0.78)</td>
+<td>0.011</td>
+</tr>
+<tr>
+<td></td>
+<td>4</td>
+<td>13.2</td>
+<td>7 (5–9), 0.712</td>
+<td>5 (4–8), 0.719</td>
+<td>2 (2–3), 0.874</td>
+<td>0.2 (0.49)</td>
+<td>0.102</td>
+</tr>
+<tr>
+<td></td>
+<td>16</td>
+<td>52.6</td>
+<td>8 (7–8), 0.352</td>
+<td>6 (6–7), 0.365</td>
+<td>3 (3–4), 0.836</td>
+<td><strong>0.05 (0.93)</strong></td>
+<td><strong>0.928</strong></td>
+</tr>
+<tr>
+<td><code>band_n320</code></td>
+<td>1</td>
+<td>2.1</td>
+<td>10 (5–19), 0.288</td>
+<td>10 (5–19), 0.302</td>
+<td>9 (4–19), 0.272</td>
+<td>1.0 (0.65)</td>
+<td>0.017</td>
+</tr>
+<tr>
+<td></td>
+<td>4</td>
+<td>8.2</td>
+<td>3 (2–8), 0.038</td>
+<td>3 (2–6), 0.045</td>
+<td>2 (2–6), 0.036</td>
+<td>1.0 (0.41)</td>
+<td>0.301</td>
+</tr>
+<tr>
+<td></td>
+<td>16</td>
+<td>32.9</td>
+<td>2 (2–6), 0.009</td>
+<td>2 (2–5), 0.013</td>
+<td>2 (2–4), 0.008</td>
+<td>0.05 (0.34)</td>
+<td>0.345</td>
+</tr>
+<tr>
+<td><code>band_n80</code></td>
+<td>1</td>
+<td>8.2</td>
+<td>2 (2–4), 0.034</td>
+<td>2 (2–4), 0.040</td>
+<td>2 (2–3), 0.030</td>
+<td>1.0 (0.64)</td>
+<td>0.137</td>
+</tr>
+<tr>
+<td></td>
+<td>4</td>
+<td>32.9</td>
+<td>2 (2–4), 0.009</td>
+<td>2 (2–4), 0.013</td>
+<td>2 (2–4), 0.008</td>
+<td>1.0 (0.64)</td>
+<td>0.190</td>
+</tr>
+<tr>
+<td></td>
+<td>16</td>
+<td>131.6</td>
+<td>2 (2–4), 0.003</td>
+<td>2 (2–4), 0.003</td>
+<td>2 (2–4), 0.002</td>
+<td>1.0 (0.55)</td>
+<td>0.355</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The sparse fit holds the stage program at the floor rank.</strong> At width 16 its capture is 0.844, 0.938, 0.928 and
+  0.836 at rank 2 or 3, against production's 0.433, 0.675, 0.839 and 0.352 at ranks 4 to 8. Its held-out AUROC is
+  1.000 on the four δ ≥ 0.5 designs at every width; production's falls to 0.988 at <code>n80</code> and 0.934 at δ = 0.5 at width
+  16 (<code>weighted</code> 0.998 and 0.955).</li>
+<li><strong>Its budget shrinks with width</strong>, as the probe found: at <code>n80</code> and <code>n200</code> the modal fraction is the full budget at
+  658 features, a half at 2,632 and a fifth at 10,528. Block scope keeps round(f · p_b) features per block, so at width 16 the median support is 2,105 of 10,528
+  features at <code>n80</code> and <code>n200</code>, 5,264 at <code>n500</code> and 527 at δ = 0.5, against 658 reference features
+  (<code>candidate_cell_table.csv</code>).</li>
+<li><strong>At δ = 0.5 the floor binds.</strong> 93 % of <code>n200_delta0.5</code>'s units at width 16 select 0.05, the smallest fraction on the
+  ladder. Its capture is still 0.836, but that design carries six of its eight width costs (§7).</li>
+<li><strong><code>weighted</code> keeps production's capture at a lower rank</strong>, as the probe found; the lower rank did not keep its map.</li>
+<li><strong>On the band nothing is recovered.</strong> Every fit's AUROC is 0.503–0.542 at widths 4 and 16 and every capture below
+  0.05: with almost no stage signal out of fold, no fit finds the program, and the sparse budget is spread across the
+  ladder.</li>
+</ul>
+<h2 id="9-the-grade">9. The grade</h2>
+<p>The parent's characterization grade on each arm's view, per design and width (the off-target statistics of the in-span
+cells the arm detects in at least 0.80 of units, one <code>judge_rates</code> family each). <code>n500</code> and the band are read on their
+controls only at width 16.</p>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th>production</th>
+<th><code>predictive_orthonormal</code></th>
+<th><code>weighted</code></th>
+<th><code>sparse_block</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n80</code></td>
+<td><code>names_kind</code> / <code>detects_only</code> / <code>no_detected_cell</code></td>
+<td><code>names_kind</code> / <code>detects_only</code> / <code>detects_only</code></td>
+<td><code>names_kind</code> / <code>detects_only</code> / <code>names_kind</code></td>
+<td><code>names_kind</code> / <code>names_kind</code> / <code>names_kind</code></td>
+</tr>
+<tr>
+<td><code>n200</code></td>
+<td><code>names_kind</code> / <code>names_kind</code> / <code>detects_only</code></td>
+<td><code>names_kind</code> / <code>names_kind</code> / <code>detects_only</code></td>
+<td><code>names_kind</code> / <code>names_kind</code> / <code>detects_only</code></td>
+<td><code>names_kind</code> / <code>names_kind</code> / <code>names_kind</code></td>
+</tr>
+<tr>
+<td><code>n500</code></td>
+<td><code>names_kind</code> / <code>names_kind</code> / controls</td>
+<td><code>names_kind</code> / <code>names_kind</code> / controls</td>
+<td><code>names_kind</code> / <code>names_kind</code> / controls</td>
+<td><code>names_kind</code> / <code>names_kind</code> / controls</td>
+</tr>
+<tr>
+<td><code>n200_delta0.5</code></td>
+<td><code>detects_only</code> / <code>detects_only</code> / <code>no_detected_cell</code></td>
+<td><code>detects_only</code> / <code>detects_only</code> / <code>detects_only</code></td>
+<td><code>detects_only</code> / <code>detects_only</code> / <code>names_kind</code></td>
+<td><code>detects_only</code> / <code>names_kind</code> / <code>no_detected_cell</code></td>
+</tr>
+<tr>
+<td><code>band_n320</code></td>
+<td><code>detects_only</code> / <code>no_detected_cell</code> / controls</td>
+<td><code>detects_only</code> / <code>names_kind</code> / controls</td>
+<td><code>detects_only</code> / <code>no_detected_cell</code> / controls</td>
+<td><code>detects_only</code> / <code>detects_only</code> / controls</td>
+</tr>
+</tbody>
+</table>
+<p>The sparse arm names the kind of change on every in-span cell it detects at <code>n80</code> and <code>n200</code> at every width. At δ = 0.5
+and width 16 it detects no in-span cell in 0.80 of units (its largest stretch reads 0.760). The grade covers in-span
+cells only; the out-of-span rotation read by <code>shape</code> (§5) is outside it.</p>
+<h2 id="10-recorded-readings">10. Recorded readings</h2>
+<ul>
+<li><strong>Inconsistent units.</strong> None: the predictive arm's refit equalled the baseline's fit in all 45,800 units.</li>
+<li><strong>First readings at 658 features</strong> (designs the candidate comparison did not read for the arm): <code>sparse_block</code> on
+  <code>n80</code> and <code>n500</code>, and every candidate on <code>band_n80</code>. On their controls every statistic reads 12 to 32 of 500, and the
+  omnibus 15 to 28.</li>
+<li><strong>The iteration cap.</strong> The run does not count sparse fits that reach the estimator's 1,000 iterations. The smoke did
+  (<code>openspec/changes/archive/2026-12-04-candidates-at-feature-count/notes.md</code>): 4 of 89,820 sparse fits, none at width 16.</li>
+<li><strong>Cost.</strong> <code>sparse_block</code> recorded a median 14.5 / 29.5 / 143.5 s per <code>core</code> unit at widths 1 / 4 / 16, against 3.8 /
+  7.3 / 81.3 s for the baseline unit (<code>accounting.json</code>); the cost change of 0.29.0 made the run affordable.</li>
+</ul>
+<h2 id="11-the-probe-against-the-run">11. The probe, against the run</h2>
+<p>The probe (2026-12-02, <code>openspec/changes/archive/2026-12-04-candidates-at-feature-count/notes.md</code>; seeds outside the run, six replicates
+per design, no permutation drawn) saw the fit only. The run reads the same direction:</p>
+<table>
+<thead>
+<tr>
+<th>design at width 16</th>
+<th>sparse capture, probe / run</th>
+<th>production capture, probe / run</th>
+<th>sparse keep fraction, probe / run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n80</code></td>
+<td>0.877 / 0.844</td>
+<td>0.424 / 0.433</td>
+<td>0.2 × 3, 0.1 × 3 / 0.2 in 0.55, 0.1 in 0.27, 0.05 in 0.18</td>
+</tr>
+<tr>
+<td><code>n200</code></td>
+<td>0.937 / 0.938</td>
+<td>0.669 / 0.675</td>
+<td>0.2 × 6 / 0.2 in 0.76</td>
+</tr>
+<tr>
+<td><code>n200_delta0.5</code></td>
+<td>0.838 / 0.836</td>
+<td>0.364 / 0.352</td>
+<td>0.05 × 5, 0.1 / 0.05 in 0.93</td>
+</tr>
+<tr>
+<td><code>n500</code></td>
+<td>0.938 / 0.928</td>
+<td>0.844 / 0.839</td>
+<td>0.5 × 2 / 0.2 in 0.50, 0.5 in 0.45</td>
+</tr>
+</tbody>
+</table>
+<p>The decision was written after the probe, which saw captures, ranks and keep fractions but no rejection. The size rule
+and the labels are the repository's standing ones, and the tiers were cut from its timings.</p>
+<h2 id="12-limits">12. Limits</h2>
+<ul>
+<li><strong>The added features are null copies of the reference</strong>, independent and with no signal. A sparse fit is built for
+  exactly this case; real features carry weak signal and share factors, which a per-block budget may keep or spend.
+  Not simulated: a stage program spread thinly over many features, shared noise between copies, blocks widened
+  unequally, unbalanced groups and four stages at width. No real cohort was read (roadmap open item 2).</li>
+<li><strong>Each candidate keeps its recorded limits.</strong><ul>
+<li><code>sparse_block</code>: <code>size_excess</code> on the SEA-AD plasmode anchor's <code>delta</code> (0.11 against the ceiling 0.10, where
+  production also reads 0.11; item 17), and off-target <code>shape</code> at a weak stage effect (the band's 0.050 → 0.135;
+  item 28). Its selection is made in sample and no permutation draw refits it; size held here on 500 controls per
+  design and width, which is all this run can say about it.</li>
+<li><code>predictive_orthonormal</code>: specificity failures at the unbalanced and ADNI designs and size failure under
+  stage-unequal noise (item 28), and <code>size_excess</code> on the SEA-AD plasmode (item 18), which within-stage draws
+  restore on <code>delta</code> (item 19).</li>
+<li><code>weighted</code> does not restore and keeps item 28's size failures at a weak stage effect and under stage-unequal
+  noise.</li>
+</ul>
+</li>
+<li><strong>The sparse arm names an out-of-span rotation as a change of shape</strong> (§5). A detection by <code>shape</code> or <code>delta</code> on a
+  real cohort is not evidence that the change lies along the stage program.</li>
+<li><strong>The floor binds at δ = 0.5.</strong> The arm restores there on four cells and loses most of its width cost there. A deeper
+  ladder is not opened by the rule (the arm restores), but it is the change that would read that design better.</li>
+<li><strong>The maps are existence readings</strong> at 200 replicates per cell, and width 16 covers three designs with signal. The
+  candidates' level (0.025 / 99) is three times as strict as production's (0.025 / 33), so a candidate's lead is
+  harder to earn than production's was, not easier.</li>
+</ul>
+<h2 id="13-what-follows">13. What follows</h2>
+<p>Under the predeclared consequence of <code>candidate_restores</code>:</p>
+<ul>
+<li>The documentation names the restoring arms, <code>sparse_block</code> (11 cells at 10,528 features: 6 stretches, 5 bends) and
+  <code>predictive_orthonormal</code> (7: 3 stretches, 3 bends, 1 in-span rotation), beside production's 12 at 658 features and
+  none at 10,528, with their size readings and the limits above
+  (<a href="../../measurement-visibility/#many-null-features">measurement visibility</a>).</li>
+<li>Both arms stay opt-in. No default moves: <code>motco analyze</code> and the harness run what they ran.</li>
+<li>The roadmap opens a rule that would recommend <code>sparse_block</code> from a cohort's features per sample, with real-noise size
+  at that design as its condition, since the arm's one real-noise reading (SEA-AD, item 17) failed size.</li>
+<li>Under any verdict: the captures, ranks and keep fractions by features per sample (§8) go to the "Many null features"
+  section of the measurement-visibility page, roadmap open item 19 moves to Done, and open item 1's "what a default
+  would now need" gains what the candidates read at width.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
