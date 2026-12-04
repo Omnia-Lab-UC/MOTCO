@@ -28,8 +28,16 @@ Defines the user-facing onboarding path: an end-to-end example notebook and a RE
 - **THEN** each produces a DataFrame with shape (n_samples, n_components) used as input to `estimate_difference`
 
 ### Requirement: README quick-start section
-`README.md` SHALL include a "Quick start" section near the top that shows the complete 4-command CLI pipeline using the pre-generated toy data. The section SHALL note that `motco simulate` requires R + InterSIM and provide the install instruction for InterSIM.
+`README.md` SHALL present `motco analyze` as the supported pipeline before any other command. It SHALL include a "Quick start" section with the four building-block commands on the pre-generated toy data, labelled as building blocks and not as the `motco analyze` measurement. It SHALL NOT claim a runtime R dependency, and SHALL give the InterSIM install instruction for regenerating the cached reference.
 
 #### Scenario: Quick start commands are copy-pasteable
-- **WHEN** a user follows the quick start commands in sequence
-- **THEN** all four commands (`motco simulate` or note about pre-generated data, `motco plsr`, `motco snf`, `motco de`) run without error using files in `examples/data/toy/`
+- **WHEN** a user follows the quick start commands in sequence from a clone
+- **THEN** all four commands (`motco plsr`, `motco snf`, `motco de`, `motco simulate`) run without error using files in `examples/data/toy/`
+
+#### Scenario: The supported pipeline is named first
+- **WHEN** a reader opens `README.md`
+- **THEN** the `motco analyze` example precedes the "Quick start" section, and the "Quick start" section states that it is not the `motco analyze` measurement
+
+#### Scenario: No runtime R dependency is claimed
+- **WHEN** the README describes `motco simulate`
+- **THEN** it does not say that R or InterSIM is required to run it
