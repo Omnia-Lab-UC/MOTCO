@@ -340,6 +340,7 @@ Supported integration methods:
 
 | Method | Behavior |
 |--------|----------|
+| `pls` | The production measurement space: one PLS-DA fitted to the stage label on the pooled, standardized, concatenated features, its rank chosen by double cross-validation; the trajectory outcome matrix is its scores |
 | `concat` | Column-binds methylation, expression, and proteomics matrices after deterministic per-feature standardization by default |
 | `snf` | Builds per-omic affinity matrices, fuses them with SNF, and uses spectral embedding as the trajectory outcome matrix |
 
@@ -435,8 +436,8 @@ is `"net_displacement"` (the unit vector from the first to the last stage mean),
 cell id and parameter signature and is recorded in `runtime_metadata["orientation_estimator"]`. Pass
 `orientation_estimator="pc1"` to opt out to the principal-axis estimator: `"pc1"` normalizes to
 `None`, which is left out of every hash payload and record, so a PC1 evaluation is byte-identical to
-the harness before the selection existed. Every committed study config and historical diagnostic pins
-`"pc1"`. Only `angle` depends on the selection. The stats primitives (`estimate_difference`, `RRPP`)
+the harness before the selection existed. The 19 study configs committed before the default changed, and the historical diagnostics, pin
+`"pc1"`; every later config names its estimator explicitly. Only `angle` depends on the selection. The stats primitives (`estimate_difference`, `RRPP`)
 keep `"pc1"` as their default.
 
 **Rank floor.** `min_components` is the smallest rank the stage-supervised double CV may select for
@@ -447,8 +448,8 @@ antiparallel by construction and `angle`'s null is a two-point distribution). Th
 into the cell id and parameter signature and recorded in `runtime_metadata["min_components"]` and in
 the latent metadata's `integration_params.min_components`. Pass `min_components=1` for the unfloored
 rule: `1` normalizes to `None`, which is left out of every hash payload and record, so a floor-1
-evaluation is byte-identical to the harness before the floor existed. Every committed study config
-pins `"min_components": 1` beside `"pc1"`, as do the historical diagnostics. `max_components` is
+evaluation is byte-identical to the harness before the floor existed. Those 19 historical study configs
+pin `"min_components": 1` beside `"pc1"`, as do the historical diagnostics. `max_components` is
 clamped to `[min_components + 1, min(n_features, n_samples)]`; a sample that cannot satisfy the floor
 raises an error naming the floor and the counts. The diagnostic `forced_components` override keeps its
 own range (`[2, max]`) and ignores the floor; `pca` and `pls_within_group` have fixed ranks by

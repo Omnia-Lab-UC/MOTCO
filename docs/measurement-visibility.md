@@ -432,11 +432,15 @@ with a stage-span plant on real noise. Its predeclared decision is **`keep_produ
   follows the selected rank, not a better view of the program.
 
 Both settings stay opt-in. A case study may declare block weighting as a sensitivity
-analysis, with `delta` in the weighted metric. Sparse stage-PLS costs seven to nine
-production fits and has shown no gain that would justify it.
-Both were re-read in simulation alone on 2026-11-25
-([below](#the-candidates-in-simulation-alone)): block weighting qualifies in three design
-families, and sparse stage-PLS still reads `keep_production`.
+analysis, with `delta` in the weighted metric. In this selection sparse stage-PLS cost seven
+to nine production fits and showed no gain that would justify it.
+
+Two later readings in simulation alone refine that. At the generator's 658 features
+([the candidates in simulation alone](#the-candidates-in-simulation-alone)) block weighting
+qualifies in three design families and sparse stage-PLS still reads `keep_production`. At
+16 times the features ([the candidates at many null features](#the-candidates-at-many-null-features))
+sparse stage-PLS leads the per-feature test on 11 of 33 signal cells where production leads
+on none, so there a case study may declare it as a sensitivity analysis too.
 
 ## The measured dimension: fit rank against predictive subspace
 
@@ -500,10 +504,12 @@ and the predictive subspace's 0.94.
 - **The CV rank sits next to a leak.** One more fit component turns the 45° rotation's
   off-target `shape` at δ = 2.0 from 0.03–0.04 into 0.92–0.99.
 
-Production and `motco analyze` therefore measure in the fitted span's scores. The predictive
-values stay opt-in diagnostics and are not tests a case study should report. Only a paper grade
-after a `propose_paper_grade` verdict could adopt another measurement, and that needs the
-real-noise excess understood first.
+Production and `motco analyze` therefore measure in the fitted span's scores, and the predictive
+values stay opt-in. The pilot's own rule was that only a paper grade after a `propose_paper_grade`
+verdict could adopt another measurement, once the real-noise excess was understood. The sections
+below follow that excess, and the decision of 2026-11-25 then re-read the candidates in simulation
+alone, with the real-noise readings kept as limits and not as vetoes
+([the candidates in simulation alone](#the-candidates-in-simulation-alone)). No default moved.
 
 ### The real-noise size excess, diagnosed
 

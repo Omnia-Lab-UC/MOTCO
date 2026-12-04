@@ -4,11 +4,11 @@
 
 ## Start here
 
-To analyse your own data, use [`motco analyze`](api/cli.md#motco-analyze) or `motco.analysis.analyze_trajectories` ([Real-Data Analysis](api/analysis.md)). It runs the measurement the simulation studies validated, in one step: pooled standardization, a stage-supervised PLS-DA latent space with the double-CV rank, `delta` / `angle` / `shape` with the net-displacement orientation estimator, and RRPP p-values.
+To analyse your own data, use [`motco analyze`](api/cli.md#motco-analyze) or `motco.analysis.analyze_trajectories` ([Real-Data Analysis](api/analysis.md)). It runs the production measurement, the one the simulation studies characterize, in one step: pooled standardization, a stage-supervised PLS-DA latent space with the double-CV rank, `delta` / `angle` / `shape` with the net-displacement orientation estimator, and RRPP p-values.
 
 - [Measurement visibility](measurement-visibility.md) — which group differences the stage-supervised PLS measurement can see, and the tests for those it cannot
 - [Background reading](background-reading.md) — the literature on why a feature-space perturbation need not move the latent trajectory, and the lineage of the three statistics
-- [Scientific roadmap](roadmap.md) — what is established, what is not, and what comes next
+- [Scientific roadmap](roadmap.md) — what is established, at which designs, what is not, and what comes next
 - [End-to-end example notebook](https://github.com/Omnia-Lab-UC/MOTCO/blob/main/examples/motco_example.ipynb)
 - [GitHub repository](https://github.com/Omnia-Lab-UC/MOTCO)
 

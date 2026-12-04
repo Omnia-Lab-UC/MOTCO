@@ -499,7 +499,8 @@ class TrajectoryAnalysisParams:
     are comparable with an unweighted analysis. Attribution's original-unit
     mapping divides by the weights. An unknown kind is rejected before any
     fitting, and the setting is omitted from :meth:`to_dict` while ``None``.
-    Unvalidated until the production latent-space selection reads it.
+    Opt-in: measured against the unweighted default and not adopted (see the
+    measurement-visibility page).
 
     ``sparsity`` (``None`` or a :class:`SparsitySettings`) fits the latent
     space with sparse stage-PLS-DA: every component loads on the selected
@@ -510,8 +511,8 @@ class TrajectoryAnalysisParams:
     and it composes with latent adjustment and block weighting; with
     ``forced_components`` the ladder must hold one fraction. A malformed
     setting is rejected before any fitting, and the setting is omitted from
-    :meth:`to_dict` while ``None``. Unvalidated until the production
-    latent-space selection reads it.
+    :meth:`to_dict` while ``None``. Opt-in: measured against the dense
+    default and not adopted (see the measurement-visibility page).
 
     ``latent_coordinates`` (``None``, ``"predictive"``,
     ``"predictive_orthonormal"`` or ``"predictive_fitted"``) measures the
