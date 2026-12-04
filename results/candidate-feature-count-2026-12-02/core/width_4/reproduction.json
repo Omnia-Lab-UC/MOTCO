@@ -1,0 +1,21 @@
+{
+ "g1": {
+  "gate": "G1",
+  "paired": {
+   "differing": [],
+   "passed": true,
+   "rows_compared": 156,
+   "unresolved_rows": []
+  },
+  "passed": true,
+  "profile": "core",
+  "rates": {
+   "differing": [],
+   "passed": true,
+   "rows_compared": 936,
+   "unresolved_rows": []
+  },
+  "source": "feature-count validation 2026-12-01 (roadmap item 30)",
+  "width": 4
+ }
+}

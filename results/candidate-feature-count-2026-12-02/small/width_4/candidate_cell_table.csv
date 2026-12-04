@@ -1,0 +1,7 @@
+design,cell,trajectory_mode,effect_size,span_alignment,span_support,kind,arm,completed,failures,inconsistent,rank_q10,rank_median,rank_q90,auroc_median,capture_pooled_stage_median,capture_group_difference_median,keep_fraction_units,keep_1,keep_0.5,keep_0.2,keep_0.1,keep_0.05,keep_floor_share,support_methylation_median,support_expression_median,support_proteomics_median,consistent_share,seconds_median
+band_n80,anchor,none,0,,,control,predictive_orthonormal,500,0,0,2,2,4,0.512546,0.00916807,,0,0,0,0,0,0,,,,,1,2.20753
+band_n80,anchor,none,0,,,control,weighted,500,0,0,2,2,4,0.517392,0.0130048,,0,0,0,0,0,0,,,,,,5.02335
+band_n80,anchor,none,0,,,control,sparse_block,500,0,0,2,2,4,0.515469,0.00829087,,500,319,24,38,25,94,0.188,1468,524,640,,36.7835
+band_n80,translation,translation,1,,,control,predictive_orthonormal,500,0,0,2,2,4,0.513683,0.00919586,,0,0,0,0,0,0,,,,,1,2.15929
+band_n80,translation,translation,1,,,control,weighted,500,0,0,2,2,4,0.516255,0.0132093,,0,0,0,0,0,0,,,,,,4.8969
+band_n80,translation,translation,1,,,control,sparse_block,500,0,0,2,2,4,0.514499,0.00820111,,500,321,25,34,24,96,0.192,1468,524,640,,36.8531

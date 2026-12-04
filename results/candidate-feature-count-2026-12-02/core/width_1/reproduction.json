@@ -1,0 +1,49 @@
+{
+ "g1": {
+  "gate": "G1",
+  "paired": {
+   "differing": [],
+   "passed": true,
+   "rows_compared": 156,
+   "unresolved_rows": []
+  },
+  "passed": true,
+  "profile": "core",
+  "rates": {
+   "differing": [],
+   "passed": true,
+   "rows_compared": 936,
+   "unresolved_rows": []
+  },
+  "source": "feature-count validation 2026-12-01 (roadmap item 30)",
+  "width": 1
+ },
+ "g2": {
+  "arms": {
+   "predictive_orthonormal": {
+    "differing": [],
+    "pending": [],
+    "rows": 156,
+    "rows_compared": 156,
+    "status": "passed"
+   },
+   "sparse_block": {
+    "differing": [],
+    "pending": [],
+    "rows": 78,
+    "rows_compared": 78,
+    "status": "passed"
+   },
+   "weighted": {
+    "differing": [],
+    "pending": [],
+    "rows": 156,
+    "rows_compared": 156,
+    "status": "passed"
+   }
+  },
+  "gate": "G2",
+  "profile": "core",
+  "source": "simulation-only candidate comparison 2026-11-25, committed profile (roadmap item 28)"
+ }
+}

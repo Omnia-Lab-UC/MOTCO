@@ -1,0 +1,25 @@
+design,cell,trajectory_mode,effect_size,span_alignment,span_support,kind,arm,reading,role,rule,status,expected,records,rate,se,count,rejections,failures,inconsistent
+band_n320,anchor,none,0,,,control,predictive_orthonormal,omnibus,omnibus,min p <= alpha / 3,complete,500,500,0.052,0.00992935,500,26,0,0
+band_n320,anchor,none,0,,,control,predictive_orthonormal,delta,control,p < alpha,complete,500,500,0.048,0.00955992,500,24,0,0
+band_n320,anchor,none,0,,,control,predictive_orthonormal,angle,control,p < alpha,complete,500,500,0.048,0.00955992,500,24,0,0
+band_n320,anchor,none,0,,,control,predictive_orthonormal,shape,control,p < alpha,complete,500,500,0.052,0.00992935,500,26,0,0
+band_n320,anchor,none,0,,,control,weighted,omnibus,omnibus,min p <= alpha / 3,complete,500,500,0.056,0.0102824,500,28,0,0
+band_n320,anchor,none,0,,,control,weighted,delta,control,p < alpha,complete,500,500,0.052,0.00992935,500,26,0,0
+band_n320,anchor,none,0,,,control,weighted,angle,control,p < alpha,complete,500,500,0.046,0.00936846,500,23,0,0
+band_n320,anchor,none,0,,,control,weighted,shape,control,p < alpha,complete,500,500,0.062,0.0107848,500,31,0,0
+band_n320,anchor,none,0,,,control,sparse_block,omnibus,omnibus,min p <= alpha / 3,complete,500,500,0.046,0.00936846,500,23,0,0
+band_n320,anchor,none,0,,,control,sparse_block,delta,control,p < alpha,complete,500,500,0.056,0.0102824,500,28,0,0
+band_n320,anchor,none,0,,,control,sparse_block,angle,control,p < alpha,complete,500,500,0.046,0.00936846,500,23,0,0
+band_n320,anchor,none,0,,,control,sparse_block,shape,control,p < alpha,complete,500,500,0.046,0.00936846,500,23,0,0
+band_n320,translation,translation,1,,,control,predictive_orthonormal,omnibus,omnibus,min p <= alpha / 3,complete,500,500,0.054,0.0101078,500,27,0,0
+band_n320,translation,translation,1,,,control,predictive_orthonormal,delta,control,p < alpha,complete,500,500,0.05,0.00974679,500,25,0,0
+band_n320,translation,translation,1,,,control,predictive_orthonormal,angle,control,p < alpha,complete,500,500,0.048,0.00955992,500,24,0,0
+band_n320,translation,translation,1,,,control,predictive_orthonormal,shape,control,p < alpha,complete,500,500,0.068,0.0112584,500,34,0,0
+band_n320,translation,translation,1,,,control,weighted,omnibus,omnibus,min p <= alpha / 3,complete,500,500,0.056,0.0102824,500,28,0,0
+band_n320,translation,translation,1,,,control,weighted,delta,control,p < alpha,complete,500,500,0.052,0.00992935,500,26,0,0
+band_n320,translation,translation,1,,,control,weighted,angle,control,p < alpha,complete,500,500,0.042,0.00897062,500,21,0,0
+band_n320,translation,translation,1,,,control,weighted,shape,control,p < alpha,complete,500,500,0.062,0.0107848,500,31,0,0
+band_n320,translation,translation,1,,,control,sparse_block,omnibus,omnibus,min p <= alpha / 3,complete,500,500,0.044,0.00917213,500,22,0,0
+band_n320,translation,translation,1,,,control,sparse_block,delta,control,p < alpha,complete,500,500,0.044,0.00917213,500,22,0,0
+band_n320,translation,translation,1,,,control,sparse_block,angle,control,p < alpha,complete,500,500,0.044,0.00917213,500,22,0,0
+band_n320,translation,translation,1,,,control,sparse_block,shape,control,p < alpha,complete,500,500,0.044,0.00917213,500,22,0,0
