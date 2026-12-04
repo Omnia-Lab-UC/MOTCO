@@ -215,7 +215,7 @@ or `delta` rejection beside a strong `angle` or `shape` rejection can be the she
 
 Only an `adopt_orthonormal` verdict would have permitted a separate change to adopt
 orthonormal coordinates. This run did not return it
-([roadmap](roadmap.md#next-changes), item 15).
+([roadmap](roadmap.md#done), item 15).
 
 ## Measurement spaces that keep the rotation, and what they cost
 

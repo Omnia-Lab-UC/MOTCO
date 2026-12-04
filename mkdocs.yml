@@ -17,6 +17,7 @@ theme:
 nav:
   - Home: index.md
   - Scientific Roadmap: roadmap.md
+  - Roadmap History: history.md
   - Measurement Visibility: measurement-visibility.md
   - Background Reading: background-reading.md
   - Study Reports:

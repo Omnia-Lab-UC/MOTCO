@@ -236,7 +236,7 @@ whatever the perturbation.
     vertices of a regular simplex: every pairwise distance is nearly the same and is set by
     the noise. For means over a few samples this is a predictable excess in every squared
     length, about tr(Σ) / n per cell. It is the excess the roadmap's bias-corrected
-    trajectory estimates subtract in closed form ([roadmap](roadmap.md#next-changes)).
+    trajectory estimates subtract in closed form ([roadmap](roadmap.md#open-item-3-bias-corrected-trajectory-estimates-in-the-full-feature-space)).
 
 - Xu, Y., Zang, Z., Hu, B., Yuan, Y., Tan, C., Xia, J., & Li, S. Z. (2024). Complex
   hierarchical structures analysis in single-cell data with Poincaré deep manifold
