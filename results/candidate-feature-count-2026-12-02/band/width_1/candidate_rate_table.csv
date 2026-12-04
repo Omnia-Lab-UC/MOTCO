@@ -1,0 +1,133 @@
+design,cell,trajectory_mode,effect_size,span_alignment,span_support,kind,arm,reading,role,rule,status,expected,records,rate,se,count,rejections,failures,inconsistent
+band_n320,anchor,none,0,,,control,predictive_orthonormal,omnibus,omnibus,min p <= alpha / 3,complete,500,500,0.056,0.0102824,500,28,0,0
+band_n320,anchor,none,0,,,control,predictive_orthonormal,delta,control,p < alpha,complete,500,500,0.044,0.00917213,500,22,0,0
+band_n320,anchor,none,0,,,control,predictive_orthonormal,angle,control,p < alpha,complete,500,500,0.056,0.0102824,500,28,0,0
+band_n320,anchor,none,0,,,control,predictive_orthonormal,shape,control,p < alpha,complete,500,500,0.064,0.0109457,500,32,0,0
+band_n320,anchor,none,0,,,control,weighted,omnibus,omnibus,min p <= alpha / 3,complete,500,500,0.026,0.00711674,500,13,0,0
+band_n320,anchor,none,0,,,control,weighted,delta,control,p < alpha,complete,500,500,0.038,0.00855056,500,19,0,0
+band_n320,anchor,none,0,,,control,weighted,angle,control,p < alpha,complete,500,500,0.052,0.00992935,500,26,0,0
+band_n320,anchor,none,0,,,control,weighted,shape,control,p < alpha,complete,500,500,0.046,0.00936846,500,23,0,0
+band_n320,anchor,none,0,,,control,sparse_block,omnibus,omnibus,min p <= alpha / 3,complete,500,500,0.026,0.00711674,500,13,0,0
+band_n320,anchor,none,0,,,control,sparse_block,delta,control,p < alpha,complete,500,500,0.036,0.00833115,500,18,0,0
+band_n320,anchor,none,0,,,control,sparse_block,angle,control,p < alpha,complete,500,500,0.048,0.00955992,500,24,0,0
+band_n320,anchor,none,0,,,control,sparse_block,shape,control,p < alpha,complete,500,500,0.042,0.00897062,500,21,0,0
+band_n320,translation,translation,1,,,control,predictive_orthonormal,omnibus,omnibus,min p <= alpha / 3,complete,500,500,0.048,0.00955992,500,24,0,0
+band_n320,translation,translation,1,,,control,predictive_orthonormal,delta,control,p < alpha,complete,500,500,0.054,0.0101078,500,27,0,0
+band_n320,translation,translation,1,,,control,predictive_orthonormal,angle,control,p < alpha,complete,500,500,0.05,0.00974679,500,25,0,0
+band_n320,translation,translation,1,,,control,predictive_orthonormal,shape,control,p < alpha,complete,500,500,0.056,0.0102824,500,28,0,0
+band_n320,translation,translation,1,,,control,weighted,omnibus,omnibus,min p <= alpha / 3,complete,500,500,0.016,0.00561142,500,8,0,0
+band_n320,translation,translation,1,,,control,weighted,delta,control,p < alpha,complete,500,500,0.03,0.00762889,500,15,0,0
+band_n320,translation,translation,1,,,control,weighted,angle,control,p < alpha,complete,500,500,0.04,0.00876356,500,20,0,0
+band_n320,translation,translation,1,,,control,weighted,shape,control,p < alpha,complete,500,500,0.044,0.00917213,500,22,0,0
+band_n320,translation,translation,1,,,control,sparse_block,omnibus,omnibus,min p <= alpha / 3,complete,500,500,0.02,0.00626099,500,10,0,0
+band_n320,translation,translation,1,,,control,sparse_block,delta,control,p < alpha,complete,500,500,0.038,0.00855056,500,19,0,0
+band_n320,translation,translation,1,,,control,sparse_block,angle,control,p < alpha,complete,500,500,0.034,0.00810481,500,17,0,0
+band_n320,translation,translation,1,,,control,sparse_block,shape,control,p < alpha,complete,500,500,0.04,0.00876356,500,20,0,0
+band_n320,magnitude_e0.5,magnitude,0.5,,,in_span,predictive_orthonormal,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.435,0.0350553,200,87,0,0
+band_n320,magnitude_e0.5,magnitude,0.5,,,in_span,predictive_orthonormal,delta,target,p < alpha,complete,200,200,0.605,0.034567,200,121,0,0
+band_n320,magnitude_e0.5,magnitude,0.5,,,in_span,predictive_orthonormal,angle,off_target,p < alpha,complete,200,200,0.045,0.0146586,200,9,0,0
+band_n320,magnitude_e0.5,magnitude,0.5,,,in_span,predictive_orthonormal,shape,off_target,p < alpha,complete,200,200,0.035,0.0129952,200,7,0,0
+band_n320,magnitude_e0.5,magnitude,0.5,,,in_span,weighted,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.105,0.0216766,200,21,0,0
+band_n320,magnitude_e0.5,magnitude,0.5,,,in_span,weighted,delta,target,p < alpha,complete,200,200,0.185,0.0274568,200,37,0,0
+band_n320,magnitude_e0.5,magnitude,0.5,,,in_span,weighted,angle,off_target,p < alpha,complete,200,200,0.045,0.0146586,200,9,0,0
+band_n320,magnitude_e0.5,magnitude,0.5,,,in_span,weighted,shape,off_target,p < alpha,complete,200,200,0.035,0.0129952,200,7,0,0
+band_n320,magnitude_e0.5,magnitude,0.5,,,in_span,sparse_block,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.1,0.0212132,200,20,0,0
+band_n320,magnitude_e0.5,magnitude,0.5,,,in_span,sparse_block,delta,target,p < alpha,complete,200,200,0.22,0.0292916,200,44,0,0
+band_n320,magnitude_e0.5,magnitude,0.5,,,in_span,sparse_block,angle,off_target,p < alpha,complete,200,200,0.06,0.0167929,200,12,0,0
+band_n320,magnitude_e0.5,magnitude,0.5,,,in_span,sparse_block,shape,off_target,p < alpha,complete,200,200,0.06,0.0167929,200,12,0,0
+band_n320,magnitude_e1,magnitude,1,,,in_span,predictive_orthonormal,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.985,0.00859506,200,197,0,0
+band_n320,magnitude_e1,magnitude,1,,,in_span,predictive_orthonormal,delta,target,p < alpha,complete,200,200,0.995,0.00498748,200,199,0,0
+band_n320,magnitude_e1,magnitude,1,,,in_span,predictive_orthonormal,angle,off_target,p < alpha,complete,200,200,0.065,0.017432,200,13,0,0
+band_n320,magnitude_e1,magnitude,1,,,in_span,predictive_orthonormal,shape,off_target,p < alpha,complete,200,200,0.1,0.0212132,200,20,0,0
+band_n320,magnitude_e1,magnitude,1,,,in_span,weighted,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.59,0.0347779,200,118,0,0
+band_n320,magnitude_e1,magnitude,1,,,in_span,weighted,delta,target,p < alpha,complete,200,200,0.68,0.0329848,200,136,0,0
+band_n320,magnitude_e1,magnitude,1,,,in_span,weighted,angle,off_target,p < alpha,complete,200,200,0.08,0.0191833,200,16,0,0
+band_n320,magnitude_e1,magnitude,1,,,in_span,weighted,shape,off_target,p < alpha,complete,200,200,0.05,0.015411,200,10,0,0
+band_n320,magnitude_e1,magnitude,1,,,in_span,sparse_block,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.565,0.0350553,200,113,0,0
+band_n320,magnitude_e1,magnitude,1,,,in_span,sparse_block,delta,target,p < alpha,complete,200,200,0.715,0.0319198,200,143,0,0
+band_n320,magnitude_e1,magnitude,1,,,in_span,sparse_block,angle,off_target,p < alpha,complete,200,200,0.07,0.0180416,200,14,0,0
+band_n320,magnitude_e1,magnitude,1,,,in_span,sparse_block,shape,off_target,p < alpha,complete,200,200,0.045,0.0146586,200,9,0,0
+band_n320,magnitude_e2,magnitude,2,,,in_span,predictive_orthonormal,omnibus,omnibus,min p <= alpha / 3,complete,200,200,1,0,200,200,0,0
+band_n320,magnitude_e2,magnitude,2,,,in_span,predictive_orthonormal,delta,target,p < alpha,complete,200,200,1,0,200,200,0,0
+band_n320,magnitude_e2,magnitude,2,,,in_span,predictive_orthonormal,angle,off_target,p < alpha,complete,200,200,0.075,0.0186246,200,15,0,0
+band_n320,magnitude_e2,magnitude,2,,,in_span,predictive_orthonormal,shape,off_target,p < alpha,complete,200,200,0.12,0.0229783,200,24,0,0
+band_n320,magnitude_e2,magnitude,2,,,in_span,weighted,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.975,0.0110397,200,195,0,0
+band_n320,magnitude_e2,magnitude,2,,,in_span,weighted,delta,target,p < alpha,complete,200,200,0.995,0.00498748,200,199,0,0
+band_n320,magnitude_e2,magnitude,2,,,in_span,weighted,angle,off_target,p < alpha,complete,200,200,0.28,0.031749,200,56,0,0
+band_n320,magnitude_e2,magnitude,2,,,in_span,weighted,shape,off_target,p < alpha,complete,200,200,0.105,0.0216766,200,21,0,0
+band_n320,magnitude_e2,magnitude,2,,,in_span,sparse_block,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.96,0.0138564,200,192,0,0
+band_n320,magnitude_e2,magnitude,2,,,in_span,sparse_block,delta,target,p < alpha,complete,200,200,0.98,0.00989949,200,196,0,0
+band_n320,magnitude_e2,magnitude,2,,,in_span,sparse_block,angle,off_target,p < alpha,complete,200,200,0.295,0.0322471,200,59,0,0
+band_n320,magnitude_e2,magnitude,2,,,in_span,sparse_block,shape,off_target,p < alpha,complete,200,200,0.135,0.0241635,200,27,0,0
+band_n320,orient_e0.25_phi0,orientation,0.25,0,,in_span,predictive_orthonormal,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.105,0.0216766,200,21,0,0
+band_n320,orient_e0.25_phi0,orientation,0.25,0,,in_span,predictive_orthonormal,delta,off_target,p < alpha,complete,200,200,0.05,0.015411,200,10,0,0
+band_n320,orient_e0.25_phi0,orientation,0.25,0,,in_span,predictive_orthonormal,angle,target,p < alpha,complete,200,200,0.18,0.0271662,200,36,0,0
+band_n320,orient_e0.25_phi0,orientation,0.25,0,,in_span,predictive_orthonormal,shape,off_target,p < alpha,complete,200,200,0.065,0.017432,200,13,0,0
+band_n320,orient_e0.25_phi0,orientation,0.25,0,,in_span,weighted,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.03,0.0120623,200,6,0,0
+band_n320,orient_e0.25_phi0,orientation,0.25,0,,in_span,weighted,delta,off_target,p < alpha,complete,200,200,0.04,0.0138564,200,8,0,0
+band_n320,orient_e0.25_phi0,orientation,0.25,0,,in_span,weighted,angle,target,p < alpha,complete,200,200,0.05,0.015411,200,10,0,0
+band_n320,orient_e0.25_phi0,orientation,0.25,0,,in_span,weighted,shape,off_target,p < alpha,complete,200,200,0.035,0.0129952,200,7,0,0
+band_n320,orient_e0.25_phi0,orientation,0.25,0,,in_span,sparse_block,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.025,0.0110397,200,5,0,0
+band_n320,orient_e0.25_phi0,orientation,0.25,0,,in_span,sparse_block,delta,off_target,p < alpha,complete,200,200,0.025,0.0110397,200,5,0,0
+band_n320,orient_e0.25_phi0,orientation,0.25,0,,in_span,sparse_block,angle,target,p < alpha,complete,200,200,0.06,0.0167929,200,12,0,0
+band_n320,orient_e0.25_phi0,orientation,0.25,0,,in_span,sparse_block,shape,off_target,p < alpha,complete,200,200,0.055,0.0161206,200,11,0,0
+band_n320,orient_e0.5_phi0,orientation,0.5,0,,in_span,predictive_orthonormal,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.225,0.0295275,200,45,0,0
+band_n320,orient_e0.5_phi0,orientation,0.5,0,,in_span,predictive_orthonormal,delta,off_target,p < alpha,complete,200,200,0.04,0.0138564,200,8,0,0
+band_n320,orient_e0.5_phi0,orientation,0.5,0,,in_span,predictive_orthonormal,angle,target,p < alpha,complete,200,200,0.36,0.0339411,200,72,0,0
+band_n320,orient_e0.5_phi0,orientation,0.5,0,,in_span,predictive_orthonormal,shape,off_target,p < alpha,complete,200,200,0.06,0.0167929,200,12,0,0
+band_n320,orient_e0.5_phi0,orientation,0.5,0,,in_span,weighted,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.03,0.0120623,200,6,0,0
+band_n320,orient_e0.5_phi0,orientation,0.5,0,,in_span,weighted,delta,off_target,p < alpha,complete,200,200,0.03,0.0120623,200,6,0,0
+band_n320,orient_e0.5_phi0,orientation,0.5,0,,in_span,weighted,angle,target,p < alpha,complete,200,200,0.06,0.0167929,200,12,0,0
+band_n320,orient_e0.5_phi0,orientation,0.5,0,,in_span,weighted,shape,off_target,p < alpha,complete,200,200,0.055,0.0161206,200,11,0,0
+band_n320,orient_e0.5_phi0,orientation,0.5,0,,in_span,sparse_block,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.04,0.0138564,200,8,0,0
+band_n320,orient_e0.5_phi0,orientation,0.5,0,,in_span,sparse_block,delta,off_target,p < alpha,complete,200,200,0.035,0.0129952,200,7,0,0
+band_n320,orient_e0.5_phi0,orientation,0.5,0,,in_span,sparse_block,angle,target,p < alpha,complete,200,200,0.05,0.015411,200,10,0,0
+band_n320,orient_e0.5_phi0,orientation,0.5,0,,in_span,sparse_block,shape,off_target,p < alpha,complete,200,200,0.075,0.0186246,200,15,0,0
+band_n320,orient_e1_phi0,orientation,1,0,,in_span,predictive_orthonormal,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.205,0.028546,200,41,0,0
+band_n320,orient_e1_phi0,orientation,1,0,,in_span,predictive_orthonormal,delta,off_target,p < alpha,complete,200,200,0.03,0.0120623,200,6,0,0
+band_n320,orient_e1_phi0,orientation,1,0,,in_span,predictive_orthonormal,angle,target,p < alpha,complete,200,200,0.32,0.0329848,200,64,0,0
+band_n320,orient_e1_phi0,orientation,1,0,,in_span,predictive_orthonormal,shape,off_target,p < alpha,complete,200,200,0.05,0.015411,200,10,0,0
+band_n320,orient_e1_phi0,orientation,1,0,,in_span,weighted,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.045,0.0146586,200,9,0,0
+band_n320,orient_e1_phi0,orientation,1,0,,in_span,weighted,delta,off_target,p < alpha,complete,200,200,0.06,0.0167929,200,12,0,0
+band_n320,orient_e1_phi0,orientation,1,0,,in_span,weighted,angle,target,p < alpha,complete,200,200,0.06,0.0167929,200,12,0,0
+band_n320,orient_e1_phi0,orientation,1,0,,in_span,weighted,shape,off_target,p < alpha,complete,200,200,0.145,0.0248973,200,29,0,0
+band_n320,orient_e1_phi0,orientation,1,0,,in_span,sparse_block,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.08,0.0191833,200,16,0,0
+band_n320,orient_e1_phi0,orientation,1,0,,in_span,sparse_block,delta,off_target,p < alpha,complete,200,200,0.045,0.0146586,200,9,0,0
+band_n320,orient_e1_phi0,orientation,1,0,,in_span,sparse_block,angle,target,p < alpha,complete,200,200,0.12,0.0229783,200,24,0,0
+band_n320,orient_e1_phi0,orientation,1,0,,in_span,sparse_block,shape,off_target,p < alpha,complete,200,200,0.11,0.0221246,200,22,0,0
+band_n320,shape_e0.25,shape,0.25,,,in_span,predictive_orthonormal,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.055,0.0161206,200,11,0,0
+band_n320,shape_e0.25,shape,0.25,,,in_span,predictive_orthonormal,delta,off_target,p < alpha,complete,200,200,0.035,0.0129952,200,7,0,0
+band_n320,shape_e0.25,shape,0.25,,,in_span,predictive_orthonormal,angle,off_target,p < alpha,complete,200,200,0.055,0.0161206,200,11,0,0
+band_n320,shape_e0.25,shape,0.25,,,in_span,predictive_orthonormal,shape,target,p < alpha,complete,200,200,0.08,0.0191833,200,16,0,0
+band_n320,shape_e0.25,shape,0.25,,,in_span,weighted,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.01,0.00703562,200,2,0,0
+band_n320,shape_e0.25,shape,0.25,,,in_span,weighted,delta,off_target,p < alpha,complete,200,200,0.025,0.0110397,200,5,0,0
+band_n320,shape_e0.25,shape,0.25,,,in_span,weighted,angle,off_target,p < alpha,complete,200,200,0.045,0.0146586,200,9,0,0
+band_n320,shape_e0.25,shape,0.25,,,in_span,weighted,shape,target,p < alpha,complete,200,200,0.05,0.015411,200,10,0,0
+band_n320,shape_e0.25,shape,0.25,,,in_span,sparse_block,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.015,0.00859506,200,3,0,0
+band_n320,shape_e0.25,shape,0.25,,,in_span,sparse_block,delta,off_target,p < alpha,complete,200,200,0.025,0.0110397,200,5,0,0
+band_n320,shape_e0.25,shape,0.25,,,in_span,sparse_block,angle,off_target,p < alpha,complete,200,200,0.07,0.0180416,200,14,0,0
+band_n320,shape_e0.25,shape,0.25,,,in_span,sparse_block,shape,target,p < alpha,complete,200,200,0.04,0.0138564,200,8,0,0
+band_n320,shape_e0.5,shape,0.5,,,in_span,predictive_orthonormal,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.045,0.0146586,200,9,0,0
+band_n320,shape_e0.5,shape,0.5,,,in_span,predictive_orthonormal,delta,off_target,p < alpha,complete,200,200,0.025,0.0110397,200,5,0,0
+band_n320,shape_e0.5,shape,0.5,,,in_span,predictive_orthonormal,angle,off_target,p < alpha,complete,200,200,0.07,0.0180416,200,14,0,0
+band_n320,shape_e0.5,shape,0.5,,,in_span,predictive_orthonormal,shape,target,p < alpha,complete,200,200,0.09,0.0202361,200,18,0,0
+band_n320,shape_e0.5,shape,0.5,,,in_span,weighted,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.02,0.00989949,200,4,0,0
+band_n320,shape_e0.5,shape,0.5,,,in_span,weighted,delta,off_target,p < alpha,complete,200,200,0.02,0.00989949,200,4,0,0
+band_n320,shape_e0.5,shape,0.5,,,in_span,weighted,angle,off_target,p < alpha,complete,200,200,0.04,0.0138564,200,8,0,0
+band_n320,shape_e0.5,shape,0.5,,,in_span,weighted,shape,target,p < alpha,complete,200,200,0.05,0.015411,200,10,0,0
+band_n320,shape_e0.5,shape,0.5,,,in_span,sparse_block,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.025,0.0110397,200,5,0,0
+band_n320,shape_e0.5,shape,0.5,,,in_span,sparse_block,delta,off_target,p < alpha,complete,200,200,0.025,0.0110397,200,5,0,0
+band_n320,shape_e0.5,shape,0.5,,,in_span,sparse_block,angle,off_target,p < alpha,complete,200,200,0.055,0.0161206,200,11,0,0
+band_n320,shape_e0.5,shape,0.5,,,in_span,sparse_block,shape,target,p < alpha,complete,200,200,0.07,0.0180416,200,14,0,0
+band_n320,shape_e1,shape,1,,,in_span,predictive_orthonormal,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.085,0.0197199,200,17,0,0
+band_n320,shape_e1,shape,1,,,in_span,predictive_orthonormal,delta,off_target,p < alpha,complete,200,200,0.06,0.0167929,200,12,0,0
+band_n320,shape_e1,shape,1,,,in_span,predictive_orthonormal,angle,off_target,p < alpha,complete,200,200,0.065,0.017432,200,13,0,0
+band_n320,shape_e1,shape,1,,,in_span,predictive_orthonormal,shape,target,p < alpha,complete,200,200,0.17,0.0265612,200,34,0,0
+band_n320,shape_e1,shape,1,,,in_span,weighted,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.02,0.00989949,200,4,0,0
+band_n320,shape_e1,shape,1,,,in_span,weighted,delta,off_target,p < alpha,complete,200,200,0.025,0.0110397,200,5,0,0
+band_n320,shape_e1,shape,1,,,in_span,weighted,angle,off_target,p < alpha,complete,200,200,0.05,0.015411,200,10,0,0
+band_n320,shape_e1,shape,1,,,in_span,weighted,shape,target,p < alpha,complete,200,200,0.035,0.0129952,200,7,0,0
+band_n320,shape_e1,shape,1,,,in_span,sparse_block,omnibus,omnibus,min p <= alpha / 3,complete,200,200,0.015,0.00859506,200,3,0,0
+band_n320,shape_e1,shape,1,,,in_span,sparse_block,delta,off_target,p < alpha,complete,200,200,0.025,0.0110397,200,5,0,0
+band_n320,shape_e1,shape,1,,,in_span,sparse_block,angle,off_target,p < alpha,complete,200,200,0.07,0.0180416,200,14,0,0
+band_n320,shape_e1,shape,1,,,in_span,sparse_block,shape,target,p < alpha,complete,200,200,0.085,0.0197199,200,17,0,0

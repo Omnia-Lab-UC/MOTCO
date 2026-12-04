@@ -1,0 +1,593 @@
+{
+ "hash": "eed3a04170bcb23018a995c976009f8fcf6fed22596906b1b0dc951edaa6cc4c",
+ "selections": [
+  {
+   "arms": [
+    "production",
+    "weighted"
+   ],
+   "designs": null
+  },
+  {
+   "arms": [
+    "sparse_block"
+   ],
+   "designs": null
+  }
+ ],
+ "settings": {
+  "alpha": 0.05,
+  "arm_units": {
+   "baseline": "feature_count_check.evaluate_unit on the design's block, unchanged",
+   "predictive_orthonormal": "production refitted at the baseline's rank (group_dispersion_check.forced_rank_params), latent_coordinates 'predictive_orthonormal' by pls_coordinates_from_pls, one evaluation at the unit's RRPP seed; the refit's score statistics and p-values must equal the baseline's production ones",
+   "sparse_block": "candidate_simulation_check.evaluate_unit on the candidate wrapper, unchanged",
+   "weighted": "candidate_simulation_check.evaluate_unit on the candidate wrapper, unchanged"
+  },
+  "arms": [
+   "baseline",
+   "predictive_orthonormal",
+   "weighted",
+   "sparse_block"
+  ],
+  "candidates": {
+   "arm_definitions": {
+    "pls_cv": "production: pls on the unit's blocks, rank by double CV (floor 2), net displacement, scores",
+    "predictive_orthonormal": "the production fit's predictive subspace in the input metric (latent_coordinates='predictive_orthonormal'), built by pls_coordinates_from_pls with no second fit; on adni_design the gain run's forced call at pls_cv's rank",
+    "sparse_block": {
+     "designs": [
+      "band_n320"
+     ],
+     "fit": "its own cross-validated fit over rank x keep fraction",
+     "integration_params": {
+      "sparsity": {
+       "keep_fractions": [
+        1.0,
+        0.5,
+        0.2,
+        0.1,
+        0.05
+       ],
+       "scope": "block"
+      }
+     }
+    },
+    "weighted": {
+     "fit": "its own cross-validated fit; delta in the weighted metric",
+     "integration_params": {
+      "block_weighting": "equal_variance"
+     }
+    }
+   },
+   "driver": "candidate_simulation_check",
+   "groups": [
+    {
+     "kind": "stage_span",
+     "name": "block_0",
+     "settings": {
+      "alpha": 0.05,
+      "arms": [
+       "production",
+       "delta",
+       "angle",
+       "shape",
+       "production_minp",
+       "scan",
+       "fdr",
+       "total",
+       "span",
+       "complement",
+       "concat",
+       "concat_delta",
+       "concat_angle",
+       "concat_shape",
+       "pca_matched",
+       "pca_matched_delta",
+       "pca_matched_angle",
+       "pca_matched_shape"
+      ],
+      "baseline": {
+       "fdr": "scipy.stats.f.sf at the scan's degrees of freedom, scipy.stats.false_discovery_control (method 'bh') over the non-degenerate features",
+       "features": "the production fit's standardized features in the PLS input coordinates",
+       "models": "the trajectory test's full (group x stage) and reduced (group + stage) models",
+       "scan": "motco.stats.interaction.interaction_feature_scan at the unit's RRPP seed, uncorrected",
+       "split": "motco.stats.interaction.interaction_split_test on qr(x_rotations_) at the unit's RRPP seed, uncorrected",
+       "statistic": "per-feature group x stage interaction F (SS_int / df_int) / (RSS / df_res)"
+      },
+      "baseline_arms": [
+       "scan",
+       "fdr",
+       "total"
+      ],
+      "control_cells": [
+       "anchor",
+       "translation"
+      ],
+      "designs": [
+       "band_n320"
+      ],
+      "driver": "univariate_baseline_check",
+      "driver_version": 1,
+      "parent_files": {},
+      "permutations": 999,
+      "population_null_tolerance": 1e-09,
+      "production": "pls with the comparison's CV knobs on all three blocks, rank floor 2, net displacement, span capture, null distributions kept",
+      "profile": "stage_span",
+      "recorded_space_definitions": {
+       "concat": "the unit's production parameters with integration_method 'concat' on the same blocks",
+       "pca_matched": "the unit's production parameters with integration_method 'pca' at the unit's production rank on the same blocks"
+      },
+      "recorded_spaces": [
+       "pca_matched"
+      ],
+      "replicates": {
+       "control": 500,
+       "other": 200
+      },
+      "rules": {
+       "angle": "p < alpha",
+       "complement": "p < alpha",
+       "concat": "min p <= alpha / 3",
+       "concat_angle": "p < alpha",
+       "concat_delta": "p < alpha",
+       "concat_shape": "p < alpha",
+       "delta": "p < alpha",
+       "fdr": "min BH-adjusted p <= alpha",
+       "pca_matched": "min p <= alpha / 3",
+       "pca_matched_angle": "p < alpha",
+       "pca_matched_delta": "p < alpha",
+       "pca_matched_shape": "p < alpha",
+       "production": "min p <= alpha / 3",
+       "production_minp": "p <= alpha",
+       "scan": "p <= alpha",
+       "shape": "p < alpha",
+       "span": "p < alpha",
+       "total": "p < alpha"
+      },
+      "units": {
+       "base_seed": 2043,
+       "cells": [
+        [
+         "anchor",
+         "none",
+         0.0,
+         null,
+         null,
+         "planted"
+        ],
+        [
+         "translation",
+         "translation",
+         1.0,
+         null,
+         null,
+         "planted"
+        ],
+        [
+         "magnitude_e0.5",
+         "magnitude",
+         0.5,
+         null,
+         null,
+         "planted"
+        ],
+        [
+         "magnitude_e1",
+         "magnitude",
+         1.0,
+         null,
+         null,
+         "planted"
+        ],
+        [
+         "magnitude_e2",
+         "magnitude",
+         2.0,
+         null,
+         null,
+         "planted"
+        ],
+        [
+         "orient_e0.25_phi0",
+         "orientation",
+         0.25,
+         0.0,
+         null,
+         "planted"
+        ],
+        [
+         "orient_e0.5_phi0",
+         "orientation",
+         0.5,
+         0.0,
+         null,
+         "planted"
+        ],
+        [
+         "orient_e1_phi0",
+         "orientation",
+         1.0,
+         0.0,
+         null,
+         "planted"
+        ],
+        [
+         "shape_e0.25",
+         "shape",
+         0.25,
+         null,
+         null,
+         "planted"
+        ],
+        [
+         "shape_e0.5",
+         "shape",
+         0.5,
+         null,
+         null,
+         "planted"
+        ],
+        [
+         "shape_e1",
+         "shape",
+         1.0,
+         null,
+         null,
+         "planted"
+        ]
+       ],
+       "designs": {
+        "band_n320": {
+         "generator": {
+          "baseline_continuity": 0.0,
+          "construction": "stage_span",
+          "delta_expr": 0.05,
+          "delta_methyl": 0.05,
+          "delta_protein": 0.05,
+          "group_ratio": 0.5,
+          "magnitude_kind": "joint",
+          "n_samples": 320,
+          "n_stages": 3,
+          "p_dmp": 0.1
+         },
+         "layers": null
+        }
+       },
+       "min_components": 2,
+       "orientation_estimator": "net_displacement",
+       "pls_cv_params": {
+        "cv1_splits": 3,
+        "cv2_splits": 4,
+        "max_components": 20,
+        "n_repeats": 5,
+        "random_state": 1203
+       },
+       "seed_functions": "latent_space_comparison.generator_seed / rrpp_seed"
+      }
+     }
+    }
+   ],
+   "profile": "band",
+   "recorded": null,
+   "sparse_designs": [
+    "band_n320"
+   ]
+  },
+  "driver": "candidate_feature_count_check",
+  "driver_version": 1,
+  "feature_count": {
+   "blocks": [
+    {
+     "alpha": 0.05,
+     "arms": [
+      "production",
+      "delta",
+      "angle",
+      "shape",
+      "production_minp",
+      "scan",
+      "fdr",
+      "total",
+      "span",
+      "complement",
+      "concat",
+      "concat_delta",
+      "concat_angle",
+      "concat_shape",
+      "pca_matched",
+      "pca_matched_delta",
+      "pca_matched_angle",
+      "pca_matched_shape"
+     ],
+     "baseline": {
+      "fdr": "scipy.stats.f.sf at the scan's degrees of freedom, scipy.stats.false_discovery_control (method 'bh') over the non-degenerate features",
+      "features": "the production fit's standardized features in the PLS input coordinates",
+      "models": "the trajectory test's full (group x stage) and reduced (group + stage) models",
+      "scan": "motco.stats.interaction.interaction_feature_scan at the unit's RRPP seed, uncorrected",
+      "split": "motco.stats.interaction.interaction_split_test on qr(x_rotations_) at the unit's RRPP seed, uncorrected",
+      "statistic": "per-feature group x stage interaction F (SS_int / df_int) / (RSS / df_res)"
+     },
+     "baseline_arms": [
+      "scan",
+      "fdr",
+      "total"
+     ],
+     "control_cells": [
+      "anchor",
+      "translation"
+     ],
+     "designs": [
+      "band_n320"
+     ],
+     "driver": "univariate_baseline_check",
+     "driver_version": 1,
+     "parent_files": {},
+     "permutations": 999,
+     "population_null_tolerance": 1e-09,
+     "production": "pls with the comparison's CV knobs on all three blocks, rank floor 2, net displacement, span capture, null distributions kept",
+     "profile": "stage_span",
+     "recorded_space_definitions": {
+      "concat": "the unit's production parameters with integration_method 'concat' on the same blocks",
+      "pca_matched": "the unit's production parameters with integration_method 'pca' at the unit's production rank on the same blocks"
+     },
+     "recorded_spaces": [
+      "pca_matched"
+     ],
+     "replicates": {
+      "control": 500,
+      "other": 200
+     },
+     "rules": {
+      "angle": "p < alpha",
+      "complement": "p < alpha",
+      "concat": "min p <= alpha / 3",
+      "concat_angle": "p < alpha",
+      "concat_delta": "p < alpha",
+      "concat_shape": "p < alpha",
+      "delta": "p < alpha",
+      "fdr": "min BH-adjusted p <= alpha",
+      "pca_matched": "min p <= alpha / 3",
+      "pca_matched_angle": "p < alpha",
+      "pca_matched_delta": "p < alpha",
+      "pca_matched_shape": "p < alpha",
+      "production": "min p <= alpha / 3",
+      "production_minp": "p <= alpha",
+      "scan": "p <= alpha",
+      "shape": "p < alpha",
+      "span": "p < alpha",
+      "total": "p < alpha"
+     },
+     "units": {
+      "base_seed": 2043,
+      "cells": [
+       [
+        "anchor",
+        "none",
+        0.0,
+        null,
+        null,
+        "planted"
+       ],
+       [
+        "translation",
+        "translation",
+        1.0,
+        null,
+        null,
+        "planted"
+       ],
+       [
+        "magnitude_e0.5",
+        "magnitude",
+        0.5,
+        null,
+        null,
+        "planted"
+       ],
+       [
+        "magnitude_e1",
+        "magnitude",
+        1.0,
+        null,
+        null,
+        "planted"
+       ],
+       [
+        "magnitude_e2",
+        "magnitude",
+        2.0,
+        null,
+        null,
+        "planted"
+       ],
+       [
+        "orient_e0.25_phi0",
+        "orientation",
+        0.25,
+        0.0,
+        null,
+        "planted"
+       ],
+       [
+        "orient_e0.5_phi0",
+        "orientation",
+        0.5,
+        0.0,
+        null,
+        "planted"
+       ],
+       [
+        "orient_e1_phi0",
+        "orientation",
+        1.0,
+        0.0,
+        null,
+        "planted"
+       ],
+       [
+        "shape_e0.25",
+        "shape",
+        0.25,
+        null,
+        null,
+        "planted"
+       ],
+       [
+        "shape_e0.5",
+        "shape",
+        0.5,
+        null,
+        null,
+        "planted"
+       ],
+       [
+        "shape_e1",
+        "shape",
+        1.0,
+        null,
+        null,
+        "planted"
+       ]
+      ],
+      "designs": {
+       "band_n320": {
+        "generator": {
+         "baseline_continuity": 0.0,
+         "construction": "stage_span",
+         "delta_expr": 0.05,
+         "delta_methyl": 0.05,
+         "delta_protein": 0.05,
+         "group_ratio": 0.5,
+         "magnitude_kind": "joint",
+         "n_samples": 320,
+         "n_stages": 3,
+         "p_dmp": 0.1
+        },
+        "layers": null
+       }
+      },
+      "min_components": 2,
+      "orientation_estimator": "net_displacement",
+      "pls_cv_params": {
+       "cv1_splits": 3,
+       "cv2_splits": 4,
+       "max_components": 20,
+       "n_repeats": 5,
+       "random_state": 1203
+      },
+      "seed_functions": "latent_space_comparison.generator_seed / rrpp_seed"
+     }
+    }
+   ],
+   "designs": [
+    "band_n320"
+   ],
+   "driver": "feature_count_check",
+   "driver_version": 1,
+   "features": {
+    "reference": 658,
+    "total": 658
+   },
+   "null_feature_copies": null,
+   "parent_files": {
+    "results/stage-effect-scaling-2026-11-24/band/cell_table.csv": "a134579dc4120e3d69063149e4649636d875e6d2fff9211eb3176088caf5179a",
+    "results/stage-effect-scaling-2026-11-24/band/paired_table.csv": "fd1aaf817df8e6ecf29ce3d7f3dde2bb0aed146d81e7ba07d44dca234decd428",
+    "results/stage-effect-scaling-2026-11-24/band/rate_table.csv": "c3903d42051df804e5038cf0e2b2c0636e1646ccd6996dc3434273e3faff6335",
+    "results/stage-effect-scaling-2026-11-24/band/settings.json": "bc9f36b6800b346a489dc7289b85001522b6bd4383d3b8845b83f79b4dd9c904",
+    "results/univariate-baseline-2026-11-23/stage_span/cell_table.csv": "5f0b43598286d334ee6364559226ad753a73f9c99cd44136280a6f5d07697b59",
+    "results/univariate-baseline-2026-11-23/stage_span/paired_table.csv": "6f40ed6dae00b8921111f35d907927537cca81a8b15bd16ad30d0a8727d8d826",
+    "results/univariate-baseline-2026-11-23/stage_span/rate_table.csv": "40ff7a89f3d0bd93cd33bbd8055aba367af25f4eb5b8027058243aacdd36f3c2",
+    "results/univariate-baseline-2026-11-23/stage_span/settings.json": "011360e52bfc5348e34ed8efa4ffe1222cae2501933303d89409076fd9b1c90d"
+   },
+   "parents": {
+    "band": {
+     "dir": "results/stage-effect-scaling-2026-11-24/band",
+     "settings_hash": "e78e7b125cbc4d42dff1e1fd2e861c8d2bd5c8ace6b99d68b7085cce52f6b4ba",
+     "source": "stage-effect scaling 2026-11-24, band profile"
+    },
+    "univariate": {
+     "dir": "results/univariate-baseline-2026-11-23/stage_span",
+     "settings_hash": "fe5a8425d7ac920ca32d077ba6e19578e8f3bd9a641259625527c01d6a86fcc9",
+     "source": "univariate baseline 2026-11-23, stage_span profile"
+    }
+   },
+   "profile": "band",
+   "rule_version": 1,
+   "unit": "univariate_baseline_check.evaluate_unit on each block (the parents' stage_span-shaped settings with null_feature_copies set to width - 1 in every design's generator), pca_matched the one recorded space",
+   "width": 1
+  },
+  "features": {
+   "reference": 658,
+   "total": 658
+  },
+  "parent_files": {
+   "results/candidate-simulation-2026-11-25/committed/rate_table.csv": "8cfac0e86b6be9ae05d81c7cc2e082cfe045ad2ea7637a3c3eeb4e6ccbea1c64",
+   "results/candidate-simulation-2026-11-25/committed/settings.json": "9307a62845dbb960410b2376fed90288ab7da0777f854f69b2ff7513f5e221c2",
+   "results/feature-count-2026-12-01/band/width_1/paired_table.csv": "82173d287d8fb97074c147270eabdd6672904729425f43c2d875b245dad84d83",
+   "results/feature-count-2026-12-01/band/width_1/rate_table.csv": "2c44d71a220e169830ae84dde1b4c3936873734007c1e573e58f135ff01b21a1",
+   "results/feature-count-2026-12-01/band/width_1/settings.json": "0325c194c808ca2bf184793c9c8a15b556e1caf5ad9707e64b6936bedde64326",
+   "results/feature-count-2026-12-01/band/width_16/paired_table.csv": "452ba0de3dd9e31b212e9852e5c9a64b4187a13cd4fff2eb994a6d9d428bd5f3",
+   "results/feature-count-2026-12-01/band/width_16/rate_table.csv": "9d6d73d546fc59f8bfbc05174a20d789291846a4b56378c8a10630a21399c9ec",
+   "results/feature-count-2026-12-01/band/width_16/settings.json": "8129ff76f858ca67c757fa688320ee88ac97fb5ce8337b8cc54904475c66e225",
+   "results/feature-count-2026-12-01/band/width_4/paired_table.csv": "e09adccfac194a3779c12f36f29d24d0b26b7d35e1be2e6e5f27998d1889bf1e",
+   "results/feature-count-2026-12-01/band/width_4/rate_table.csv": "5bc029019f83806c04c6e8595df2aa85e5896abb05fb9be7d9ef08d3bcdd18a1",
+   "results/feature-count-2026-12-01/band/width_4/settings.json": "4e6da123bcc309f60a4178c00950fbedff96c5f01b6d3d7e199d63ad681774b2",
+   "results/feature-count-2026-12-01/core/width_1/paired_table.csv": "6f40ed6dae00b8921111f35d907927537cca81a8b15bd16ad30d0a8727d8d826",
+   "results/feature-count-2026-12-01/core/width_1/rate_table.csv": "40ff7a89f3d0bd93cd33bbd8055aba367af25f4eb5b8027058243aacdd36f3c2",
+   "results/feature-count-2026-12-01/core/width_1/settings.json": "e6b7adcf86e5e6d44693e5bdd31f1dd770a25aa7554d7ca6e18bf74b0771e64f",
+   "results/feature-count-2026-12-01/core/width_16/paired_table.csv": "fc0ffc76ae29f08e7f9e582b5b57becb59a46856a145e7a1cd399e6b02766645",
+   "results/feature-count-2026-12-01/core/width_16/rate_table.csv": "0b1c8b2914eb3e15c688d0c1f1902d8d0023e4c7d9337a527a94be37d16e9f67",
+   "results/feature-count-2026-12-01/core/width_16/settings.json": "779f5d17e4e081a2e137a3e37a55977729bb72dac6db467b6de4584da199e0ad",
+   "results/feature-count-2026-12-01/core/width_4/paired_table.csv": "3ead2978c7526646d03d729d6e7c552d77ab59226b6cb530b8c85aaa627082c3",
+   "results/feature-count-2026-12-01/core/width_4/rate_table.csv": "55afbece1c69205cbd4093577f89ec2b17c50b1dae7eb9ee1d07879b4743bf63",
+   "results/feature-count-2026-12-01/core/width_4/settings.json": "bb5e1abdecd0e9448fc43bbc8abe84c988a2b61087b2ed8f89feaf0fca0631bb",
+   "results/feature-count-2026-12-01/small/width_1/paired_table.csv": "cff0efddc5d1946df667db817e5426fb2416be097f1b01fab599c21e0b3bc192",
+   "results/feature-count-2026-12-01/small/width_1/rate_table.csv": "9a35029bad41ca59add3781b5a8222d7f0f1ee758f5fd2057fe11901f172f8a8",
+   "results/feature-count-2026-12-01/small/width_1/settings.json": "be80dd82625eb7e55fe6975f01717b0ccefc64c6907335f66a3378f27c2e6db8",
+   "results/feature-count-2026-12-01/small/width_16/paired_table.csv": "65a865c3b5d4543da65290247e48770408eb831b6cc079a60f5eb52b2eb21a74",
+   "results/feature-count-2026-12-01/small/width_16/rate_table.csv": "7c97725377819ab3cf195563ad46d5f08bcf23574a73e79bae18123ac6543df9",
+   "results/feature-count-2026-12-01/small/width_16/settings.json": "7011419952f0619b59122faea18cd671866a80ebb01058afdb7c6becddf8dd45",
+   "results/feature-count-2026-12-01/small/width_4/paired_table.csv": "a69297147e0e75941f54714e12fe85c44ee81c4c3d42346f775a302dbd520d36",
+   "results/feature-count-2026-12-01/small/width_4/rate_table.csv": "93cae0ad2f003e7c687f2e72657165edba040fe1fd88ec5cfc7239159ab417ab",
+   "results/feature-count-2026-12-01/small/width_4/settings.json": "d353973f75e595f032640656575e1adbe16def47de76c0ec661c83b139fc8b8b",
+   "results/stage-effect-scaling-2026-11-24/band/cell_table.csv": "a134579dc4120e3d69063149e4649636d875e6d2fff9211eb3176088caf5179a",
+   "results/stage-effect-scaling-2026-11-24/band/paired_table.csv": "fd1aaf817df8e6ecf29ce3d7f3dde2bb0aed146d81e7ba07d44dca234decd428",
+   "results/stage-effect-scaling-2026-11-24/band/rate_table.csv": "c3903d42051df804e5038cf0e2b2c0636e1646ccd6996dc3434273e3faff6335",
+   "results/stage-effect-scaling-2026-11-24/band/settings.json": "bc9f36b6800b346a489dc7289b85001522b6bd4383d3b8845b83f79b4dd9c904",
+   "results/univariate-baseline-2026-11-23/stage_span/cell_table.csv": "5f0b43598286d334ee6364559226ad753a73f9c99cd44136280a6f5d07697b59",
+   "results/univariate-baseline-2026-11-23/stage_span/paired_table.csv": "6f40ed6dae00b8921111f35d907927537cca81a8b15bd16ad30d0a8727d8d826",
+   "results/univariate-baseline-2026-11-23/stage_span/rate_table.csv": "40ff7a89f3d0bd93cd33bbd8055aba367af25f4eb5b8027058243aacdd36f3c2",
+   "results/univariate-baseline-2026-11-23/stage_span/settings.json": "011360e52bfc5348e34ed8efa4ffe1222cae2501933303d89409076fd9b1c90d"
+  },
+  "parents": {
+   "candidate_simulation": {
+    "dir": "results/candidate-simulation-2026-11-25/committed",
+    "source": "simulation-only candidate comparison 2026-11-25, committed profile (roadmap item 28)"
+   },
+   "feature_count": {
+    "dir": "results/feature-count-2026-12-01",
+    "source": "feature-count validation 2026-12-01 (roadmap item 30)"
+   }
+  },
+  "profile": "band",
+  "rule_version": 1,
+  "rules": {
+   "angle": "p < alpha",
+   "delta": "p < alpha",
+   "omnibus": "min p <= alpha / 3",
+   "shape": "p < alpha"
+  },
+  "selections": {
+   "production": [
+    "baseline",
+    "predictive_orthonormal"
+   ],
+   "sparse_block": [
+    "sparse_block"
+   ],
+   "weighted": [
+    "weighted"
+   ]
+  },
+  "width": 1
+ }
+}

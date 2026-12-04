@@ -253,14 +253,20 @@ def plsda_doubleCV(
     components (:func:`_leading_components`). NIPALS extracts components in
     sequence, so the first ``k`` components of a fit at a higher rank are the
     rank-``k`` fit's bit for bit, and each candidate's held-out predictions,
-    AUROC and selection are those of a separate fit exactly. A largest
-    candidate rank an inner training fold cannot fit raises, as it did when
-    that candidate was fitted on its own. With a sparsity design every
-    (rank, keep fraction) candidate keeps its own fit, since its components
-    depend on its support. The inner-loop fits, whose models are scored and
-    discarded, receive their fold's predictors and responses as the float
-    arrays the estimator converts the fold's frames to; the outer-fold scores
-    and the per-repeat refits are fitted as before.
+    AUROC and selection are those of a separate fit exactly. With a sparsity
+    design each inner fold is fitted once per keep fraction of the ladder, at
+    the largest candidate rank, and every candidate rank at that fraction is
+    scored from that fit's leading components. The sparse power iteration of
+    component ``k`` reads only the matrices deflated by components ``1 … k −
+    1``, with the same budget at every component, so the rule is exact there
+    too: each (rank, keep fraction) candidate's predictions, AUROC and
+    selection are those of its own fit, and the candidate order and tie rules
+    are unchanged. A largest candidate rank an inner training fold cannot fit
+    raises, as it did when that candidate was fitted on its own. The
+    inner-loop fits, whose models are scored and discarded, receive their
+    fold's predictors and responses as the float arrays the estimator converts
+    the fold's frames to; the outer-fold scores and the per-repeat refits are
+    fitted as before.
 
     Parameters
     ----------
@@ -281,9 +287,10 @@ def plsda_doubleCV(
         For reproducibility. Default: 1203.
     n_jobs: int
         Number of parallel workers for the inner CV loop, which distributes
-        the candidates of an inner fold. Use -1 for all available CPUs.
-        Without a sparsity design an inner fold is one fit and no pool is
-        started. Default: 1 (serial).
+        the keep fractions of an inner fold (one fit each) under a sparsity
+        design. Use -1 for all available CPUs. Without a sparsity design an
+        inner fold is one fit and no pool is started. The parallel results
+        equal the serial ones. Default: 1 (serial).
     progress: bool
         Whether to display a tqdm progress bar over outer folds. Default: True.
     scale: bool
@@ -408,11 +415,9 @@ def plsda_doubleCV(
     # Candidates are (rank, keep fraction) pairs, rank ascending then fraction
     # fullest first; without sparsity the fraction is None (ordinary PLS).
     fractions: tuple[float | None, ...] = (None,) if design is None else design.keep_fractions
-    candidates: list[tuple[int, float | None]] = [
-        (n_lv, fraction) for n_lv in range(min_components, max_components) for fraction in fractions
-    ]
+    ranks = list(range(min_components, max_components))
+    candidates: list[tuple[int, float | None]] = [(n_lv, fraction) for n_lv in ranks for fraction in fractions]
     n_candidates = len(candidates)
-    ranks = [n_lv for n_lv, _ in candidates]
 
     rep_means: list[float] = []
     rep_stds: list[float] = []
@@ -474,21 +479,12 @@ def plsda_doubleCV(
                 _fold_array(X_val),
                 _fold_array(yd_val),
             )
-            fold_aurocs: list[float]
             if design is None:
-                fold_aurocs = _single_fit_aurocs(ranks, *fold, scale=scale)
-                inner_aurocs[v_idx, :] = fold_aurocs
-                continue
-            args = zip(candidates, *(repeat(part) for part in fold))
-            if n_jobs == 1:
-                fold_aurocs = [auroc(*a) for a in args]
+                inner_aurocs[v_idx, :] = _single_fit_aurocs(ranks, *fold, scale=scale)
             else:
-                n_workers = (
-                    (multiprocessing.cpu_count() or 1) if n_jobs == -1 else max(1, n_jobs)
+                inner_aurocs[v_idx, :] = _sparse_fold_aurocs(
+                    fold, ranks=ranks, sparsity=design, scale=scale, n_jobs=n_jobs
                 )
-                with multiprocessing.Pool(processes=n_workers) as pool:
-                    fold_aurocs = pool.starmap(auroc, args)
-            inner_aurocs[v_idx, :] = fold_aurocs
 
         mean_per_candidate = inner_aurocs.mean(axis=0)
         # np.argmax returns the first occurrence on ties → parsimony (the
@@ -619,14 +615,65 @@ def _single_fit_aurocs(
     Y_test: np.ndarray,
     *,
     scale: bool,
+    sparsity: SparsityDesign | None = None,
+    keep_fraction: float | None = None,
 ) -> list[float]:
     """Held-out AUROC of every candidate rank from one fit at the largest.
 
     Each rank's predictions come from :func:`_leading_components` of the one
-    fit and equal those of a separate fit at that rank exactly.
+    fit and equal those of a separate fit at that rank exactly; with a
+    sparsity design the fit is a ``SparsePLSDA`` at ``keep_fraction``.
     """
-    model = _plsda_estimator(max(ranks), scale=scale).fit(X_train, Y_train)
+    model = _plsda_estimator(max(ranks), scale=scale, sparsity=sparsity, keep_fraction=keep_fraction).fit(
+        X_train, Y_train
+    )
     return [roc_auc_score(Y_test, _leading_components(model, rank).predict(X_test)) for rank in ranks]
+
+
+def _fraction_aurocs(
+    keep_fraction: float,
+    X_train: np.ndarray,
+    Y_train: np.ndarray,
+    X_test: np.ndarray,
+    Y_test: np.ndarray,
+    *,
+    ranks: Sequence[int],
+    scale: bool,
+    sparsity: SparsityDesign | None,
+) -> list[float]:
+    """Held-out AUROC of every candidate rank at one keep fraction; picklable for the parallel inner loop."""
+    return _single_fit_aurocs(
+        ranks, X_train, Y_train, X_test, Y_test, scale=scale, sparsity=sparsity, keep_fraction=keep_fraction
+    )
+
+
+def _sparse_fold_aurocs(
+    fold: tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray],
+    *,
+    ranks: Sequence[int],
+    sparsity: SparsityDesign,
+    scale: bool,
+    n_jobs: int,
+) -> list[float]:
+    """Held-out AUROC of every (rank, keep fraction) candidate of one inner fold, in candidate order.
+
+    The fold ``(X_train, Y_train, X_test, Y_test)`` is fitted once per keep
+    fraction of the ladder at the largest rank (:func:`_fraction_aurocs`),
+    over a pool of workers when ``n_jobs`` is not 1, and the scores are laid
+    out rank-major and fraction-minor (fullest first), the order the tie
+    rules of :func:`plsda_doubleCV` read.
+    """
+    fractions = sparsity.keep_fractions
+    score = partial(_fraction_aurocs, ranks=ranks, scale=scale, sparsity=sparsity)
+    args = zip(fractions, *(repeat(part) for part in fold))
+    per_fraction: list[list[float]]
+    if n_jobs == 1:
+        per_fraction = [score(*a) for a in args]
+    else:
+        n_workers = (multiprocessing.cpu_count() or 1) if n_jobs == -1 else max(1, n_jobs)
+        with multiprocessing.Pool(processes=n_workers) as pool:
+            per_fraction = pool.starmap(score, args)
+    return [per_fraction[f_idx][r_idx] for r_idx in range(len(ranks)) for f_idx in range(len(fractions))]
 
 
 #: Fitted attributes of ``PLSRegression`` holding one column per component.
@@ -653,9 +700,13 @@ def _leading_components(model: PLSRegression, n_components: int) -> PLSRegressio
     expressions ``SparsePLSDA`` also mirrors), so ``predict`` and ``transform``
     give the separate fit's values exactly. A fit whose response residual
     became constant before rank ``k`` holds zero columns there, as the
-    separate fit does. The estimator's fitted centring and scaling vectors are
-    private attributes; ``tests/test_plsda_single_fit.py`` and the identity
-    fixture of ``plsda_doubleCV`` fail if a release changes them.
+    separate fit does. A ``SparsePLSDA`` (whose thresholded power iteration of
+    component ``k`` reads only what components ``1 … k − 1`` deflated, with the
+    same budget at every component) is cut the same way, and its ``keep_`` and
+    ``support_`` are those of the rank-``k`` fit. The estimator's fitted
+    centring and scaling vectors are private attributes;
+    ``tests/test_plsda_single_fit.py`` and the identity fixture of
+    ``plsda_doubleCV`` fail if a release changes them.
     """
     if n_components == model.n_components:
         return model
@@ -680,6 +731,10 @@ def _leading_components(model: PLSRegression, n_components: int) -> PLSRegressio
     leading._n_features_out = leading.x_rotations_.shape[1]
     leading.x_scores_ = leading._x_scores
     leading.y_scores_ = leading._y_scores
+    if hasattr(model, "keep_"):
+        leading.keep_ = np.ascontiguousarray(model.keep_[:n_components])
+    if hasattr(model, "support_"):
+        leading.support_ = leading.x_weights_ != 0.0
     return leading
 
 

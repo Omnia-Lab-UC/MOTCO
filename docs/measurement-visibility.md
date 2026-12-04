@@ -808,7 +808,7 @@ smaller size (0.090 against SEA-AD's 0.134). Production's scores do not carry it
     - `weighted`: `no_gain` (item 17);
     - `sparse_block`: `size_excess` on the SEA-AD anchor at 100 replicates, where production read the same rate
       (item 17).
-- **What is unread.** Size at SEA-AD's 125 features per donor is unread for any arm (roadmap open item 15).
+- **Size at many features per sample** was read afterwards in simulation, for production ([many null features](#many-null-features)) and for the candidates ([below](#the-candidates-at-many-null-features)).
 
 A rule that recommends an arm from a cohort's design would read the CV rank against K − 1 and the residual
 dispersion by stage. It is a separate change.
@@ -1512,7 +1512,8 @@ filtering, and its held-out stage AUROC (`motco analyze` records it).
   per-feature test on rotations.
 - **AUROC near 1 and 33 or more features per sample** (n = 80 at width 4, or n = 200 at width 16):
   production led on no signal cell read there. Read the per-feature test first, or filter
-  label-blind upstream to fewer features per sample.
+  label-blind upstream to fewer features per sample. In simulation the opt-in sparse arm
+  leads there on small stretches and bends ([below](#the-candidates-at-many-null-features)).
 - **AUROC near the case studies' 0.60–0.66:** at 2 features per sample production leads only on
   the largest stretches (the band at width 1); by 8 features per sample the stage signal is
   gone from the fit (AUROC 0.536, capture 0.038), and every plant but the largest stretch reads
@@ -1523,6 +1524,146 @@ filtering, and its held-out stage AUROC (`motco analyze` records it).
 
 **Limits.** The added features are independent null copies of the reference, with its
 covariance and no signal. Noise shared between copies, a weak stage signal spread over many
-features, blocks widened unequally, unbalanced groups and four stages were not read at width,
-nor were the measurement candidates (sparse stage-PLS first). No real cohort was read
-(roadmap open item 2). The map is an existence reading at 200 replicates per cell.
+features, blocks widened unequally, unbalanced groups and four stages were not read at width.
+No real cohort was read (roadmap open item 2). The map is an existence reading at 200
+replicates per cell. The measurement candidates were read at width afterwards (below).
+
+### The candidates at many null features
+
+The [candidate feature-count report](reports/candidate-feature-count-2026-12-02.md)
+(2026-12-02) reads the three measurement candidates on the feature-count validation's units:
+the same datasets, null features and permutations, so each candidate, production and the
+per-feature test are compared within unit. `predictive_orthonormal` measures production's own
+fit on its K − 1 stage-predictive directions; `weighted` (`equal_variance` block weighting)
+and `sparse_block` (block-scope sparse stage-PLS over the keep fractions 1.0 / 0.5 / 0.2 /
+0.1 / 0.05) are their own cross-validated fits. Every arm reproduced its committed counts at
+658 features (the baseline item 30's tables, each candidate item 28's).
+
+**The verdict is `candidate_restores`.** At 10,528 features `sparse_block` leads the
+per-feature test on 11 of 33 signal cells and `predictive_orthonormal` on 7 (both
+`restores_leads`); `weighted` leads on none (`baseline_leads`), as production. A candidate's
+lead is judged at 0.025 / 99, three times as strict as production's 0.025 / 33, since three
+candidates are read on the same cells.
+
+**Size holds for every candidate at every width.** Rejections of 500 on the anchor, widths
+1 / 4 / 16 (the same rule and families as production's above):
+
+| design | features per sample | arm | `delta` | `angle` | `shape` |
+|---|---|---|---|---|---|
+| `n80` (δ = 2.0) | 8.2 / 32.9 / 131.6 | `predictive_orthonormal` | 31 / 26 / 32 | 27 / 28 / 34 | 25 / 30 / 37 |
+| | | `weighted` | 31 / 24 / 1 | 26 / 27 / 37 | 28 / 34 / 0 |
+| | | `sparse_block` | 32 / 27 / 31 | 25 / 29 / 28 | 24 / 30 / 26 |
+| `n200` (δ = 2.0) | 3.3 / 13.2 / 52.6 | `predictive_orthonormal` | 34 / 30 / 25 | 22 / 20 / 28 | 23 / 21 / 23 |
+| | | `weighted` | 35 / 22 / 12 | 23 / 31 / 24 | 25 / 31 / 8 |
+| | | `sparse_block` | 35 / 29 / 24 | 23 / 25 / 19 | 24 / 28 / 31 |
+| `n500` (δ = 2.0) | 1.3 / 5.3 / 21.1 | `predictive_orthonormal` | 22 / 28 / 21 | 21 / 23 / 25 | 21 / 24 / 25 |
+| | | `weighted` | 26 / 24 / 17 | 23 / 24 / 27 | 22 / 26 / 22 |
+| | | `sparse_block` | 22 / 26 / 26 | 21 / 22 / 25 | 20 / 22 / 27 |
+| `n200_delta0.5` | 3.3 / 13.2 / 52.6 | `predictive_orthonormal` | 26 / 33 / 20 | 19 / 24 / 29 | 31 / 21 / 22 |
+| | | `weighted` | 20 / 12 / 1 | 23 / 28 / 26 | 17 / 8 / 0 |
+| | | `sparse_block` | 27 / 26 / 18 | 26 / 19 / 22 | 19 / 22 / 16 |
+| `band_n320` (δ = 0.05) | 2.1 / 8.2 / 32.9 | `predictive_orthonormal` | 22 / 18 / 24 | 28 / 22 / 24 | 32 / 20 / 26 |
+| | | `weighted` | 19 / 22 / 26 | 26 / 18 / 23 | 23 / 22 / 31 |
+| | | `sparse_block` | 18 / 17 / 28 | 24 / 17 / 23 | 21 / 19 / 23 |
+| `band_n80` (δ = 0.05) | 8.2 / 32.9 / 131.6 | `predictive_orthonormal` | 12 / 15 / 29 | 18 / 28 / 24 | 16 / 27 / 28 |
+| | | `weighted` | 16 / 22 / 28 | 21 / 27 / 34 | 20 / 21 / 22 |
+| | | `sparse_block` | 22 / 21 / 26 | 18 / 27 / 35 | 21 / 17 / 22 |
+
+- **Readings above the bound** (34 of 500; each family of 36 allows 3 and none above 41):
+  `predictive_orthonormal` 2 at width 16 (`n80`: anchor `shape` 37, translation `delta` 38);
+  `weighted` 2 at width 1 (`n200`'s `delta`, 35 and 37) and 2 at width 16 (`n80`'s `angle`,
+  37 and 38); `sparse_block` 1 at each width (`n200`'s anchor `delta` 35, `n500`'s translation
+  `angle` 36, `band_n80`'s anchor `angle` 35).
+- **The sparse arm's and the predictive arm's statistics stay near nominal at width**, where
+  production's and `weighted`'s `delta` and `shape` turn conservative (0 to 2 of 500 at `n80`
+  and δ = 0.5 at width 16). The predictive arm at `n80` and width 16 uses two of its three
+  allowed exceedances.
+
+**The map, every arm** (candidate leads / per-feature test leads / unresolved; production's
+row is the feature-count validation's):
+
+| arm | width 1 (53 cells) | width 4 (53) | width 16 (33) | width 16 by family: stretch / in-span rotation / bend / out-of-span rotation |
+|---|---|---|---|---|
+| production | 12 / 8 / 33 | 5 / 17 / 31 | 0 / 18 / 15 | 0/2/7 · 0/7/2 · 0/3/6 · 0/6/0 |
+| `predictive_orthonormal` | 17 / 5 / 31 | 16 / 6 / 31 | 7 / 9 / 17 | 3/1/5 · 1/2/6 · 3/1/5 · 0/5/1 |
+| `weighted` | 13 / 4 / 36 | 9 / 9 / 35 | 0 / 17 / 16 | 0/1/8 · 0/7/2 · 0/3/6 · 0/6/0 |
+| `sparse_block` | 13 / 6 / 34 | 15 / 7 / 31 | 11 / 6 / 16 | 6/0/3 · 0/2/7 · 5/0/4 · 0/4/2 |
+
+- **`sparse_block` at width 16 leads where production led at 658 features.** On the three
+  designs read at width 16 it leads on all nine of production's width-1 cells (`n80`'s
+  stretches at e = 0.05 and 0.1 and bend at 0.1; `n200`'s stretch at 0.05 and bend at 0.1;
+  `n200_delta0.5`'s stretches at 0.1 and 0.25 and bends at 0.25 and 0.5) and on two more
+  (`n80`'s bend at 0.25, `n200`'s stretch at 0.1). A stretch at e = 0.1, n = 80 reads 0.590
+  against production's 0.040 and `fdr`'s 0.095.
+- **`predictive_orthonormal`** leads at width 16 on `n200`'s stretches at 0.05 and 0.1 and bend
+  at 0.1, and on `n200_delta0.5`'s stretch at 0.25, bends at 0.25 and 0.5 and in-span rotation
+  at 0.1 (0.180 against production's 0.060 and `fdr`'s 0.035). It leads on no `n80` cell.
+- **The per-feature test keeps the rotations.** No candidate leads on an out-of-span rotation
+  at any width. The sparse arm detects the `n80` out-of-span rotation more often as the width
+  grows (0.310 → 0.760), but through `shape` (0.805) and `delta` (0.345), not `angle` (0.150).
+
+**Power against production on the same units** (exact paired test on discordant pairs,
+0.025 / 258, margin 0.10; the omnibus, gains / losses / unresolved):
+
+| arm | width 4 (53 cells) | width 16 (33) | against its own units at 658 features, width 4 / width 16 (costs / gains / unresolved) |
+|---|---|---|---|
+| `predictive_orthonormal` | 28 / 0 / 25 | 20 / 0 / 13 | 16 / 0 / 37 · 22 / 0 / 11 |
+| `weighted` | 22 / 0 / 31 | 6 / 0 / 27 | 19 / 1 / 33 · 25 / 0 / 8 |
+| `sparse_block` | 30 / 0 / 23 | 23 / 0 / 10 | 5 / 3 / 45 · 8 / 2 / 23 |
+
+No candidate loses the omnibus to production. Production's own width cost is 26 of 53 and 25
+of 33 (0.025 / 86). The predictive arm inherits most of it (it measures production's fit);
+the sparse arm loses the omnibus on 8 cells at width 16, 6 of them at δ = 0.5.
+
+**The fit.** Rank median and pooled-stage capture at widths 1 / 4 / 16 (the predictive arm's
+are production's), and the sparse fit's modal keep fraction and share of units at the
+ladder's floor (0.05) over all cells of the design:
+
+| design | production rank; capture | `weighted` | `sparse_block` | sparse keep fraction | at the floor |
+|---|---|---|---|---|---|
+| `n80` | 2 / 3 / 6; 0.934 / 0.767 / 0.433 | 2 / 2 / 4; 0.940 / 0.752 / 0.440 | 2 / 2 / 2; 0.934 / 0.886 / 0.844 | 1.0 / 0.5 / 0.2 | 0.008 / 0.019 / 0.181 |
+| `n200` | 2 / 3 / 5; 0.973 / 0.889 / 0.675 | 2 / 2 / 3; 0.976 / 0.883 / 0.668 | 2 / 2 / 2; 0.973 / 0.951 / 0.938 | 1.0 / 0.5 / 0.2 | 0.011 / 0.013 / 0.037 |
+| `n500` | 2 / 2 / 4; 0.989 / 0.945 / 0.839 | 2 / 2 / 2; 0.990 / 0.950 / 0.820 | 2 / 2 / 2; 0.989 / 0.946 / 0.928 | 1.0 / 1.0 / 0.2 | 0.023 / 0.008 / 0.019 |
+| `n200_delta0.5` | 3 / 7 / 8; 0.905 / 0.712 / 0.352 | 3 / 5 / 6; 0.910 / 0.719 / 0.365 | 3 / 2 / 3; 0.902 / 0.874 / 0.836 | 1.0 / 0.2 / 0.05 | 0.011 / 0.102 / 0.928 |
+| `band_n320` | 10 / 3 / 2; 0.288 / 0.038 / 0.009 | 10 / 3 / 2; 0.302 / 0.045 / 0.013 | 9 / 2 / 2; 0.272 / 0.036 / 0.008 | 1.0 / 1.0 / 0.05 | 0.017 / 0.301 / 0.345 |
+| `band_n80` | 2 / 2 / 2; 0.034 / 0.009 / 0.003 | 2 / 2 / 2; 0.040 / 0.013 / 0.003 | 2 / 2 / 2; 0.030 / 0.008 / 0.002 | 1.0 / 1.0 / 1.0 | 0.137 / 0.190 / 0.355 |
+
+- **The sparse fit keeps the stage program** at the floor rank: 0.84–0.94 at width 16 against
+  production's 0.35–0.84. It keeps the full budget at 658 features in most units, so there it
+  reads like production.
+- **`weighted` keeps production's capture at a lower rank**, which does not keep its map.
+- **At δ = 0.5 the ladder's floor binds** at width 16 (93 % of units), which is where the sparse
+  arm's width cost lies.
+- **At the case studies' stage signal no fit recovers the stage program** once null features
+  are added: AUROC 0.503–0.542 and capture below 0.05 for every arm at widths 4 and 16.
+
+**Placing a cohort, by candidate.**
+
+- **AUROC near 1, up to about 8 features per sample:** every candidate leads on at least as
+  many cells as production (13 to 17 at 658 features, against 12), and the sparse fit is
+  mostly the dense one.
+- **AUROC near 1, 33 to 132 features per sample:** `sparse_block` leads on small stretches and
+  bends (4 cells at n = 80 and 132 per sample, 3 at n = 200 and 53, 4 at δ = 0.5 and 53), and
+  `predictive_orthonormal` on 7 cells at 53 per sample and none at 132. The per-feature test
+  still leads on rotations, so a case study that declares the sparse arm reads the per-feature
+  test beside it under a multiplicity policy fixed in advance. `weighted` reads as production.
+- **AUROC near the case studies' 0.60–0.66:** no candidate changes the reading. SEA-AD's 125
+  features per donor at n = 80 sits near `band_n80` at width 16, where every candidate holds
+  size (at most 35 of 500) and keeps at most 0.003 of the stage program.
+
+**How far it carries.** The added features are independent null copies of the reference with
+no signal, the case a sparse fit is built for; no real cohort was read. Every candidate stays
+opt-in with its recorded limits:
+
+- `sparse_block`: `size_excess` on the SEA-AD plasmode anchor's `delta` (0.11 against the
+  ceiling 0.10, where production also read 0.11; item 17), and off-target `shape` at a weak
+  stage effect (the band's doubled stretch, 0.050 → 0.135; item 28). Its selection is made in
+  sample and no permutation draw refits it. It reads an out-of-span rotation as a change of
+  shape (above).
+- `predictive_orthonormal`: specificity failures at the unbalanced design and at ADNI's design,
+  size failure under stage-unequal noise (item 28), and `size_excess` on the SEA-AD plasmode
+  (item 18).
+- `weighted`: size failures at a weak stage effect and under stage-unequal noise (item 28).
+
+A rule that would recommend the sparse arm from a cohort's features per sample, with
+real-noise size at that design as its condition, is roadmap open item 20.

@@ -8,6 +8,12 @@ Every opt-in option listed below leaves all outputs byte-identical while it is u
 
 ## [Unreleased]
 
+## 0.29.0 - 2026-12-02
+
+### Changed
+
+- With a sparsity design, `plsda_doubleCV` fits each inner fold once per keep fraction of the ladder, at the largest candidate rank, and scores every lower rank at that fraction from that fit's leading components. The sparse power iteration of a component reads only what the earlier components deflated, with the same budget at every component, so each (rank, keep fraction) candidate's held-out predictions are its own fit's bit for bit. The table, the selected ranks and fractions and the models are byte-identical, and the inner loop makes one fit per keep fraction instead of one per candidate: on the default ladder and 18 candidate ranks, 5 fits per inner fold where it made 90. With `n_jobs` above 1 the pool distributes the keep fractions. The leading components of a fitted `SparsePLSDA` keep its `keep_` and `support_` at the lower rank.
+
 ## 0.28.0 - 2026-12-01
 
 ### Added
