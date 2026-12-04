@@ -39,7 +39,7 @@ tests. A different question needs a different space.
 
 Every number on this page is a simulation or plasmode reading from the linked report, which
 holds the run's design, its decision rule and its full tables. The numbered items cited here
-are the roadmap's ([history](history.md#done)).
+are the roadmap's ([history](history.md#done)), and the terms and verdict labels are defined in the [glossary](glossary.md).
 
 ## What the measurement sees
 

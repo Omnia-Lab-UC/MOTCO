@@ -3,37 +3,20 @@
 A reproducible, sharded study that characterizes the Type I error and power of the
 MOTCO trajectory test (delta, angle, shape) under semi-synthetic InterSIM datasets.
 
-## Workflow
+This directory holds the committed study configs, and this README says what each is
+for and why the historical ones pin the settings they pin. How the engine works, the
+full configuration reference, local and SLURM runs, failure handling and the output
+inventory are in the study handbook,
+[`src/motco/simulations/study/README.md`](../../src/motco/simulations/study/README.md).
 
-```
-study config (YAML/JSON)
-    │
-    ▼  enumerate_study → SimulationGrid (Type I + power cells)
-    │
-    ▼  shard runner: scripts/run_study_shard.py
-    │     (one cluster array task per shard, writes shard_<i>.jsonl)
-    │
-    ▼  merge: python scripts/motco_study.py merge --out-dir <dir>
-    │     (combines shards into merged.jsonl, dedup by (cell, replicate))
-    │
-    ▼  report: python scripts/motco_study.py report --config <cfg> --out-dir <dir>
-          (per-statistic + combined-rule summaries → specificity matrix,
-           power curves, Type I table; CSV + PNG; acceptance-target report)
-```
-
-## Local smoke run
+## Running a config
 
 ```bash
-# Generate a few shards locally (no cluster):
+# One shard per invocation (one cluster array task); --n-shards 1 runs everything locally
 python scripts/run_study_shard.py \
     --config examples/trajectory_power_study/smoke.json \
     --out-dir /tmp/motco-smoke \
-    --shard-index 0 --n-shards 4 --error-policy record
-python scripts/run_study_shard.py \
-    --config examples/trajectory_power_study/smoke.json \
-    --out-dir /tmp/motco-smoke \
-    --shard-index 1 --n-shards 4 --error-policy record
-# (repeat for shards 2 and 3, or run with --n-shards 1 to do them all locally)
+    --shard-index 0 --n-shards 1 --error-policy record
 
 python scripts/motco_study.py merge --out-dir /tmp/motco-smoke
 python scripts/motco_study.py report \
@@ -41,30 +24,9 @@ python scripts/motco_study.py report \
     --out-dir /tmp/motco-smoke
 ```
 
-Outputs land under `/tmp/motco-smoke/report/`:
-
-- `specificity_matrix.csv` / `.png` — mode × statistic rejection rates
-- `power_curves.csv` / `.png` — per-statistic rejection rate vs effect size
-- `type_i_table.csv` / `type_i.png` — null-cell per-statistic + combined-rule rates
-- `acceptance_report.csv` / `.json` — pre-specified targets evaluated against
-  observed Monte Carlo uncertainty (non-gating)
-
-## SLURM cluster run
-
-```bash
-# Submit an array of size N_SHARDS:
-sbatch \
-    --array=0-63 \
-    --export=ALL,STUDY_CONFIG=$(pwd)/examples/trajectory_power_study/smoke.json,STUDY_OUT=$(pwd)/results,N_SHARDS=64 \
-    scripts/motco_study_array.sbatch
-
-# After completion:
-python scripts/motco_study.py merge  --out-dir results
-python scripts/motco_study.py report --config examples/trajectory_power_study/smoke.json --out-dir results
-```
-
-Failed array tasks can be resubmitted with `--array=7,12,40` — the shard-resume
-guard (parameter signature) skips already-completed replicates.
+The report lands under `<out-dir>/report/`. For a SLURM array
+(`scripts/motco_study_array.sbatch`), the choice of shard count and the resubmission
+of failed tasks, see the handbook's sections 6 and 7.
 
 ## Config quick reference
 

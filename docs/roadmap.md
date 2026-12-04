@@ -9,7 +9,7 @@ Develop MOTCO into a scientifically defensible workflow that can:
 3. treat shape with an explicitly validated interpretation; and
 4. identify stable feature and pathway drivers after a global trajectory difference is detected.
 
-The roadmap prioritizes interpretability and validation before larger simulations or additional integration methods. The evidence for each statement below is in its dated report under [`reports/`](reports/), and the run-by-run record in the [history](history.md); the [measurement visibility](measurement-visibility.md) page explains what the production measurement can and cannot see.
+The roadmap prioritizes interpretability and validation before larger simulations or additional integration methods. The evidence for each statement below is in its dated report under [`reports/`](reports/), the run-by-run record in the [history](history.md), and the verdict labels in code font are defined in the [glossary](glossary.md); the [measurement visibility](measurement-visibility.md) page explains what the production measurement can and cannot see.
 
 ## Current position
 

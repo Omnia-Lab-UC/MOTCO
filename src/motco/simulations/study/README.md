@@ -9,7 +9,10 @@ produces summary tables, figures, and an acceptance-target report.
 
 This README is the operational handbook: enough for anyone
 to run and replicate the study end-to-end, locally or on
-a SLURM cluster.
+a SLURM cluster. It describes the engine, its configuration, its
+outputs and how to run it. What each committed config is for, and why
+the historical ones pin the settings they pin, is in
+[`examples/trajectory_power_study/README.md`](../../../../examples/trajectory_power_study/README.md).
 
 ---
 
@@ -19,8 +22,10 @@ For each cell in the grid × replicate, the runner:
 
 1. Generates aligned methylation, expression, and proteomics matrices
    via the numpy generator and cached InterSIM reference data (no R).
-2. Injects a group trajectory difference as feature-set surgery on the
-   per-stage differential indicators, in one of the modes below.
+2. Injects a group trajectory difference in one of the modes below: by
+   default as feature-set surgery on the per-stage differential
+   indicators, or, opt-in, as a stage-span plant (§4, "Stage-span
+   construction and span capture").
 3. Runs the MOTCO trajectory pipeline (integration → design →
    `estimate_difference` → RRPP).
 4. Records per-statistic p-values (`delta`, `angle`, `shape`) plus a
@@ -62,7 +67,9 @@ src/motco/simulations/study/
 ├── merge.py           Combine shard_*.jsonl → merged.jsonl
 ├── summary.py         Per-statistic + combined-rule summaries
 ├── report.py          Specificity matrix, power curves, Type I table, plots
-└── targets.py         Acceptance-target evaluation
+├── spectrum.py        Latent configuration-spectrum summaries, eigengap strata
+├── targets.py         Acceptance-target evaluation
+└── phase4.py          Phase 4 summaries, localization and the predeclared gate
 ```
 
 Driver scripts live at the repo root under `scripts/`:
@@ -74,6 +81,8 @@ Driver scripts live at the repo root under `scripts/`:
 Example configs live under `examples/trajectory_power_study/`:
 
 - `smoke.json` — tiny end-to-end smoke (~minutes locally, not paper-grade).
+- The other committed configs (pilots, the paper-grade studies and their
+  profiles) are described one by one in that directory's README.
 
 ---
 
