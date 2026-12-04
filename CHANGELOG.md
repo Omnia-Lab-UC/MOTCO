@@ -8,13 +8,19 @@ Every opt-in option listed below leaves all outputs byte-identical while it is u
 
 ## [Unreleased]
 
-## 0.29.0 - 2026-12-02
+### Changed
+
+- The `motco analyze --help` text and the `TrajectoryAnalysisParams` docstring describe `--block-weighting` and `--sparsity` as opt-in settings that were measured against the default and not adopted, where they said "Unvalidated".
+
+## [0.29.0] - 2026-12-02
 
 ### Changed
 
 - With a sparsity design, `plsda_doubleCV` fits each inner fold once per keep fraction of the ladder, at the largest candidate rank, and scores every lower rank at that fraction from that fit's leading components. The sparse power iteration of a component reads only what the earlier components deflated, with the same budget at every component, so each (rank, keep fraction) candidate's held-out predictions are its own fit's bit for bit. The table, the selected ranks and fractions and the models are byte-identical, and the inner loop makes one fit per keep fraction instead of one per candidate: on the default ladder and 18 candidate ranks, 5 fits per inner fold where it made 90. With `n_jobs` above 1 the pool distributes the keep fractions. The leading components of a fitted `SparsePLSDA` keep its `keep_` and `support_` at the lower rank.
 
 ## 0.28.0 - 2026-12-01
+
+*Not published; first released in 0.29.0.*
 
 ### Added
 
@@ -27,6 +33,8 @@ Every opt-in option listed below leaves all outputs byte-identical while it is u
 
 ## 0.27.0 - 2026-11-25
 
+*Not published; first released in 0.29.0.*
+
 ### Added
 
 - `SemiSyntheticTrajectoryParams.stage_dispersion_scale` holds one positive finite multiplier of the noise standard deviation per stage, applied to both groups in every block about unchanged means. It draws no random numbers: the dataset is the one without the setting at the same seed with each cell stretched about its exact mean by its stage's multiplier, methylation in M-values. It composes with `group_dispersion_scale` as a product per cell, with every mode and construction, and zero-effect and Type I cells keep it. Truth gains a `stage_dispersion` block with each stage's multiplier and its square. A sequence is held as a tuple of floats, and all ones normalizes to `None`, the default, which is hash-omitted from cell ids, signatures and dumped study configs. Study configs accept `generator.stage_dispersion_scale` in the baseline and as an axis, and a length other than the stage count fails at load or enumeration.
@@ -34,6 +42,8 @@ Every opt-in option listed below leaves all outputs byte-identical while it is u
 - Under `construction="stage_span"` with a stage dispersion scale, the null and planted pooled SDs take the within-cell variance as `Σ_c n_c·m_c² / Σ_c n_c` times the reference over the realized cells, `m_c` the cell's combined multiplier: `cell_dispersion_within_multiplier` computes it and `dispersion_within_multiplier` picks it, or 0.26.0's group term, from the parameters.
 
 ## 0.26.0 - 2026-11-24
+
+*Not published; first released in 0.29.0.*
 
 ### Added
 
@@ -43,6 +53,8 @@ Every opt-in option listed below leaves all outputs byte-identical while it is u
 
 ## 0.25.0 - 2026-11-16
 
+*Not published; first released in 0.29.0.*
+
 ### Added
 
 - `RRPP(..., strata=)` restricts every permutation draw to exchange the reduced model's residuals among samples of the same stratum. Each draw visits the strata in ascending label order and permutes each one's rows from the one seeded generator, on the serial and the parallel path. One stratum reproduces the unrestricted draws exactly. The reduced fit, the residual correction and the full-model estimation are unchanged. `strata_groups` returns each stratum's rows.
@@ -50,6 +62,8 @@ Every opt-in option listed below leaves all outputs byte-identical while it is u
 - `TrajectoryAnalysisParams.permutation_strata` and `motco analyze --permutation-strata stage` do the same with the covariate-adjusted models and the residual correction. The record gains `measurement.permutation_strata`, with the value and the stage sizes in declared order. The setting is rejected with the split interaction test and with the interaction scan.
 
 ## 0.24.0 - 2026-11-12
+
+*Not published; first released in 0.29.0.*
 
 ### Added
 
@@ -294,7 +308,8 @@ First published release: PLS-DA with double cross-validation, similarity network
 
 *Not published; superseded the same day by 0.1.1.*
 
-[Unreleased]: https://github.com/Omnia-Lab-UC/MOTCO/compare/v0.23.0...HEAD
+[Unreleased]: https://github.com/Omnia-Lab-UC/MOTCO/compare/v0.29.0...HEAD
+[0.29.0]: https://github.com/Omnia-Lab-UC/MOTCO/compare/v0.23.0...v0.29.0
 [0.23.0]: https://github.com/Omnia-Lab-UC/MOTCO/compare/v0.20.0...v0.23.0
 [0.20.0]: https://github.com/Omnia-Lab-UC/MOTCO/compare/v0.18.0...v0.20.0
 [0.18.0]: https://github.com/Omnia-Lab-UC/MOTCO/compare/v0.14.0...v0.18.0

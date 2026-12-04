@@ -381,14 +381,14 @@ options:
                         equal_variance (1/sqrt(features), unit total variance
                         per block) or mfa (unit variance of each block's
                         leading principal component). delta is then in the
-                        weighted metric. Unvalidated. Default: off
-                        (unweighted)
+                        weighted metric. Opt-in: measured against the default,
+                        not adopted. Default: off (unweighted)
   --sparsity {joint,block}
                         Fit sparse stage-PLS-DA: every component loads on a
                         budget of features, over all features (joint) or per
                         block (block); CV selects the rank and the keep
-                        fraction jointly. Unvalidated. Default: off (ordinary
-                        PLS-DA)
+                        fraction jointly. Opt-in: measured against the
+                        default, not adopted. Default: off (ordinary PLS-DA)
   --sparsity-ladder F1,F2,...
                         Keep fractions CV selects over, in (0, 1] (requires
                         --sparsity; default: 1.0,0.5,0.2,0.1,0.05)

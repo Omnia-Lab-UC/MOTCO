@@ -680,11 +680,11 @@ def build_parser() -> argparse.ArgumentParser:
                       help="Multiply every standardized block by one label-blind scalar before the latent space is "
                            "fitted: equal_variance (1/sqrt(features), unit total variance per block) or mfa (unit "
                            "variance of each block's leading principal component). delta is then in the weighted "
-                           "metric. Unvalidated. Default: off (unweighted)")
+                           "metric. Opt-in: measured against the default, not adopted. Default: off (unweighted)")
     p_an.add_argument("--sparsity", type=str, default=None, choices=["joint", "block"],
                       help="Fit sparse stage-PLS-DA: every component loads on a budget of features, over all "
                            "features (joint) or per block (block); CV selects the rank and the keep fraction "
-                           "jointly. Unvalidated. Default: off (ordinary PLS-DA)")
+                           "jointly. Opt-in: measured against the default, not adopted. Default: off (ordinary PLS-DA)")
     p_an.add_argument("--sparsity-ladder", type=str, default=None, metavar="F1,F2,...",
                       help="Keep fractions CV selects over, in (0, 1] (requires --sparsity; default: "
                            "1.0,0.5,0.2,0.1,0.05)")

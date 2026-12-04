@@ -66,9 +66,10 @@ analysis, ignoring the floor; the record then says `component_selection: "forced
 | `sparsity` | only with [sparse stage-PLS](#sparse-stage-pls): the scope, the ladder, the selected keep fraction and, per component, the support size per block |
 | `design` | group and ordered stage levels, cell sizes per group × stage, contrast, analysed sample count |
 | `covariates` | only when covariates are declared: names, kinds, factor levels and reference levels, design columns, the LS-mean reference row, missing policy, dropped samples, coefficients per latent component |
+| `latent_adjustment` | only with a [latent adjustment](#latent-adjustment): the conditioning, the covariates and design columns, the residual degrees of freedom and the per-feature partial R² summary |
 | `blocks` | each block's name, feature count, transform and units |
 | `block_weighting` | only with a [block weighting](#block-weighting): the kind and each block's name, fitted weight and feature count |
-| `measurement` | orientation estimator, selected rank, the [predictive-subspace coordinates](#predictive-subspace-coordinates) and their measured dimension when set, permutations, seed, the [residual correction](#residual-correction) when one was applied, runtime |
+| `measurement` | orientation estimator, selected rank, the [predictive-subspace coordinates](#predictive-subspace-coordinates) and their measured dimension when set, permutations, seed, the [residual correction](#residual-correction) when one was applied, the [permutation strata](#within-stage-permutation) when set, runtime |
 | `span_split` | only with the [split interaction test](#split-interaction-test): per part (`total`, `span`, `complement`) the dimension, interaction and residual sums of squares, degrees of freedom, pseudo-F and, with permutations, the pseudo-F and interaction-SS p-values; the in-span share, the residual correction, permutations, seed and `draws_match_rrpp` |
 | `interaction_scan` | only with the [per-feature interaction scan](#per-feature-interaction-scan): feature and degenerate counts, df, the maximum F with its feature and block and, with permutations, the global p-value, the hits at adjusted p ≤ 0.05 (block, feature, F, adjusted p, by F), per block the hit count and the share of null maxima, and `draws_match_rrpp`; permutations, seed and residual correction. [By block](#by-block) it also gives `combination`, `n_blocks_tested` and per block the maximum F with its feature and the block's own p-value |
 | `params`, `software` | resolved parameters; MOTCO, numpy, scipy, scikit-learn, pandas and Python versions |
@@ -412,7 +413,8 @@ The 2026-10-30 run
 
 With many covariates at small n, use the opt-in
 [residual correction](#residual-correction) `df`, which the corrected-permutation
-check validated at this configuration (roadmap, Next changes item 8). Without it,
+check validated at this configuration
+([report](../reports/corrected-permutation-2026-10-30.md)). Without it,
 read covariate-adjusted p-values against their realized size.
 
 **Validation at the ADNI design.** `scripts/adni_design_check.py` measures size
