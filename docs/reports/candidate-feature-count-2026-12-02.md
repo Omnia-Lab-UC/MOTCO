@@ -308,13 +308,13 @@ cells only; the out-of-span rotation read by `shape` (§5) is outside it.
   `n80` and `n500`, and every candidate on `band_n80`. On their controls every statistic reads 12 to 32 of 500, and the
   omnibus 15 to 28.
 - **The iteration cap.** The run does not count sparse fits that reach the estimator's 1,000 iterations. The smoke did
-  (`notes.md`): 4 of 89,820 sparse fits, none at width 16.
+  (`openspec/changes/archive/2026-12-04-candidates-at-feature-count/notes.md`): 4 of 89,820 sparse fits, none at width 16.
 - **Cost.** `sparse_block` recorded a median 14.5 / 29.5 / 143.5 s per `core` unit at widths 1 / 4 / 16, against 3.8 /
   7.3 / 81.3 s for the baseline unit (`accounting.json`); the cost change of 0.29.0 made the run affordable.
 
 ## 11. The probe, against the run
 
-The probe (2026-12-02, `openspec/changes/candidates-at-feature-count/notes.md`; seeds outside the run, six replicates
+The probe (2026-12-02, `openspec/changes/archive/2026-12-04-candidates-at-feature-count/notes.md`; seeds outside the run, six replicates
 per design, no permutation drawn) saw the fit only. The run reads the same direction:
 
 | design at width 16 | sparse capture, probe / run | production capture, probe / run | sparse keep fraction, probe / run |
