@@ -18,6 +18,7 @@ nav:
   - Home: index.md
   - Scientific Roadmap: roadmap.md
   - Measurement Visibility: measurement-visibility.md
+  - Background Reading: background-reading.md
   - Study Reports:
     - Measurement visibility:
       - Candidates at feature count (2026-12-02): reports/candidate-feature-count-2026-12-02.md
