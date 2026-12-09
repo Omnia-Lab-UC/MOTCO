@@ -3,7 +3,7 @@
 MOTCO's production measurement fits one PLS-DA to the **stage** label on both groups
 pooled, chooses its rank by double cross-validation (floor 2), and measures `delta`,
 `angle` and `shape` on the group × stage means of the latent scores. This page states
-which group differences that measurement can see, why a rotation of the stage program
+which group differences that measurement can see, why a relocation of the stage program
 onto other features can vanish from it, and what a non-rejection therefore means. Each
 claim links to the study that measured it.
 
@@ -17,8 +17,8 @@ tests. A different question needs a different space.
 - **The measurement sees a group difference only through its component inside the fitted
   stage span.** A difference whose direction is orthogonal to that span is invisible, however
   large ([the span principle](#the-span-principle)).
-- **Given a visible difference, the tests are sensitive.** A 45° rotation and a half-step bend
-  inside the span are rejected in 0.96–1.00 of replicates at five designs
+- **Given a visible difference, the tests are sensitive.** A 45° feature reweighting and a half-step
+  single-stage shift inside the span are rejected in 0.96–1.00 of replicates at five designs
   ([paper grade](#sensitivity-given-visibility-at-paper-grade)).
 - **A non-rejection means no detectable difference inside the span**, and nothing wider
   ([what a non-rejection means](#what-a-non-rejection-means)).
@@ -28,7 +28,7 @@ tests. A different question needs a different space.
   [per-feature interaction scan](#testing-feature-by-feature-the-interaction-scan) for
   differences on few features.
 - **A difference outside the span can be measured in the full feature space, without an interval
-  claim.** The bias-corrected estimates read a rotation outside the span as well as one inside it;
+  claim.** The bias-corrected estimates read a feature reweighting onto stage-constant features as well as one within the stage program;
   their `angle` interval misses too often at some designs
   ([measuring in the full feature space](#measuring-in-the-full-feature-space)).
 - **Against the per-feature test the trajectory test is complementary at 658 features**, and
@@ -61,10 +61,10 @@ of the centred pooled stage means. The plasmode diagnostic measured this on the 
 export: the pooled stage displacement keeps 99.94 % of its norm inside the rank-5 span
 ([plasmode report](reports/plasmode-2026-11-02.md), §4).
 
-#### Why an equal-length rotation cancels: the rhombus
+#### Why an equal-length relocation cancels: the rhombus
 
 Take two stages. Group A's step is `a` and group B's step is `b`, of equal length
-`‖a‖ = ‖b‖` but along different features: B's stage program has been rotated onto other
+`‖a‖ = ‖b‖` but along different features: B's stage program has been moved onto other
 features, which is what the `orientation` surgery does when it relocates stage-changing
 CpGs. The pooled step is `(a + b)/2`, the group difference is `b − a`, and
 
@@ -74,7 +74,7 @@ CpGs. The pooled step is `(a + b)/2`, the group difference is `b − a`, and
 
 These are the two diagonals of a rhombus, which are perpendicular. A basis built from the
 pooled step contains `a + b` and is orthogonal to `b − a`: in it, both groups' steps
-project onto the same vector, so the latent `angle` is 0 and the rotation has cancelled.
+project onto the same vector, so the latent `angle` is 0 and the relocation has cancelled.
 
 **Three or more stages need a stronger condition.** With steps `a_s` and `b_s`, the
 difference at one stage must be orthogonal to the pooled step of *every* stage:
@@ -86,9 +86,9 @@ difference at one stage must be orthogonal to the pooled step of *every* stage:
 The cancellation is exact when B's steps keep the lengths and mutual angles of A's (the
 first bracket is 0) and are orthogonal to every one of A's steps (the second is 0): B's
 program has moved onto features A's program does not use, which is what a relocation
-does. A rotation **within** A's own features does not satisfy it and is partly or wholly
-visible. The stage-span rotation, made in the plane of A's own configuration, is the
-wholly visible case: it keeps 0.85–0.97 of its energy in the span (see the [pilot table](#capture-shares-measured-by-the-stage-span-pilot)). The latent-space comparison's alignment axis (`span_alignment`) moves one rotation
+does. A reweighting **within** A's own features does not satisfy it and is partly or wholly
+visible. The stage-span feature reweighting, made in the plane of A's own configuration, is the
+wholly visible case: it keeps 0.85–0.97 of its energy in the span (see the [pilot table](#capture-shares-measured-by-the-stage-span-pilot)). The latent-space comparison's alignment axis (`span_alignment`) moves one feature reweighting
 continuously between these two cases at a fixed intended geometry
 ([Simulations](api/simulations.md#stage-span-construction)).
 
@@ -110,7 +110,7 @@ stage program both groups share:
 - **Scaling the program** (`magnitude`): B's stage steps are a multiple of A's, so the
   difference is parallel to the pooled steps and lies in the span. This is why
   `delta` is the well-powered component in every operating study.
-- **Rotating or bending the program inside its own span**: the stage-span
+- **Reweighting the program's features, or shifting one stage, inside its own span**: the stage-span
   construction ([below](#measuring-visibility-span-capture-and-the-stage-span-construction)) makes exactly these edits, and the measurement recovers them in
   the target statistic.
 - **A constant offset** (`translation`) is invisible to all three statistics by design.
@@ -155,7 +155,7 @@ balanced rank-(K − 1) picture:
 - **Nonlinear units.** Methylation enters as M-values and drives expression through the
   cascade, so relocated sites need not keep their step length.
 
-Through these routes a rotation registers as a **mix** of `delta`, `angle` and `shape`,
+Through these routes a feature relocation registers as a **mix** of `delta`, `angle` and `shape`,
 not as `angle` alone. In the design-guidance pilot, the orientation surgery at e = 1.0
 moved `delta` (0.12–0.92) and `shape` (0.19–1.00) as well as `angle`
 ([design-guidance pilot](reports/design-guidance-pilot-2026-10-28.md), §3.2).
@@ -180,11 +180,11 @@ in score coordinates, but two of the same path length or shape need not stay so.
   coordinates. The paper-grade anchors and translation controls read 0.002–0.062 against
   0.0695 ([stage-span paper grade](reports/stage-span-paper-grade-2026-11-04.md), §5).
 - **Specificity is affected.** A difference that is pure in the standardized feature
-  space can move the other statistics in score coordinates. A bend that keeps B's path
+  space can move the other statistics in score coordinates. A single-stage shift that keeps B's path
   length exactly can still lengthen or shorten it once the span is sheared, and so leak
   into `delta`.
 - **The residual is measured.** The [paper-grade leak decomposition](reports/stage-span-paper-grade-2026-11-04.md#6-the-leak-decomposition)
-  measured the bend at e = 0.5 under the planted scale, where B's population path length
+  measured the single-stage shift at e = 0.5 under the planted scale, where B's population path length
   equals A's exactly. The table gives the median B − A path-length difference as a share
   of A's path, on the same population rows and through the same fitted basis.
 
@@ -196,11 +196,11 @@ in score coordinates, but two of the same path length or shape need not stay so.
 | n = 200, three blocks | −0.00 % | +0.06 % | +0.10 % |
 | n = 200, four stages | −0.00 % | +0.06 % | **−0.59 %** |
 
-  The residual is largest on the unequal SEA-AD table and at four stages. The rotation
+  The residual is largest on the unequal SEA-AD table and at four stages. The feature reweighting
   shows it more strongly: the 45°
-  stage-span rotation on the SEA-AD table reads −3.35 % in scores against +0.66 % in the
+  stage-span feature reweighting on the SEA-AD table reads −3.35 % in scores against +0.66 % in the
   orthonormal span. At paper grade these residuals did not produce a `delta` leak (the
-  bend's `delta` reads 0.016–0.036), but they are the one remaining route that the
+  single-stage shift's `delta` reads 0.016–0.036), but they are the one remaining route that the
   construction cannot remove.
 
 ### Measuring visibility: span capture and the stage-span construction
@@ -216,8 +216,8 @@ Two opt-in tools of the simulation harness (0.15.0) measure visibility directly:
   direction, the plasmode's 2.2 % norm share is an energy share of 0.05 %, equal to its
   random reference 5/10,000. See [Simulations](api/simulations.md#realized-geometry-decomposition).
 - **The stage-span construction** (`construction="stage_span"`) plants group B's
-  difference inside the span of B's own stage configuration: a scaling, a rotation in
-  the configuration's own plane, a bend at fixed size and direction, or an offset along
+  difference inside the span of B's own stage configuration: a stage-effect scaling, a feature reweighting in
+  the configuration's own plane, a single-stage shift at fixed size and direction, or a constant offset along
   the progression. It is circular by design, because it plants where the measurement
   looks. It answers how sensitive the test is to a difference it can see, not how
   visible the surgeries are. See [Simulations](api/simulations.md#stage-span-construction).
@@ -227,7 +227,7 @@ Two opt-in tools of the simulation harness (0.15.0) measure visibility directly:
 A non-rejection of `angle` or `shape` means **no detectable difference inside the
 stage-supervised span**. It answers the space's question (whether the groups traverse
 the shared stage program the same way) and nothing wider. It does not mean the groups
-follow the same direction, or have the same shape, in feature space. A rotation of the stage program onto other features,
+follow the same direction, or have the same shape, in feature space. A relocation of the stage program onto other features,
 or a sparse difference on features outside the program, can be large and leave every
 statistic at its null. The span-capture shares below are the evidence for each
 simulator construction. Report the selected rank beside any `angle` reading, as the
@@ -255,10 +255,10 @@ The pooled stage means keep 0.93–0.97 under every construction.
 - **The surgeries' orientation and shape plants are invisible.** They sit at the
   random-direction share, so their low `angle` and `shape` power measures visibility,
   not the tests.
-- **Given a visible difference, the tests are sensitive.** The stage-span 45° rotation
-  and half-step bend are rejected in 0.95–1.00 of replicates at n = 80 and above. The
+- **Given a visible difference, the tests are sensitive.** The 45° feature reweighting within the stage program
+  and half-step single-stage shift are rejected in 0.95–1.00 of replicates at n = 80 and above. The
   surgeries reach 0.06–0.40 at the same effects.
-- **Through the fitted basis the stage-span rotation reads close to its intended
+- **Through the fitted basis the stage-span feature reweighting reads close to its intended
   value**: 45° reads 43.7–45.3°. The surgery's full relocation reads 4.4–4.8° at the
   balanced columns, against a population 90°.
 - **The only partial exception is the kite route.** On the unequal SEA-AD table the
@@ -273,7 +273,7 @@ basis-defined plant and the population-defined one nearly coincide.
 
 The 2026-11-04 latent-space comparison ([report](reports/latent-space-comparison-2026-11-04.md),
 100 replicates × 199 permutations per cell) measured five spaces on identical data. It
-moved a 45° stage-span rotation from inside the stage span (φ = 0) to orthogonal to it
+moved a 45° stage-span feature reweighting from inside the stage span (φ = 0) to orthogonal to it
 (φ = 90) at a fixed intended geometry (`span_alignment`). The designs had three stages on
 methylation + expression: n = 200 and the SEA-AD table at the generator's stage effect
 (δ = 2.0), and the SEA-AD table at a δ calibrated to SEA-AD's held-out stage AUROC
@@ -290,14 +290,14 @@ methylation + expression: n = 200 and the SEA-AD table at the generator's stage 
 
 - **Every low-dimensional space has the same profile.** Capture falls to the
   random-direction share at φ = 90, and so does `angle` power. Neither a label-free basis
-  nor within-stage residual components recover an out-of-span rotation; only `concat`
+  nor within-stage residual components recover a reweighting onto stage-constant features; only `concat`
   does.
 - **Size holds in every space but one.** The anchor and translation controls read at most
   0.08 (bound 0.0936) in every space except `concat`. Its `angle` is liberal at the
   SEA-AD-like stage signal (0.21 and 0.22).
 - **Extra directions cost in-span power.** `pls_residual_pca` shares `pls_cv`'s
   coordinates and adds two near-empty ones. Magnitude `delta` falls from 0.74 to 0.37
-  (n = 200) and from 0.23 to 0.07 (SEA-AD table), and a 22.5° in-span rotation's
+  (n = 200) and from 0.23 to 0.07 (SEA-AD table), and a 22.5° reweighting within the stage program's
   `angle` from 0.84 to 0.41. `concat` and `pca_fixed` lose as much. `pca_matched` at rank
   2 misses the stage program altogether: its leading axes keep 0.53–0.54 of the pooled
   stage means, against `pls_cv`'s 0.93–0.97.
@@ -306,13 +306,13 @@ methylation + expression: n = 200 and the SEA-AD table at the generator's stage 
   dense: differences +0.102 and +0.091, SE 0.002 and 0.003. Its `angle` power is the
   same: −0.02 against SEs of 0.036 and 0.042. So blindness is a matter of direction for
   detection, while capture depends somewhat on the support. Through `concat` the sparse
-  rotation reads 32–34° against an intended 45°, which shows the sample scaler shrinking
+  feature reweighting reads 32–34° against an intended 45°, which shows the sample scaler shrinking
   the 20 planted features.
 - **At SEA-AD's stage signal the span is mostly noise.** At δ = 0.11 the fitted stage-PLS
   span keeps 0.10 of the population stage program (rank 3, random share 0.006), and no
   space has power for any plant.
 
-The advisory reading was `document_tradeoff`: no space gains on the out-of-span rotation
+The advisory reading was `document_tradeoff`: no space gains on the reweighting onto stage-constant features
 without losing what the production space sees. The production stage-PLS space stays the
 measurement, and its question stays the one stated at the top of this page.
 
@@ -325,7 +325,7 @@ scaler looks) at five columns. Its predeclared decision is **`sensitivity_establ
 size holds at every column, every stage-span plant keeps at least 0.90 of its energy in
 the fitted span, and the off-target rates stay within the bound rule.
 
-Target power of the stage-span plants (`angle` for the rotation, `shape` for the bend,
+Target power of the stage-span plants (`angle` for the feature reweighting, `shape` for the single-stage shift,
 `delta` for the scaling), at the three effects of each mode:
 
 | column | orientation, 9° / 22.5° / 45° | shape, e = 0.1 / 0.25 / 0.5 | magnitude, e = 0.02 / 0.05 / 0.1 |
@@ -337,12 +337,12 @@ Target power of the stage-span plants (`angle` for the rotation, `shape` for the
 | n = 200, four stages | 0.48 / 0.74 / 1.00 | 0.48 / 0.96 / 1.00 | 0.17 / 0.65 / 0.94 |
 
 - **Capture.** The plants keep 0.92–0.97 of their energy in the span (median per cell).
-  Through the fitted basis the rotation reads its intended angle to within 1.3° (SEA-AD,
+  Through the fitted basis the feature reweighting reads its intended angle to within 1.3° (SEA-AD,
   45° reads 43.7°).
 - **The visibility contrast.** At e = 0.5 the surgeries reach `angle` 0.11–0.49 and
   `shape` 0.08–0.67 at the same columns, keeping 0.2–0.8 % of their energy in the span
   (three-block surgery capture was not measured).
-- **Remaining specificity.** The rotation's `shape` rises with the angle: at n = 200 it
+- **Remaining specificity.** The feature reweighting's `shape` rises with the angle: at n = 200 it
   reads 0.030 / 0.046 / 0.070 and at four stages 0.004 / 0.030 / 0.086, at or just above
   the 0.0695 per-cell bound at 45°. The bound rule allows these (3 of 90 rates above it,
   6 allowed, none above the ceiling), but this is the cell to watch in any larger effect.
@@ -382,11 +382,11 @@ true program can fall outside the fitted span.
 
 - **A `complement` rejection** means the groups differ by stage with energy outside the fitted
   span. It does not mean one group uses a different molecular program: part of an in-span
-  difference reaches the complement, and a 45° in-span rotation is rejected by it in 0.35
+  difference reaches the complement, and a 45° reweighting within the stage program is rejected by it in 0.35
   (n = 200) and 0.32 (SEA-AD table) of replicates.
 - **A `span` rejection** means the difference has energy inside the fitted span. There
   `delta`, `angle` and `shape` say how it differs, with more power: magnitude 0.56 against
-  `delta`'s 0.74, a half-step bend 0.72 against `shape`'s 1.00 (n = 200).
+  `delta`'s 0.74, a half-step single-stage shift 0.72 against `shape`'s 1.00 (n = 200).
 - **A non-rejection of `complement` or `total`** is uninformative unless power has been shown
   at the design and for the kind of difference. An energy test spreads over every coordinate,
   so a sparse difference does not register: on the SEA-AD blocks a planted difference on 20 of
@@ -401,7 +401,7 @@ The split test has no geometry: it says whether and where the groups differ, nev
 **Validation: `split_validated`** ([report](reports/span-split-2026-11-05.md)). Size holds on
 three simulated designs (the 18 control rates read 0.032–0.058 against a per-cell bound of
 0.0695) and on the SEA-AD blocks at the case study's configuration (total 0.040, span 0.050,
-complement 0.012). The complement rejects the 45° out-of-span rotation in 1.00 (n = 200) and
+complement 0.012). The complement rejects the 45° reweighting onto stage-constant features in 1.00 (n = 200) and
 0.68 (SEA-AD table) of replicates, where `angle` reads 0.08 and 0.10. At SEA-AD's stage signal
 no part has power for any plant, and the complement holds size there (0.05–0.06).
 
@@ -481,26 +481,26 @@ tests with a 0.10 margin; verdict `complementary`):
 
 | plant family | production leads | per-feature test leads | for example (production; `fdr`) |
 |---|---|---|---|
-| stretch of the stage program (stage span; surgery magnitude) | 12 cells, at small effects at every design | none | n = 500, surgery e = 0.02: 0.770; 0.074 |
-| bend inside the span | 4 cells, at e = 0.1 (n = 80, 200) and at δ = 0.5 | none | n = 200, e = 0.1: 0.860; 0.420 |
-| rotation inside the span | none | 3 cells: n = 80 at e ≤ 0.25, δ = 0.5 at e = 0.25 | δ = 0.5, e = 0.25: 0.410; 0.995 |
-| rotation outside the span | none | 5 cells, at n = 80 and 200 and at δ = 0.5 | n = 200: 0.720; 1.000 |
-| surgery orientation and shape | none | 13 cells: all six at n = 80 and at n = 200, one at n = 500 | n = 80, orientation e = 0.5: 0.482; 1.000 |
+| stage-effect scaling (stage span; surgery magnitude) | 12 cells, at small effects at every design | none | n = 500, surgery e = 0.02: 0.770; 0.074 |
+| single-stage shift inside the span | 4 cells, at e = 0.1 (n = 80, 200) and at δ = 0.5 | none | n = 200, e = 0.1: 0.860; 0.420 |
+| reweighting within the stage program | none | 3 cells: n = 80 at e ≤ 0.25, δ = 0.5 at e = 0.25 | δ = 0.5, e = 0.25: 0.410; 0.995 |
+| reweighting onto stage-constant features | none | 5 cells, at n = 80 and 200 and at δ = 0.5 | n = 200: 0.720; 1.000 |
+| surgery feature relocation, at every stage or at one | none | 13 cells: all six at n = 80 and at n = 200, one at n = 500 | n = 80, orientation e = 0.5: 0.482; 1.000 |
 
 The other 34 cells are unresolved, 30 of them with both sides at 0.88 or more. The rule is the
 span principle seen from the other side:
 
-- **A stretch or a small bend** moves every feature of the stage program a little, in the
+- **A stage-effect scaling or a small single-stage shift** moves every feature of the stage program a little, in the
   direction the fit measures. No single F crosses its threshold, and the trajectory statistic
   pools them.
-- **A permutation surgery or an out-of-span rotation** moves few features far, outside the
+- **A permutation surgery or a reweighting onto stage-constant features** moves few features far, outside the
   span. Each F is large, and the span holds 0.3–1.2 % of the difference.
-- **An in-span rotation** is visible to both. The per-feature test wins only where the fit is
+- **A reweighting within the stage program** is visible to both. The per-feature test wins only where the fit is
   weakest: at n = 80, or at a weak stage effect where the CV rank inflates.
 
 **What only the trajectory test can claim.** The per-feature test has no geometry. Production
 names the kind of a difference only as far as its off-target rates hold, and the grade is
-`detects_only`: at n = 200 with a weak stage effect (δ = 0.5), a 45° rotation is read as
+`detects_only`: at n = 200 with a weak stage effect (δ = 0.5), a 45° feature reweighting is read as
 `shape` in 0.665 of units. The statistic that rejects is a reliable name for the kind at
 δ = 2.0 and not at every design.
 
@@ -527,17 +527,17 @@ trajectories in the full space ([report](reports/corrected-estimates-2026-12-09.
 
 - **What the full space reads without the correction.** With 200 samples and no group
   difference, the `angle` between the two groups' net displacements over all 498 features reads
-  19.9° in the median, and 31.3° on the SEA-AD table. A planted 45° rotation reads 3.2–3.4° too
+  19.9° in the median, and 31.3° on the SEA-AD table. A planted 45° feature reweighting reads 3.2–3.4° too
   wide at 200 samples and 7.6–7.8° on the SEA-AD table.
 - **What the correction does.** `delta`, `angle` and `shape` are functions of the Gram matrix
   of the LS-mean vectors. That matrix exceeds the population one by the noise traces times a
   known matrix, and the full model's residuals estimate the traces, so the excess is
   subtracted with no basis and no refit. With no group difference the corrected `angle` reads
-  0° in the median. A planted 45° rotation reads 0.9° narrow at 200 samples and 2.1–2.4° narrow
+  0° in the median. A planted 45° feature reweighting reads 0.9° narrow at 200 samples and 2.1–2.4° narrow
   on the SEA-AD table.
-- **A rotation outside the span reads like one inside it.** The corrected angle's median error
-  at φ = 90 is within 0.4° of the one at φ = 0, where the fitted span holds 0.008 of an
-  out-of-span rotation at 200 samples ([visibility profiles](#visibility-profiles-across-alignment)).
+- **A reweighting onto stage-constant features reads like one within the stage program.** The corrected angle's median error
+  at φ = 90 is within 0.4° of the one at φ = 0, where the fitted span holds 0.008 of a
+  reweighting onto stage-constant features at 200 samples ([visibility profiles](#visibility-profiles-across-alignment)).
 
 **An estimate is not a finding.** The estimates draw no permutation and return no p-value. An
 interval that excludes zero is not a rejection at the trajectory test's size, and a permutation
@@ -576,7 +576,7 @@ group × stage cell.
   on the SEA-AD table.
 
 **What the intervals are worth.** Every reading above its bound is the `angle`'s interval on a
-planted rotation: it misses in 7.8–9.1 % of the units at 4 times the features and in 9.6 % with
+planted feature reweighting: it misses in 7.8–9.1 % of the units at 4 times the features and in 9.6 % with
 covariates on the SEA-AD table, against a level of 5 %, and nearly always with the true angle
 wider than the interval. At the reference width and at 16 times the features it misses in
 1.2–3.4 %. The intervals of the signed path-length difference and of `shape` covered in every
@@ -601,7 +601,7 @@ and the stage-wise spread of its residuals. All four were read in simulation.
 ### A weak stage effect against sample size
 
 The production space is fitted to the stage program, so a weak stage effect weakens the fit:
-the CV rank inflates, `delta` and `shape` lose power, and a rotation is read as `shape`. The
+the CV rank inflates, `delta` and `shape` lose power, and a feature reweighting is read as `shape`. The
 [stage-effect scaling report](reports/stage-effect-scaling-2026-11-24.md) asks whether more
 samples buy that back. In the generator a design's information about the stage program grows
 as δ√n, so each weaker design is paired with a committed design at the same δ√n.
@@ -612,17 +612,17 @@ margin):
 
 | plant family | weaker design costs | weaker design gains | for example (weaker; match) |
 |---|---|---|---|
-| stretch of the stage program | none | 6 of 15: at δ = 1.0 against δ = 2.0, and at the calibrated weak signal | δ_c / 2, n = 1,280 against δ_c, n = 320, e = 1: 0.805; 0.330 |
-| bend inside the span | none | 3 of 15, at δ = 1.0 | δ = 1.0, n = 320 against δ = 2.0, n = 80, e = 0.1: 0.665; 0.365 |
-| rotation inside the span | 1 of 15: the smallest rotation at δ = 0.5 | 3 of 15: at δ = 0.5, e = 0.25, and at δ = 0.25 | δ = 0.5, n = 1,280 against δ = 2.0, n = 80, e = 0.1: 0.250; 0.820 |
-| rotation outside the span | 2 of 8, at δ = 0.5 | none | 20 features: 0.375; 0.835 |
+| stage-effect scaling | none | 6 of 15: at δ = 1.0 against δ = 2.0, and at the calibrated weak signal | δ_c / 2, n = 1,280 against δ_c, n = 320, e = 1: 0.805; 0.330 |
+| single-stage shift inside the span | none | 3 of 15, at δ = 1.0 | δ = 1.0, n = 320 against δ = 2.0, n = 80, e = 0.1: 0.665; 0.365 |
+| reweighting within the stage program | 1 of 15: the smallest feature reweighting at δ = 0.5 | 3 of 15: at δ = 0.5, e = 0.25, and at δ = 0.25 | δ = 0.5, n = 1,280 against δ = 2.0, n = 80, e = 0.1: 0.250; 0.820 |
+| reweighting onto stage-constant features | 2 of 8, at δ = 0.5 | none | 20 features: 0.375; 0.835 |
 
-- **Stretches and bends follow δ√n or do better.**
-- **Small rotations cost below δ = 1.0.** Along δ√n = 17.9, a rotation at e = 0.1 reads 0.820
+- **Stage-effect scalings and single-stage shifts follow δ√n or do better.**
+- **Small feature reweightings cost below δ = 1.0.** Along δ√n = 17.9, a feature reweighting at e = 0.1 reads 0.820
   at δ = 2.0, 0.690 at δ = 1.0 and 0.250 at δ = 0.5.
 - **Sample size does not restore the naming.** The δ = 2.0 designs (n = 80, 200, 500) grade
   `names_kind`; every design below δ = 2.0 grades `detects_only`, at any sample size read. On
-  the 45° rotation, `shape` reads 0.720 at δ = 0.5, n = 1,280.
+  the 45° feature reweighting, `shape` reads 0.720 at δ = 0.5, n = 1,280.
 
 **Where a cohort sits.** One row per design, from the anchor cell:
 
@@ -642,9 +642,9 @@ the cap of 19. ADNI's metabolomics export reads rank 8 at an AUROC of 0.600; SEA
 calibration target is 0.636.
 
 **What is detectable at the case studies' AUROC** (δ_c = 0.05, held-out AUROC 0.664 at
-n = 320). Only the largest stretch reaches 0.80 (e = 2: 0.835); every rotation and bend up to
+n = 320). Only the largest stage-effect scaling reaches 0.80 (e = 2: 0.835); every feature reweighting and single-stage shift up to
 e = 1 reads 0.060 or less for production and 0.125 or less for `fdr`. With four times the
-samples (AUROC 0.883) a rotation at e = 1 reaches 0.920, and is read as `shape` in 0.535 of
+samples (AUROC 0.883) a feature reweighting at e = 1 reaches 0.920, and is read as `shape` in 0.535 of
 units.
 
 **Limits.** 658 simulated features with Gaussian noise, equal groups and three stages; the
@@ -761,21 +761,21 @@ per-feature 17), and at width 1 it is the committed one (production 12, per-feat
 
 - **The held-out AUROC does not show the loss** at δ = 0.5 and 2.0; at the case studies' stage
   signal it falls to chance by width 4.
-- **In-span rotations follow the selected rank.** A rotation at e = 0.1, n = 80 is read by
+- **Reweightings within the stage program follow the selected rank.** A feature reweighting at e = 0.1, n = 80 is read by
   `angle` in 178 of 187 units at rank 2 and 0 of 13 at rank 3 at 658 features, so production's
-  rotation reading is not monotone in the number of features.
+  feature reweighting reading is not monotone in the number of features.
 
 **Placing a cohort.** Two numbers place a cohort: its features per sample after any filtering,
 and its held-out stage AUROC (`motco analyze` records it).
 
 - **AUROC near 1 and up to about 13 features per sample:** the map is the complementary one.
-  Production leads on small stretches and bends, the per-feature test on rotations.
+  Production leads on small stage-effect scalings and single-stage shifts, the per-feature test on feature reweightings.
 - **AUROC near 1 and 33 or more features per sample:** production led on no signal cell read
   there. Read the per-feature test first, or filter label-blind upstream to fewer features per
-  sample. In simulation the opt-in sparse arm leads there on small stretches and bends
+  sample. In simulation the opt-in sparse arm leads there on small stage-effect scalings and single-stage shifts
   ([the candidates at many null features](#the-candidates-at-many-null-features)).
 - **AUROC near the case studies' 0.60–0.66:** at 2 features per sample production leads only on
-  the largest stretches; by 8 features per sample the stage signal is gone from the fit (AUROC
+  the largest stage-effect scalings; by 8 features per sample the stage signal is gone from the fit (AUROC
   0.536, capture 0.038).
 - SEA-AD's 125 features per donor at n = 80 sits near the `band_n80` row at width 16, where
   every arm holds size and the span keeps 0.003 of the stage program.
@@ -811,8 +811,8 @@ the unrestricted draws ([the candidates in simulation alone](#the-candidates-in-
 **The within-stage null is opt-in: `specificity_excess`**
 ([report](reports/within-stage-permutation-2026-11-16.md)). On production's scores it holds
 size in all four families read and keeps protected power at its limit, but in the stage-effect
-band it adds off-target `delta` and `shape` rejections on in-span rotations (for example
-`delta` 0.08 → 0.21 at the SEA-AD table, δ = 0.5, rotation e = 0.5). On ADNI's noise it holds
+band it adds off-target `delta` and `shape` rejections on reweightings within the stage program (for example
+`delta` 0.08 → 0.21 at the SEA-AD table, δ = 0.5, feature reweighting e = 0.5). On ADNI's noise it holds
 at 80, 200 and 500 participants and fails at the full cohort (`delta` 35 and `angle` 38 of
 500; [ADNI anchor](reports/adni-real-noise-anchor-2026-11-17.md) §5).
 
@@ -829,15 +829,15 @@ fixed in advance. None replaced it, and each stays an opt-in setting or a harnes
 
 | alternative | what it changes | status | where it gains | where it fails |
 |---|---|---|---|---|
-| `pca`, `pls_within_group`, `pls_residual_pca`, `concat` | the measurement space | diagnostics only | `concat` keeps an out-of-span rotation | in-span power, or validity without a refit per permutation |
+| `pca`, `pls_within_group`, `pls_residual_pca`, `concat` | the measurement space | diagnostics only | `concat` keeps a reweighting onto stage-constant features | in-span power, or validity without a refit per permutation |
 | orthonormal span coordinates | the metric inside the span | `power_loss` | removes the shear's off-target `shape` | 19 of 45 target cells lose power |
 | block weighting (`equal_variance`) | the fitted span | opt-in; a sensitivity analysis | three of five simulated design families | size at a weak stage effect and under stage-unequal noise; no lead at 16 times the features |
 | sparse stage-PLS (`sparse_block`) | the fitted span | opt-in; a sensitivity analysis at many features per sample | leads the per-feature test on 11 of 33 cells at 16 times the features | no gain at 658 features; no real-noise size reading at that design |
 | `predictive_orthonormal` | the measured dimension (K − 1) | opt-in | three of five simulated design families; 7 of 33 cells at 16 times the features | specificity at unbalanced and ADNI designs; size under stage-unequal noise and on the SEA-AD anchor |
 | `predictive`, `predictive_fitted` | the measured dimension | opt-in diagnostics | the pilot's simulated target cells | specificity, and size on the SEA-AD anchor |
-| within-stage draws | the permutation null | opt-in | size under stage-unequal dispersion | off-target `delta` and `shape` on in-span rotations ([above](#the-permutation-null-unrestricted-or-within-stage)) |
+| within-stage draws | the permutation null | opt-in | size under stage-unequal dispersion | off-target `delta` and `shape` on reweightings within the stage program ([above](#the-permutation-null-unrestricted-or-within-stage)) |
 
-### Measurement spaces that keep the rotation, and what they cost
+### Measurement spaces that keep the feature reweighting, and what they cost
 
 Every linear latent space is a projection of the standardized, concatenated features
 (`concat`). So it can only lose trajectory information relative to `concat`, never add
@@ -859,7 +859,7 @@ full relocation the population angle is 90°:
 | `pca` at rank 2(K − 1) (label-free) | 90.5° | 90.2° | Phase 6 `shape` power 0.19 → 0.00; `angle` leaks into the shape cell (0.39 under PC1) |
 | `pls_within_group` (two-sided, fixed basis) | 90.3° | 90.2° | invalid without a refit per permutation: anchor `angle` 0.48–0.88; a refit multiplies the cost by the permutation count |
 
-The label-free and two-sided spaces keep the full rotation because their bases are not
+The label-free and two-sided spaces keep the full feature reweighting because their bases are not
 built only from the pooled stage means. Neither replaces the production space: `pca`
 loses the shape test at small n, and the two-sided basis needs a refit inside every
 permutation to be valid. The stage-PLS space stays the production measurement.
@@ -873,17 +873,17 @@ setting is harness-only (`SimulationEvaluationParams.latent_coordinates = "ortho
 systems on the same units; its verdict is **`power_loss`**.
 
 - **Size holds**: 0.000–0.066 at the 60 paper-grade controls.
-- **The leak is removed.** The 45° rotation's off-target `shape` goes 0.070 → 0.000 at n = 200
+- **The leak is removed.** The 45° feature reweighting's off-target `shape` goes 0.070 → 0.000 at n = 200
   and 0.086 → 0.000 at four stages.
 - **Target power is lost.** 19 of 45 target cells lose, 16 of them beyond the Bonferroni
   ceiling, nearly all at n = 80, on the SEA-AD table and at four stages: the SEA-AD table's
-  45° rotation reads `angle` 0.962 → 0.760, and its e = 0.1 magnitude `delta` 0.542 → 0.416.
+  45° feature reweighting reads `angle` 0.962 → 0.760, and its e = 0.1 magnitude `delta` 0.542 → 0.416.
 - **Why the scores have more power is open.** The population `angle` and `shape` are equal in
   both coordinate systems. Where the orthonormal coordinates lose, their `angle` null is wider:
   at the SEA-AD anchor the 95th percentile is 34.6° against 26.1°.
 
 Production stays on score coordinates. The shear is a measured trade-off: it lets a 45°
-rotation leak into `shape` at up to 0.086, and it buys up to 0.23 of target power at small,
+feature reweighting leak into `shape` at up to 0.086, and it buys up to 0.23 of target power at small,
 unequal or four-stage designs. An off-target `shape` or `delta` rejection beside a strong
 `angle` or `shape` rejection can be the shear's.
 
@@ -912,7 +912,7 @@ latent-space comparison's three designs and on the SEA-AD plasmode. Its verdict 
   replicates; the decision counts it as `size_excess`.
 - **A gain at a strong stage signal that follows the rank.** At δ = 2.0 the candidates reject
   more often where production is below saturation (`angle` 0.46 → 0.90–1.00 for the SEA-AD
-  table's 22.5° rotation), because production's CV picks rank 3 there and the candidates rank
+  table's 22.5° feature reweighting), because production's CV picks rank 3 there and the candidates rank
   2.
 
 Two later readings in simulation alone refine that. At 658 features
@@ -947,7 +947,7 @@ rank-2 fit keeps 0.34–0.48 of the pooled stage program, against 0.73–0.88 fo
 **What the predictive subspace gives up.** What production sees through its extra components:
 the Phase 6 feature-set orientation surgery at e = 1.0 is read by production at `angle` 0.66
 and by the predictive arms at 0.48–0.49. In the band the predictive arms also read a 45°
-rotation as 18–20° where the population reads 43–45° through the same map.
+feature reweighting as 18–20° where the population reads 43–45° through the same map.
 
 **The pilot's verdict: `keep_production`**
 ([report](reports/predictive-subspace-2026-11-12.md)).
@@ -956,12 +956,12 @@ rotation as 18–20° where the population reads 43–45° through the same map.
   0.13–0.136 and `shape` at 0.076–0.078, where production reads 0.042 and 0.026 on the same
   replicates. Size holds at every simulated design.
 - **No protected power is lost, and the gains are large.** All three gain in 10 of the 18
-  δ = 2.0 target cells (the SEA-AD table's 22.5° rotation goes from 0.41 to 1.00) and in 29–30
+  δ = 2.0 target cells (the SEA-AD table's 22.5° feature reweighting goes from 0.41 to 1.00) and in 29–30
   of 36 target cells in the stage-effect band.
-- **Specificity depends on the metric.** `predictive` adds to production's rotation-into-`shape`
+- **Specificity depends on the metric.** `predictive` adds to production's reweighting-into-`shape`
   leak in the band, and `predictive_fitted` leaks at δ = 2.0. `predictive_orthonormal` passes
   both families.
-- **The CV rank sits next to a leak.** One more fit component turns the 45° rotation's
+- **The CV rank sits next to a leak.** One more fit component turns the 45° feature reweighting's
   off-target `shape` at δ = 2.0 from 0.03–0.04 into 0.92–0.99.
 
 Production and `motco analyze` therefore measure in the fitted span's scores. The real-noise
@@ -985,14 +985,14 @@ family:
 | `sparse_block` | no_gain (`n200` only) | specificity_excess (two designs) | not run | not run | not run | not run |
 
 - **`predictive_orthonormal` gains where production's CV rank exceeds K − 1**, and only there:
-  the 9° rotation at n = 200, δ = 0.5 (rank 3) goes from 0.080 to 1.000. It fails specificity
-  in `unbalanced` (bends read as `angle` in up to 0.110 of units, against a ceiling of 0.100)
-  and at ADNI's design (a doubled stretch read as `shape` in 0.295 against production's 0.060).
+  the 9° feature reweighting at n = 200, δ = 0.5 (rank 3) goes from 0.080 to 1.000. It fails specificity
+  in `unbalanced` (single-stage shifts read as `angle` in up to 0.110 of units, against a ceiling of 0.100)
+  and at ADNI's design (a doubled stage-effect scaling read as `shape` in 0.295 against production's 0.060).
 - **`weighted` gains a few points broadly** (mean paired difference +0.04 to +0.08 over a
   family's target cells). It fails size in `weak_stage`: `angle` at δ = 1.0, n = 320 reads
   0.082 and 0.090 against a ceiling of 0.078.
 - **`sparse_block`** gains nothing at n = 200, where its CV keeps the dense fit, and on the
-  band it reads a doubled stretch as `shape` (0.135 against 0.050).
+  band it reads a doubled stage-effect scaling as `shape` (0.135 against 0.050).
 - **Production** holds size in every family, and no arm loses protected power.
 
 **Unequal noise by stage.** Ten null designs scale the noise SD by stage, in both groups.
@@ -1023,7 +1023,7 @@ arms' statistics stay near nominal at width, where production's and `weighted`'s
 
 **The map** (candidate leads / per-feature test leads / unresolved):
 
-| arm | width 1 (53 cells) | width 4 (53) | width 16 (33) | width 16 by family: stretch / in-span rotation / bend / out-of-span rotation |
+| arm | width 1 (53 cells) | width 4 (53) | width 16 (33) | width 16 by family: stage-effect scaling / reweighting within the stage program / single-stage shift / reweighting onto stage-constant features |
 |---|---|---|---|---|
 | production | 12 / 8 / 33 | 5 / 17 / 31 | 0 / 18 / 15 | 0/2/7 · 0/7/2 · 0/3/6 · 0/6/0 |
 | `predictive_orthonormal` | 17 / 5 / 31 | 16 / 6 / 31 | 7 / 9 / 17 | 3/1/5 · 1/2/6 · 3/1/5 · 0/5/1 |
@@ -1031,12 +1031,12 @@ arms' statistics stay near nominal at width, where production's and `weighted`'s
 | `sparse_block` | 13 / 6 / 34 | 15 / 7 / 31 | 11 / 6 / 16 | 6/0/3 · 0/2/7 · 5/0/4 · 0/4/2 |
 
 - **`sparse_block` at width 16 leads where production led at 658 features**: on all nine of
-  production's width-1 cells among the three designs read there, and on two more. A stretch at
+  production's width-1 cells among the three designs read there, and on two more. A stage-effect scaling at
   e = 0.1, n = 80 reads 0.590 against production's 0.040 and `fdr`'s 0.095.
 - **`predictive_orthonormal`** leads on 7 cells at n = 200 and at δ = 0.5, and on no `n80`
   cell.
-- **The per-feature test keeps the rotations.** No candidate leads on an out-of-span rotation
-  at any width. The sparse arm detects the `n80` out-of-span rotation through `shape` (0.805)
+- **The per-feature test keeps the feature reweightings.** No candidate leads on a reweighting onto stage-constant features
+  at any width. The sparse arm detects the `n80` reweighting onto stage-constant features through `shape` (0.805)
   and `delta` (0.345), not `angle` (0.150), so its rejection names a difference, not its kind.
 - **No candidate loses the omnibus to production on the same units.**
 - **The sparse fit keeps the stage program**: 0.84–0.94 at width 16 against production's
@@ -1049,9 +1049,9 @@ arms' statistics stay near nominal at width, where production's and `weighted`'s
 
 - **AUROC near 1, up to about 8 features per sample:** every candidate leads on at least as
   many cells as production, and the sparse fit is mostly the dense one.
-- **AUROC near 1, 33 to 132 features per sample:** `sparse_block` leads on small stretches and
-  bends, and `predictive_orthonormal` on 7 cells at 53 per sample and none at 132. The
-  per-feature test still leads on rotations, so a case study that declares the sparse arm reads
+- **AUROC near 1, 33 to 132 features per sample:** `sparse_block` leads on small stage-effect scalings and
+  single-stage shifts, and `predictive_orthonormal` on 7 cells at 53 per sample and none at 132. The
+  per-feature test still leads on feature reweightings, so a case study that declares the sparse arm reads
   the per-feature test beside it under a multiplicity policy fixed in advance.
 - **AUROC near the case studies' 0.60–0.66:** no candidate changes the reading.
 
@@ -1125,8 +1125,8 @@ point under the unrestricted draws. Rejections of 500 for `delta` / `angle` / `s
 The next reading ([report](reports/adni-gain-specificity-2026-11-17.md)) planted known
 differences of the stage program on ADNI's own blocks, at 750 participants and the full
 cohort, and in the simulation of ADNI's design. A plant edits the covariate-adjusted stage
-configuration and adds the edit to the second group's rows: a stretch (intended `delta`), a
-rotation by 90°·e (`angle`) or a bend (`shape`). Each plant has two references:
+configuration and adds the edit to the second group's rows: a stage-effect scaling (intended `delta`), a
+feature reweighting by 90°·e (`angle`) or a single-stage shift (`shape`). Each plant has two references:
 
 - **In sample**: the edit of the analysed sample's own configuration. Its off-target truth is
   exact, and it lies where the fit already looks (the span keeps 0.925 of it at 750
@@ -1138,32 +1138,32 @@ rotation by 90°·e (`angle`) or a bend (`shape`). Each plant has two references
 A difference along the cohort's true program lies between the two.
 
 **Verdict on `predictive_orthonormal`: `power_loss`.** Size and the gain hold (in simulation 5
-of 8 target cells, `delta` 0.12 → 0.485 at a stretch of 0.5). It loses protected power on an
-in-sample rotation of 90°: production's `angle` rejects it in 0.285 of units at the cohort and
-the candidate in 0.05. In simulation it reads stretches as `shape` (0.295 against production's
-0.06 for a doubled stretch). On ADNI's in-sample plants it adds no off-target rejection and
-removes most of production's rotation-into-`shape` leak.
+of 8 target cells, `delta` 0.12 → 0.485 at a stage-effect scaling of 0.5). It loses protected power on an
+in-sample feature reweighting of 90°: production's `angle` rejects it in 0.285 of units at the cohort and
+the candidate in 0.05. In simulation it reads stage-effect scalings as `shape` (0.295 against production's
+0.06 for a doubled stage-effect scaling). On ADNI's in-sample plants it adds no off-target rejection and
+removes most of production's reweighting-into-`shape` leak.
 
 **What production detects on ADNI's noise.** These are production's rates alone. A held-out
 plant bounds the detectable effect from above, an in-sample one from below. Target rejection
 rates against the 0.80 floor:
 
-| point, reference | `delta`, stretch 0.25 / 0.5 / 1.0 / 2.0 | `angle`, rotation 0.25 / 0.5 / 1.0 | `shape`, bend 0.5 / 1.0 |
+| point, reference | `delta`, stage-effect scaling 0.25 / 0.5 / 1.0 / 2.0 | `angle`, feature reweighting 0.25 / 0.5 / 1.0 | `shape`, single-stage shift 0.5 / 1.0 |
 |---|---|---|---|
 | 750, in sample | 0.175 / 0.665 / **0.995** / — | 0.025 / 0.14 / 0.235 | 0.115 / 0.22 |
 | 750, held out | — / 0.22 / **0.855** / 1.0 | — / 0.075 / 0.345 | — / 0.055 |
 | cohort, in sample | 0.255 / **0.825** / 1.0 / — | 0.10 / 0.23 / 0.285 | 0.185 / 0.40 |
 
-- **`delta`** reaches the floor from a stretch of e = 1 at 750 participants on both
+- **`delta`** reaches the floor from a stage-effect scaling of e = 1 at 750 participants on both
   references, and from e = 0.5 in sample at the cohort.
 - **`angle` and `shape`** reach it nowhere, so a non-rejection of either stays uninformative on
   ADNI's noise.
 - **Off-target, production leaks.** Of its 32 off-target readings on the in-sample plants, 10
-  are above the bound and 7 above the ceiling. A rotation of the stage program is read by
+  are above the bound and 7 above the ceiling. A feature reweighting of the stage program is read by
   `shape` more often than by `angle` (0.395 against 0.235 at 750 participants, e = 1). On
   ADNI's noise a production rejection says that the trajectories differ, not how.
 
-A rotation toward a direction orthogonal to the sample's stage span does not stay outside the
+A feature reweighting toward a direction orthogonal to the sample's stage span does not stay outside the
 fit on ADNI's noise: the CV selects rank 19 and the span keeps about half the plant (recorded,
 not judged). The reading speaks for ADNI's export and the two design points.
 

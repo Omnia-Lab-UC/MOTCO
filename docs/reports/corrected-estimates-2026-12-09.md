@@ -21,18 +21,18 @@ covariates and at 4 and 16 times the features, and on the null of two real expor
 decision was fixed before any unit ran.
 
 **In one paragraph.** **The verdict is `undercoverage`.** The corrected estimates measure, and the intervals of the
-path lengths and of `shape` cover in every family. The `angle`'s interval misses a planted rotation too often at 4
+path lengths and of `shape` cover in every family. The `angle`'s interval misses a planted feature reweighting too often at 4
 times the features and with covariates in the model, so no trace is validated and the estimates stay available
 without an interval claim.
 
-- **The estimator measures on fresh units.** On the eight cells with a planted 45° rotation the corrected `angle` is
+- **The estimator measures on fresh units.** On the eight cells with a planted 45° feature reweighting the corrected `angle` is
   0.9° narrow in the median at 200 samples and 2.1–2.4° narrow on the SEA-AD table, where the uncorrected one is
-  3.2–3.4° and 7.6–7.8° wide. With no rotation the uncorrected `angle` reads 19.9° and 31.3° in the median, and the
+  3.2–3.4° and 7.6–7.8° wide. With no group difference the uncorrected `angle` reads 19.9° and 31.3° in the median, and the
   corrected one 0°.
-- **The `angle`'s interval is what fails.** At 4 times the features it misses the planted rotation in 39 and 44 of
+- **The `angle`'s interval is what fails.** At 4 times the features it misses the planted reweighting in 39 and 44 of
   500 units at 200 samples and in 33 of 404 and 38 of 418 on the SEA-AD table (7.8–9.1 %, against a level of 5 %).
   With three covariate columns on the SEA-AD table it misses in 20 of 209 (9.6 %). Every reading above its bound is
-  an `angle` on a planted rotation.
+  an `angle` on a planted feature reweighting.
 - **The misses are on one side.** In 169 of those 174 misses the true angle is wider than the interval. They sit
   where the noise has about 32 effective dimensions. At the reference width (about 8) and at 16 times the features
   (about 128) the same interval misses in 1.2–3.4 % and 3.0 % of the units.
@@ -62,14 +62,15 @@ without an interval claim.
       equal groups) and `seaad` (the SEA-AD table of 80, cells 11/10/28 and 9/10/12) at 500 replicates, `seaad_weak`
       (the same table at a stage effect of 0.11) at 200 (16,800 units).
     - `group_dispersion`: `n200` with the second group's noise SD scaled by 1.5 and 2, at first-group shares of 0.5,
-      0.8 and 0.2, on the anchor, the 5 % stretch and the in-span 45° rotation (9,000 units).
+      0.8 and 0.2, on the anchor, the 5 % stage-effect scaling and the 45° feature reweighting within the stage program (9,000 units).
     - `stage_dispersion`: `n200` and `seaad` under the candidate comparison's two strong stage patterns (stage SD
-      multipliers 1.120 / 1.278 / 0.802 and 0.805 / 0.921 / 1.137), on the anchor and the in-span 45° rotation (4,000).
+      multipliers 1.120 / 1.278 / 0.802 and 0.805 / 0.921 / 1.137), on the anchor and the 45° feature reweighting within the stage program (4,000).
     - `covariates`: the SEA-AD table with the covariate validation's numeric and three-level categorical covariates
-      and their injection at its committed strengths, on the anchor and the in-span 45° rotation. Each unit is read
+      and their injection at its committed strengths, on the anchor and the 45° feature reweighting within the stage program. Each unit is read
       with the three covariate columns in the model, which is judged, and without them, which is recorded (1,000).
     - `width`: `n200` and `seaad` with 3 and 15 null copies of the reference features (1,992 and 7,968 features), on
-      the anchor and the 45° rotations at φ = 0 and 90. A design keeps its seeds, so a unit's reference features are
+      the anchor and the 45° feature reweightings at φ = 0 (within the stage program) and φ = 90 (onto stage-constant
+      features). A design keeps its seeds, so a unit's reference features are
       those of its `equal` unit (6,000).
 - **Profile `real_noise`**, 2,500 units on two exports read in place under their parents' contracts, with the group
   labels permuted within stage so that the signed difference, `angle` and `shape` are truly zero:
@@ -106,7 +107,7 @@ without an interval claim.
 
 ## 3. Measurement
 
-The pre-check's rule on fresh units, for the `pooled` angle on the eight cells with a planted 45° rotation
+The pre-check's rule on fresh units, for the `pooled` angle on the eight cells with a planted 45° feature reweighting
 (500 units each, level 0.05 / 8). Errors are in degrees against the unit's population angle.
 
 | design | φ | resolved | corrected, median error | uncorrected, median error | paired \|error\| difference, median | Wilcoxon p |
@@ -122,9 +123,9 @@ The pre-check's rule on fresh units, for the `pooled` angle on the eight cells w
 
 - **All eight cells measure.** Every unit is resolved, every median error is within the 4.5° margin, and the
   corrected angle is closer than the uncorrected one in every cell.
-- **A rotation outside the span reads like one inside it.** The corrected error at φ = 90 is within 0.4° of the one at
+- **A reweighting onto stage-constant features reads like one within the stage program.** The corrected error at φ = 90 is within 0.4° of the one at
   φ = 0 on both designs.
-- **With no rotation** the uncorrected angle's median is 19.9° at `n200` and 31.3° on the SEA-AD table. The corrected
+- **With no group difference** the uncorrected angle's median is 19.9° at `n200` and 31.3° on the SEA-AD table. The corrected
   angle's median is 0° on both.
 
 ## 4. Coverage by trace and family
@@ -146,12 +147,12 @@ judged, those above their bound against the number allowed, and those above the 
 
 - **Set aside:** the 42 readings of `seaad_weak` in `equal`, the 9 of `seaad` at 16 times the features in `width`,
   and all 15 of `real_noise`, in each case because fewer than 100 units were resolved (§7).
-- **The `cell` trace's hold in `covariates` is at its bound.** Its rotation `angle` misses in 16 of 200 units, and 16
+- **The `cell` trace's hold in `covariates` is at its bound.** Its reweighting `angle` misses in 16 of 200 units, and 16
   is the largest count the bound allows at 200.
 
 ## 5. The readings above their bound
 
-Every one is the `angle`'s interval on a planted 45° rotation.
+Every one is the `angle`'s interval on a planted 45° feature reweighting.
 
 | family | design | φ | `pooled` | `group` | `cell` |
 |---|---|---|---|---|---|
@@ -163,7 +164,7 @@ Every one is the `angle`'s interval on a planted 45° rotation.
 
 For comparison, the same reading elsewhere under the `pooled` trace:
 
-| design | features | noise effective df, median | rotation at φ = 0 | rotation at φ = 90 | anchor |
+| design | features | noise effective df, median | reweighting at φ = 0 | reweighting at φ = 90 | anchor |
 |---|---|---|---|---|---|
 | `n200` | 498 | 7.6 | 9 / 500 (1.8 %) | 17 / 500 (3.4 %) | 1 / 500 |
 | `n200` | 1,992 | 31.7 | 39 / 500 (7.8 %) | 44 / 500 (8.8 %) | 2 / 500 |
@@ -174,7 +175,7 @@ For comparison, the same reading elsewhere under the `pooled` trace:
 - **The misses are one-sided.** Under the `pooled` trace the truth is wider than the interval in 38 of 39 and 43 of
   44 misses at `n200`, in 31 of 33 and 37 of 38 on the SEA-AD table, and in all 20 with covariates. The corrected
   angle is 1.7° narrow in the median at `n200` with 4 times the features and 5.7–6.4° narrow on the SEA-AD table.
-- **The null is covered at every width.** With no rotation the interval misses 0° in at most 5 of 499 units.
+- **The null is covered at every width.** With no group difference the interval misses 0° in at most 5 of 499 units.
 - **Why 4 times the features, as far as this run shows.** The interval reads the part of the cosine's error that the
   correction accounts for as a chi-square on the noise's effective degrees of freedom. It was designed on units with
   about 8 and about 128, and the misses appear between the two, at about 32. With covariates the effective degrees of
@@ -224,23 +225,23 @@ On the units where all three traces resolve the statistic (`trace_comparison.csv
 
 - **At equal dispersion the traces agree.** The signed difference's median interval width is 3.85 / 3.91 / 3.90
   (`pooled` / `group` / `cell`) at `n200` and 11.2 / 11.6 / 12.0 on the SEA-AD table. The `angle`'s is 10.2 / 10.2 /
-  10.2° and 33.3 / 32.7 / 33.0° on the planted rotation. More traces cost up to 8 % of width on the small table.
+  10.2° and 33.3 / 32.7 / 33.0° on the planted reweighting. More traces cost up to 8 % of width on the small table.
 - **Under unequal group dispersion one trace is the wrong correction.** With the second group's SD at 1.5 and 2 and
   equal group sizes, the `pooled` signed difference is off by −1.19 and −1.98 in the mean (population 0 or 0.04) and
   misses in 12–13 and 73–83 of 500 units. Where the wider group is the larger (share 0.2) it misses in 271–273 and
-  443–445 of 500, and its `angle` misses the rotation in 61 and 207. Under `group` and `cell` the signed difference
+  443–445 of 500, and its `angle` misses the reweighting in 61 and 207. Under `group` and `cell` the signed difference
   is off by at most 0.17 at equal sizes and misses in at most 15 of 500, and the `angle` in at most 10.
 - **Under unequal stage dispersion every trace holds**, and the `cell` trace removes most of a bias the others
-  keep: at `n200` with the last stage narrow, the rotation's `angle` is 1.16° narrow in the mean under `pooled` and
+  keep: at `n200` with the last stage narrow, the reweighting's `angle` is 1.16° narrow in the mean under `pooled` and
   `group` and 0.19° under `cell`, with 21, 22 and 16 misses of 500.
 
 ## 9. Recorded readings
 
 - **Without the covariates in the model** (the covariate family's second reading, not judged) the estimates are
   confounded, as the covariate validation found for the tests. `shape` misses a true 0 in 163 of 500 units and the
-  rotation's `shape` in 126; the anchor's `angle` reads 19.9° in the median where the truth is 0°; the signed
+  reweighting's `shape` in 126; the anchor's `angle` reads 19.9° in the median where the truth is 0°; the signed
   difference is off by −1.8.
-- **The uncorrected statistics.** With no rotation the uncorrected `angle`'s median is 19.9° at `n200`, 42.0° and
+- **The uncorrected statistics.** With no group difference the uncorrected `angle`'s median is 19.9° at `n200`, 42.0° and
   66.9° at 4 and 16 times its features, 31.3° on the SEA-AD table and 57.6° at 4 times its features
   (`uncorrected_error.csv`).
 - **The pre-check's `shape` rule depends on rounding where a configuration has no positive energy.** A centred
@@ -283,7 +284,7 @@ On the units where all three traces resolve the statistic (`trace_comparison.csv
 - **What a repair would have to read.** The interval at intermediate effective degrees of freedom (4 times the
   reference features) and with covariates in the model at 80 samples, on fresh seeds. The misses are one-sided, with
   the truth wider than the interval.
-- **What is established and stays.** The corrected `angle` measures a rotation inside or outside the fitted span
+- **What is established and stays.** The corrected `angle` measures a feature reweighting, within the stage program or onto stage-constant features,
   where the uncorrected one reads noise. The intervals of the signed path-length difference and of `shape` covered in
   every family they were judged in, and a trace per group or per cell is needed where the groups' noise dispersion
   differs.

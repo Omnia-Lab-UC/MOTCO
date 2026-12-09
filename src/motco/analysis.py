@@ -554,7 +554,7 @@ class TrajectoryAnalysisParams:
     omitted from :meth:`to_dict` while ``None``. The within-stage permutation
     pilot (2026-11-16) read ``specificity_excess``: it holds size, including
     where stage dispersion is unequal, but adds off-target ``delta`` and
-    ``shape`` rejections on in-span rotations, so it stays an opt-in null that
+    ``shape`` rejections on feature reweightings within the stage program, so it stays an opt-in null that
     a case study does not report as its test.
 
     ``corrected_estimates`` (``None``, ``"pooled"``, ``"group"`` or ``"cell"``)
@@ -574,8 +574,8 @@ class TrajectoryAnalysisParams:
     cell of fewer than three samples, all before any fitting; it is omitted
     from :meth:`to_dict` while ``None``. The validation of 2026-12-09 read
     ``undercoverage``: the corrected values measure, and the ``angle``'s
-    interval misses a planted rotation too often at some designs, so the
-    block is a measurement without an interval claim.
+    interval misses a planted feature reweighting too often at some designs,
+    so the block is a measurement without an interval claim.
     """
 
     permutations: int = 0

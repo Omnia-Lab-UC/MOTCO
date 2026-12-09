@@ -18,35 +18,38 @@ endpoint — the isotropic stress test, byte-identical to the pre-axis generator
 and larger ρ makes stage means *trend*: pairwise distances grow with stage
 separation, giving the configuration a dominant PC1 (a direction to differ in)
 instead of a near-regular simplex with a near-zero eigengap. Group B is a
-deterministic transform of A's **methylation** indicators:
+deterministic transform of A's **methylation** indicators. The plants are named
+by what they change in the features (``docs/glossary.md``, Plants); the mode
+names below are the code identifiers:
 
 - ``none``        -- identical indicators (null).
-- ``translation`` -- A's stage-changing sites unchanged, plus an extra set ``U``
+- ``translation`` -- constant offset: A's stage-changing sites unchanged, plus an extra set ``U``
   of methylation sites (disjoint from the stage-changing sites) differential at
   *every* B stage and at none of A's. A constant group offset → moves only the
   (untested) group main effect, not size/orientation/shape.
-- ``magnitude``   -- scaled effect size. ``magnitude_kind='joint'`` (the
+- ``magnitude``   -- stage-effect scaling. ``magnitude_kind='joint'`` (the
   default) keeps the indicators and scales **every** omic's δ by the same
   ``1 + e`` → B's native-space trajectory is exactly ``1 + e`` times A's in
   every block, a size change that is pure in the joint standardized space as
   well as within each block. ``magnitude_kind='all'`` keeps the indicators and
   scales the global methylation δ alone (``δ_methyl_B = (1 + e)·δ_methyl``) →
-  uniformly enlarges every methylation step but rotates the concatenated
-  trajectory; it was the default before the Phase 5 magnitude re-measurement
+  uniformly enlarges every methylation step but changes the direction of the
+  concatenated trajectory; it was the default before the Phase 5 magnitude re-measurement
   and is pinned explicitly by the historical study configs.
   ``magnitude_kind='extremes'`` leaves δ and scales A's methylation indicators
   at the first and last stages only → a size change localized to the
   endpoints. ``extremes`` (like ``shape_kind='magnitude'`` below) remains a
   methylation-only scaling; the joint default does not extend to it.
-- ``orientation`` -- relocate a fraction ``e`` of the stage-changing sites to
+- ``orientation`` -- feature relocation: relocate a fraction ``e`` of the stage-changing sites to
   different CpGs, the **same relocation at every stage** → the per-stage pattern
-  runs along different feature axes (a rotation).
-- ``shape``       -- perturb a **single interior stage** (≥3 stages): relocate a
+  runs along different feature axes.
+- ``shape``       -- single-stage relocation or scaling: perturb a **single
+  interior stage** (≥3 stages): relocate a
   fraction ``e`` of that stage's sites (``shape_kind='relocate'``) or scale that
-  stage's methylation effect (``shape_kind='magnitude'``) → bends one vertex.
+  stage's methylation effect (``shape_kind='magnitude'``).
 
 ``group_effect_size`` (``e``) is the unified knob (``e = 0`` is null for every
-mode). Cross-talk between statistics (e.g. magnitude bending shape via the
+mode). Cross-talk between statistics (e.g. magnitude moving ``shape`` via the
 methylation ``rev.logit`` nonlinearity) is *expected and reported*, not
 engineered away — how well MOTCO separates the modes is an open question the
 study characterizes. Generation runs entirely on the numpy generator and cached
@@ -76,15 +79,17 @@ proportions, the population analogue of the pooled sample scaler. With ``z_s``
 B's standardized stage means, centroid ``c``, path length ``L``, mean step
 ``L̄ = L / (S − 1)`` and ``u`` the unit net displacement:
 
-- ``magnitude``   -- ``c + (1 + e)(z_s − c)``: size ×(1 + e), as the joint surgery.
-- ``orientation`` -- a rigid rotation about ``c`` by ``θ = 90°·e`` (``e ≤ 2``)
+- ``magnitude``   -- stage-effect scaling, ``c + (1 + e)(z_s − c)``: size ×(1 + e),
+  as the joint surgery.
+- ``orientation`` -- feature reweighting within the stage program: a rigid
+  rotation of the configuration about ``c`` by ``θ = 90°·e`` (``e ≤ 2``)
   in the plane of ``u`` and ``v``, the leading principal direction of the
   configuration once its ``u`` components are removed: net-displacement
   ``angle`` = θ, ``delta`` = ``shape`` = 0.
-- ``shape``       -- the stage the ``shape`` surgery perturbs moves ``e·L̄`` off
+- ``shape``       -- single-stage shift: the stage the ``shape`` surgery perturbs moves ``e·L̄`` off
   the chord between its neighbours (inside the span), then the configuration is
   rescaled to path length ``L`` and recentred on ``c``: ``delta`` = ``angle`` = 0.
-- ``translation`` -- every stage moves ``e·L̄`` along ``u``: a constant offset
+- ``translation`` -- constant offset: every stage moves ``e·L̄`` along ``u``, an offset
   along the progression, the hardest in-span negative control.
 
 The plant is mapped back to analysed units and added to group B's cell means
@@ -103,14 +108,15 @@ plant's norm per stage; the population trajectories include the plant.
 surgery dataset, cell id and signature is unchanged.
 
 **Alignment with the stage span (opt-in).** ``span_alignment`` (φ, degrees in
-``[0, 90]``) tilts the stage-span ``orientation``'s rotation plane from
+``[0, 90]``) moves the feature reweighting onto stage-constant features, turning
+the plane of the stage-span ``orientation`` edit from
 ``(u, v)`` to ``(u, w_φ)``, ``w_φ = cos φ·v + sin φ·o``, where ``o`` is a unit
 direction on the span-layer features whose standardized null stage means are
 constant across stages (the features the null stage program does not use), so
 ``o`` is orthogonal to the stage span without a projection. The intended
 geometry is the same at every φ (``angle`` θ, ``delta`` = ``shape`` = 0); only
-where the difference points changes. φ = 0 normalizes to ``None``, the in-span
-rotation; at φ = 90 with balanced cells B − A minus its stage mean is
+where the difference points changes. φ = 0 normalizes to ``None``, the reweighting
+within the stage program; at φ = 90 with balanced cells B − A minus its stage mean is
 orthogonal to the centred pooled stage means (the rhombus), the controlled
 analogue of the relocation surgery. ``span_support`` = ``k`` restricts ``o`` to
 ``k`` such features chosen uniformly (absent: all of them); ``o`` is normalized
@@ -119,14 +125,14 @@ from ``np.random.default_rng([seed, SPAN_ALIGNMENT_STREAM])``, never the
 sampling stream, so the dataset is still the null dataset plus the plant and
 ``o`` is shared by every effect and φ > 0 at a seed and support. Both settings
 apply to ``orientation`` (and the null ``none``) under ``stage_span`` only; at
-three stages a bend out of the plane would change the intended ``shape``, and
+three stages a single-stage shift out of the plane would change the intended ``shape``, and
 magnitude and translation have no out-of-span version. Truth records the
 alignment, the support and a ``stage_span.out_of_span`` block (support size,
 available features, span layers, a direction identifier).
 
 **Planted scale (opt-in).** The null pooled SD does not depend on the plant,
 but the measurement's sample scaler estimates the *planted* population's pooled
-SD, which does: under the null scale the bend and the rotation change B's path
+SD, which does: under the null scale the single-stage shift and the feature reweighting change B's path
 length where the scaler looks. ``span_scale='planted'`` makes the edit exact
 there. From the null SD, each update standardizes the null configuration by the
 current SD, edits it, maps the plant back to analysed units and takes the
@@ -374,7 +380,7 @@ class SemiSyntheticTrajectoryParams:
         alignment = self.span_alignment
         if isinstance(alignment, int | float | np.integer | np.floating) and not isinstance(alignment, bool):
             if alignment == 0:
-                # Zero alignment is the in-span rotation: the hash-omitted spelling.
+                # Zero alignment is the reweighting within the stage program: the hash-omitted spelling.
                 object.__setattr__(self, "span_alignment", None)
         dispersion = self.group_dispersion_scale
         if isinstance(dispersion, int | float | np.integer | np.floating) and not isinstance(dispersion, bool):
@@ -927,7 +933,7 @@ def _magnitude_methyl(
     leaves interior vertices at the baseline effect, probing whether confining
     the scale reduces the shape co-movement seen with the all-stage variant.
     ``'joint'`` (default) scales every omic's δ by the same ``1 + e``: ``'all'`` is
-    size-pure within each omic block but rotates the *concatenated* trajectory
+    size-pure within each omic block but changes the direction of the *concatenated* trajectory
     (one block grew while the others did not), whereas ``'joint'`` is size-pure
     in the joint standardized space as well. None of the branches consumes
     randomness, so the RNG stream is identical across kinds.

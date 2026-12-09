@@ -239,7 +239,7 @@ def test_a_record_holds_seeds_truth_and_statistics_only(equal_record, smoke_sett
     assert record["n_samples"] == 200 and record["n_features"] == 498
     assert sum(sum(row) for row in record["cell_sizes"]) == 200
     assert set(record["truth"]) == {"signed_difference", "delta", "angle", "shape", "path_lengths", "squared_net"}
-    assert record["truth"]["angle"] == pytest.approx(45.0, abs=2.0)  # the planted rotation through the scalers
+    assert record["truth"]["angle"] == pytest.approx(45.0, abs=2.0)  # the planted reweighting through the scalers
     assert set(record["readings"]) == {"design"} and set(record["readings"]["design"]) == set(cec.TRACES)
     for trace in cec.TRACES:
         reading = record["readings"]["design"][trace]

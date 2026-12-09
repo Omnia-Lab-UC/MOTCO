@@ -497,8 +497,8 @@ motco analyze ... --permutation-strata stage
   `SimulationEvaluationParams.permutation_strata`.
 
 **Status: opt-in, not a reported test (`specificity_excess`).** The within-stage
-null holds size, including under stage-unequal dispersion, but on in-span
-rotations at a weak stage effect it adds off-target `delta` and `shape`
+null holds size, including under stage-unequal dispersion, but on feature
+reweightings within the stage program at a weak stage effect it adds off-target `delta` and `shape`
 rejections ([report](../reports/within-stage-permutation-2026-11-16.md);
 [measurement visibility](../measurement-visibility.md#the-permutation-null-unrestricted-or-within-stage)).
 The default is the unrestricted null, and a case study does not report
@@ -855,9 +855,10 @@ motco analyze ... --corrected-estimates cell
 
 **Status: a measurement without an interval claim (`undercoverage`).** The
 corrected values measure: the validation confirmed the pre-check's reading on
-fresh units, for a rotation inside or outside the span. The intervals of the
+fresh units, for a feature reweighting within the stage program or onto
+stage-constant features. The intervals of the
 path lengths and of `shape` covered wherever they were read, but the `angle`'s
-interval misses a planted rotation too often at 4 times the features and with
+interval misses a planted feature reweighting too often at 4 times the features and with
 covariates in the model, so no trace is validated and the intervals are not
 reported as such ([report](../reports/corrected-estimates-2026-12-09.md);
 [measurement visibility](../measurement-visibility.md#measuring-in-the-full-feature-space)).

@@ -238,7 +238,7 @@ intervals.
   one pass over the features, then `O(n²)` memory, whatever the feature count.
 - **Status: `undercoverage`.** The corrected values measure, and the intervals
   of the lengths and of `shape` covered in the validation. The `angle`'s
-  interval misses a planted rotation too often at some designs, so the
+  interval misses a planted feature reweighting too often at some designs, so the
   estimates carry no interval claim
   ([report](../reports/corrected-estimates-2026-12-09.md);
   [measurement visibility](../measurement-visibility.md#measuring-in-the-full-feature-space)).

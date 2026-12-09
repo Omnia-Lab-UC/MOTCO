@@ -25,17 +25,20 @@ failing unit is recorded without stopping its shard.
   base seed 2044: 500 replicates at ``n200`` and ``seaad``, 200 at
   ``seaad_weak`` (16,800 units).
 - ``group_dispersion``: ``n200`` with the second group's noise SD scaled by 1.5
-  and by 2, at first-group shares 0.5, 0.8 and 0.2, on the anchor, the
-  magnitude cell and the in-span 45° rotation (9,000 units).
+  and by 2, at first-group shares 0.5, 0.8 and 0.2, on the anchor, the 5 %
+  stage-effect scaling and the 45° feature reweighting within the stage
+  program (9,000 units).
 - ``stage_dispersion``: ``n200`` and ``seaad`` under the candidate comparison's
   ``last_narrow_strong`` and ``last_wide_strong`` stage patterns, on the anchor
-  and the in-span 45° rotation (4,000 units).
+  and the 45° feature reweighting within the stage program (4,000 units).
 - ``covariates``: the SEA-AD table with ``covariate_type_i_check``'s numeric and
   categorical covariates and their injection at its committed strengths, on the
-  anchor and the in-span 45° rotation, read with the covariates in the model
-  (judged) and without them (recorded) on one feature matrix (1,000 units).
+  anchor and the 45° feature reweighting within the stage program, read with
+  the covariates in the model (judged) and without them (recorded) on one
+  feature matrix (1,000 units).
 - ``width``: ``n200`` and ``seaad`` with ``null_feature_copies`` 3 and 15 (4 and
-  16 times the features), on the anchor and the 45° rotations at φ = 0 and 90
+  16 times the features), on the anchor and the 45° feature reweightings within
+  the stage program (φ = 0) and onto stage-constant features (φ = 90)
   (6,000 units). A design keeps its seeds at every width, so a unit's reference
   features are those of its ``equal`` unit.
 
@@ -52,7 +55,7 @@ counts and statistics only.
 
 1. *Reproduction.* ``reproduction_failed`` unless the rebuilt pre-check table
    equals the committed one and every profile is complete.
-2. *Measurement.* On the eight 45° rotation cells of ``n200`` and ``seaad`` in
+2. *Measurement.* On the eight 45° feature-reweighting cells of ``n200`` and ``seaad`` in
    ``equal``, the ``pooled`` angle must be resolved in at least 95 % of the
    units, have a median error within 4.5°, and beat the uncorrected angle's
    absolute error (median paired difference below zero and a one-sided
@@ -65,7 +68,7 @@ counts and statistics only.
    ``equal``, ``covariates``, ``width`` and ``real_noise``; ``group`` and
    ``cell`` also in ``group_dispersion``, and ``cell`` in ``stage_dispersion``.
    A family in which no reading is left does not hold (``unread``).
-4. *Usefulness*, per trace. On ``n200``'s four 45° rotation cells the median
+4. *Usefulness*, per trace. On ``n200``'s four 45° feature-reweighting cells the median
    width of the ``angle`` interval is at most 1.5 times 2·z·SD of the corrected
    angle's error over the cell's resolved units.
 5. *Labels.* A trace is ``validated`` (coverage in all its families, and
@@ -173,21 +176,21 @@ EQUAL_REPLICATES: dict[str, int] = {"n200": 500, "seaad": 500, "seaad_weak": 200
 FAMILY_REPLICATES = 500
 ANCHOR = "anchor"
 MAGNITUDE = "magnitude"
-ROTATION_IN_SPAN = "orient_e0.5_phi0"
-ROTATION_OUT_OF_SPAN = "orient_e0.5_phi90"
+REWEIGHTING_IN_PROGRAM = "orient_e0.5_phi0"
+REWEIGHTING_ONTO_CONSTANT = "orient_e0.5_phi90"
 GROUP_DISPERSION_SCALES: tuple[float, ...] = (1.5, 2.0)
 GROUP_DISPERSION_SHARES: tuple[float, ...] = (0.5, 0.8, 0.2)
-GROUP_DISPERSION_CELLS: tuple[str, ...] = (ANCHOR, MAGNITUDE, ROTATION_IN_SPAN)
+GROUP_DISPERSION_CELLS: tuple[str, ...] = (ANCHOR, MAGNITUDE, REWEIGHTING_IN_PROGRAM)
 STAGE_DISPERSION_DESIGNS: tuple[str, ...] = ("n200", "seaad")
 STAGE_DISPERSION_PATTERNS: tuple[str, ...] = csc.STRONG_PATTERNS
-STAGE_DISPERSION_CELLS: tuple[str, ...] = (ANCHOR, ROTATION_IN_SPAN)
+STAGE_DISPERSION_CELLS: tuple[str, ...] = (ANCHOR, REWEIGHTING_IN_PROGRAM)
 COVARIATE_DESIGN = "seaad"
-COVARIATE_CELLS: tuple[str, ...] = (ANCHOR, ROTATION_IN_SPAN)
+COVARIATE_CELLS: tuple[str, ...] = (ANCHOR, REWEIGHTING_IN_PROGRAM)
 COVARIATE_MODELS: tuple[str, ...] = ("covariates", "no_covariates")
 DESIGN_MODEL = "design"
 WIDTH_DESIGNS: tuple[str, ...] = ("n200", "seaad")
 WIDTHS: tuple[int, ...] = (4, 16)
-WIDTH_CELLS: tuple[str, ...] = (ANCHOR, ROTATION_IN_SPAN, ROTATION_OUT_OF_SPAN)
+WIDTH_CELLS: tuple[str, ...] = (ANCHOR, REWEIGHTING_IN_PROGRAM, REWEIGHTING_ONTO_CONSTANT)
 UNITS_EXPECTED: dict[str, int] = {
     "reproduction": 4400,
     "equal": 16800,
@@ -1717,7 +1720,7 @@ def reproduction_reading(
 
 
 def measurement_reading(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
-    """Step 2: the pre-check's rule on the eight 45° rotation cells of ``n200`` and ``seaad``."""
+    """Step 2: the pre-check's rule on the eight 45° feature-reweighting cells of ``n200`` and ``seaad``."""
 
     level = MEASUREMENT_LEVEL / (len(MEASUREMENT_DESIGNS) * len(MEASUREMENT_CELLS))
     cells: dict[str, dict[str, Any]] = {}

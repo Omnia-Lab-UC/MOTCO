@@ -354,8 +354,8 @@ options:
                         only. Moves only the null; not available with --span-
                         split-test or --interaction-scan. The pilot read
                         specificity_excess: it holds size but adds off-target
-                        delta and shape on rotations, so it is not a test to
-                        report. Default: off (unrestricted draws)
+                        delta and shape on feature reweightings, so it is not
+                        a test to report. Default: off (unrestricted draws)
   --span-split-test     Also test the group x stage interaction of the
                         standardized features inside the fitted PLS span and
                         in its orthogonal complement (pseudo-F, RRPP draws at

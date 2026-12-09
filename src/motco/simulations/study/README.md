@@ -38,7 +38,7 @@ For each cell in the grid × replicate, the runner:
 | `none`        | Type I baseline (identical groups). Always added by the enumerator.   |
 | `translation` | Negative control — constant location offset (no geometry change).     |
 | `magnitude`   | Power probe for `delta` (uniformly scales every step).                |
-| `orientation` | Power probe for `angle` (global feature permutation = rotation).      |
+| `orientation` | Power probe for `angle` (feature relocation: a global feature permutation). |
 | `shape`       | Power probe for `shape` (perturbs interior-stage overlaps).           |
 
 Reports cover three views:

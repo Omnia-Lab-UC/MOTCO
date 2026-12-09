@@ -201,7 +201,7 @@ On the workstation, 10 workers, BLAS pinned in the shell, from the worktree at `
 ### What the run found that the plan did not expect
 
 - **Real noise holds no resolved estimate.** The plan expected coverage readings on both exports. At their designs the stage signal is below the full-space noise, so the family is unread and no trace can be validated, whatever the simulated families read.
-- **The `angle`'s interval fails between the two widths it was designed on.** Probe 4 read it at the reference width and at 16 times the features. The validation added 4 times the features, where the noise has about 32 effective dimensions, and there it misses planted rotations in 7.8–9.1 % of the units, on one side.
+- **The `angle`'s interval fails between the two widths it was designed on.** Probe 4 read it at the reference width and at 16 times the features. The validation added 4 times the features, where the noise has about 32 effective dimensions, and there it misses planted feature reweightings in 7.8–9.1 % of the units, on one side.
 - **Covariates cost resolution and coverage at 80 samples.** The `angle` is resolved in 207–209 of 500 units and misses in 20 of 209 under one trace. The `cell` trace holds there at its bound (16 of 200).
 
 ### The second run (2026-12-09, 15:07–16:02), which the committed aggregates are
