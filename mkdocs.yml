@@ -23,6 +23,7 @@ nav:
   - Glossary: glossary.md
   - Study Reports:
     - Measurement visibility:
+      - Bias-corrected estimates (2026-12-09): reports/corrected-estimates-2026-12-09.md
       - Candidates at feature count (2026-12-02): reports/candidate-feature-count-2026-12-02.md
       - Feature count (2026-12-01): reports/feature-count-2026-12-01.md
       - The dispersion excess, diagnosed (2026-11-30): reports/dispersion-diagnosis-2026-11-30.md

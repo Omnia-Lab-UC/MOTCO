@@ -1,0 +1,35 @@
+{
+ "complete": true,
+ "completed_units": 2499,
+ "core_hours": 0.39581291508222116,
+ "duplicate_records": 0,
+ "expected_units": 2500,
+ "failed_units": 1,
+ "failures": [
+  {
+   "cell": "anchor",
+   "design": "adni_n80",
+   "error_message": "Row <masked> has leverage 1 in the model: the model fits it exactly, so it cannot be deleted for the jackknife.",
+   "error_type": "ValueError",
+   "family": "real_noise",
+   "replicate": 369
+  }
+ ],
+ "families": {
+  "real_noise": {
+   "completed_units": 2499,
+   "core_hours": 0.39581291508222116,
+   "expected_units": 2500,
+   "failed_units": 1,
+   "missing_units": 0,
+   "recorded_units": 2500,
+   "seconds_median": 0.2135503774998142
+  }
+ },
+ "missing_units": 0,
+ "profile": "real_noise",
+ "recorded_units": 2500,
+ "replicate_cap": null,
+ "settings_hash": "99775a3af12ac7237094dd96f1ab007bd8005751183dbe4cb8bce6c14528cade",
+ "unexpected_records": 0
+}

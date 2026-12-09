@@ -1,0 +1,16 @@
+profile,family,design,cell,model,statistic,units,common_resolved,pooled_error_mean,pooled_error_sd,pooled_width_median,pooled_misses,group_error_mean,group_error_sd,group_width_median,group_misses,cell_error_mean,cell_error_sd,cell_width_median,cell_misses
+real_noise,real_noise,seaad_cohort30,anchor,design,signed_difference,500,0,,,,0,,,,0,,,,0
+real_noise,real_noise,seaad_cohort30,anchor,design,angle,500,0,,,,0,,,,0,,,,0
+real_noise,real_noise,seaad_cohort30,anchor,design,shape,500,0,,,,0,,,,0,,,,0
+real_noise,real_noise,adni_n80,anchor,design,signed_difference,499,0,,,,0,,,,0,,,,0
+real_noise,real_noise,adni_n80,anchor,design,angle,499,0,,,,0,,,,0,,,,0
+real_noise,real_noise,adni_n80,anchor,design,shape,499,0,,,,0,,,,0,,,,0
+real_noise,real_noise,adni_n200,anchor,design,signed_difference,500,0,,,,0,,,,0,,,,0
+real_noise,real_noise,adni_n200,anchor,design,angle,500,0,,,,0,,,,0,,,,0
+real_noise,real_noise,adni_n200,anchor,design,shape,500,0,,,,0,,,,0,,,,0
+real_noise,real_noise,adni_n500,anchor,design,signed_difference,500,0,,,,0,,,,0,,,,0
+real_noise,real_noise,adni_n500,anchor,design,angle,500,0,,,,0,,,,0,,,,0
+real_noise,real_noise,adni_n500,anchor,design,shape,500,0,,,,0,,,,0,,,,0
+real_noise,real_noise,adni_cohort,anchor,design,signed_difference,500,0,,,,0,,,,0,,,,0
+real_noise,real_noise,adni_cohort,anchor,design,angle,500,0,,,,0,,,,0,,,,0
+real_noise,real_noise,adni_cohort,anchor,design,shape,500,0,,,,0,,,,0,,,,0
