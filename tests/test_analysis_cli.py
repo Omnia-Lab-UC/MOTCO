@@ -607,3 +607,112 @@ def test_analyze_without_interaction_scan_prints_no_line(tmp_path: Path, analyze
     record = json.loads((out_dir / "result.json").read_text())
     assert "interaction_scan" not in record and "interaction_scan" not in record["params"]
     assert not (out_dir / "interaction_scan.csv").exists()
+
+
+# ── Bias-corrected estimates (--corrected-estimates) ─────────────────────────
+
+
+def test_analyze_with_corrected_estimates(tmp_path: Path, analyze_files, capsys: pytest.CaptureFixture) -> None:
+    from motco.analysis import TrajectoryAnalysisParams, analyze_trajectories
+    from tests.test_analysis import make_dataset
+
+    out_dir = tmp_path / "out"
+    main(_analyze_args(analyze_files, out_dir, "--stage-order", ",".join(STAGES), "--forced-components", "2",
+                       "--corrected-estimates", "cell"))
+    record = json.loads((out_dir / "result.json").read_text())
+    direct = analyze_trajectories(
+        make_dataset(),
+        TrajectoryAnalysisParams(forced_components=2, corrected_estimates="cell",
+                                 cv2_splits=3, cv1_splits=2, n_repeats=2, max_components=5),
+    )
+    block = record["corrected_estimates"]
+    # The command reads the blocks back from CSV, so the features differ in their last digits.
+    _assert_close(block, direct.record["corrected_estimates"])
+    assert block["trace"] == "cell" and record["params"]["corrected_estimates"] == "cell"
+    printed = capsys.readouterr().out
+    angle, signed = block["angle"], block["signed_difference"]
+    assert (
+        "Corrected angle (full feature space, cell trace, level 0.95; measured, not tested): "
+        f"{angle['corrected']:.4g} deg, interval {angle['interval'][0]:.4g} to {angle['interval'][1]:.4g}; "
+        f"uncorrected {angle['uncorrected']:.4g} deg"
+    ) in printed
+    assert (
+        "Corrected path-length difference (first group minus second): "
+        f"{signed['corrected']:.4g}, interval {signed['interval'][0]:.4g} to {signed['interval'][1]:.4g}; "
+        f"uncorrected {signed['uncorrected']:.4g}"
+    ) in printed
+    assert "p = " not in printed  # no permutation was asked for, and the estimates carry no p-value
+
+
+def test_analyze_without_corrected_estimates_writes_the_same_files(tmp_path: Path, analyze_files,
+                                                                   capsys: pytest.CaptureFixture) -> None:
+    common = ("--stage-order", ",".join(STAGES), "--forced-components", "2", "--permutations", "19", "--seed", "1")
+    main(_analyze_args(analyze_files, tmp_path / "plain", *common))
+    plain_printed = capsys.readouterr().out
+    main(_analyze_args(analyze_files, tmp_path / "with", *common, "--corrected-estimates", "pooled"))
+    assert "Corrected angle" not in plain_printed
+    plain = json.loads((tmp_path / "plain" / "result.json").read_text())
+    with_block = json.loads((tmp_path / "with" / "result.json").read_text())
+    assert "corrected_estimates" not in plain and "corrected_estimates" not in plain["params"]
+    assert with_block["params"].pop("corrected_estimates") == "pooled"
+    assert with_block.pop("corrected_estimates")["trace"] == "pooled"
+    for record in (plain, with_block):
+        record["measurement"].pop("runtime_seconds")
+    assert with_block == plain
+    assert sorted(path.name for path in (tmp_path / "with").iterdir()) == sorted(
+        path.name for path in (tmp_path / "plain").iterdir()
+    )
+    for name in ("latent_scores.csv", "pls_loadings.csv", "stage_means.csv"):
+        assert (tmp_path / "with" / name).read_bytes() == (tmp_path / "plain" / name).read_bytes()
+
+
+def test_analyze_corrected_estimates_unresolved_is_printed(tmp_path: Path, capsys: pytest.CaptureFixture) -> None:
+    rng = np.random.default_rng(31)
+    rows, values = [], []
+    for stage in STAGES:
+        for group in ("F", "M"):
+            for replicate in range(8):
+                rows.append((f"{group}_{stage}_{replicate}", group, stage))
+                values.append(rng.normal(size=30))  # no stage signal: nothing is above its noise
+    ids = [row[0] for row in rows]
+    files = {"meta": tmp_path / "meta.csv", "rna": tmp_path / "rna.csv", "atac": tmp_path / "atac.csv"}
+    pd.DataFrame({"donor": ids, "Sex": [r[1] for r in rows], "ADNC": [r[2] for r in rows]}).to_csv(
+        files["meta"], index=False
+    )
+    frame = pd.DataFrame(np.asarray(values), index=ids, columns=[f"g{j}" for j in range(30)]).rename_axis("donor")
+    frame.iloc[:, :15].to_csv(files["rna"])
+    frame.iloc[:, 15:].to_csv(files["atac"])
+    main(_analyze_args(files, tmp_path / "out", "--stage-order", ",".join(STAGES), "--forced-components", "2",
+                       "--corrected-estimates", "pooled"))
+    block = json.loads((tmp_path / "out" / "result.json").read_text())["corrected_estimates"]
+    assert block["angle"]["resolved"] is False and block["signed_difference"]["resolved"] is False
+    printed = capsys.readouterr().out
+    assert f"unresolved ({block['angle']['reason']}); uncorrected {block['angle']['uncorrected']:.4g} deg" in printed
+    assert f"unresolved ({block['signed_difference']['reason']}); uncorrected" in printed
+
+
+def test_analyze_corrected_estimates_with_pc1_exits(tmp_path: Path, analyze_files) -> None:
+    with pytest.raises(SystemExit, match="the corrected angle is the net-displacement angle") as exc:
+        main(_analyze_args(analyze_files, tmp_path / "out", "--stage-order", ",".join(STAGES),
+                           "--corrected-estimates", "group", "--orientation-estimator", "pc1"))
+    assert exc.value.code != 0
+    assert not (tmp_path / "out").exists()
+
+
+def test_analyze_unknown_corrected_estimates_exits(tmp_path: Path, analyze_files,
+                                                   capsys: pytest.CaptureFixture) -> None:
+    with pytest.raises(SystemExit) as exc:
+        main(_analyze_args(analyze_files, tmp_path / "out", "--stage-order", ",".join(STAGES),
+                           "--corrected-estimates", "stage"))
+    assert exc.value.code != 0
+    assert "stage" in capsys.readouterr().err
+    assert not (tmp_path / "out").exists()
+
+
+def test_analyze_help_states_that_the_estimates_do_not_test(capsys: pytest.CaptureFixture) -> None:
+    with pytest.raises(SystemExit) as exc:
+        main(["analyze", "--help"])
+    assert exc.value.code == 0
+    shown = " ".join(capsys.readouterr().out.split())
+    assert "--corrected-estimates {pooled,group,cell}" in shown
+    assert "The estimates measure and do not test" in shown

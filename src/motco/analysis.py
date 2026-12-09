@@ -66,6 +66,14 @@ scan's familywise error equally between the declared blocks (Bonferroni over
 within-block step-downs), so a large or heavy-tailed block no longer sets
 every block's bar; only the scan's p-values and hits move.
 
+``TrajectoryAnalysisParams.corrected_estimates`` additionally measures the two
+trajectories in the full standardized feature space with the noise of the
+sample geometry removed
+(:func:`motco.stats.corrected.estimate_corrected_difference`), under one noise
+trace, one per group or one per group × stage cell. The estimates and their
+intervals are recorded in a ``corrected_estimates`` block; they draw no
+permutation and carry no p-value, and every other output is unchanged.
+
 :func:`write_analysis_outputs` writes the result as plain JSON/CSV (record,
 latent scores, PLS loadings, latent stage means and, when requested, the
 attribution tables and the scan table) — the fitted estimator is never pickled.
@@ -118,6 +126,7 @@ from motco.simulations.preprocessing import (
     transform_blocks,
 )
 from motco.stats.attribution import OrientationAttributionResult, write_attribution_outputs
+from motco.stats.corrected import MIN_CELL_SIZE, estimate_corrected_difference
 from motco.stats.design import (
     CONDITIONING_KINDS,
     CovariateDesign,
@@ -138,6 +147,10 @@ MISSING_COVARIATE_POLICIES: tuple[str, ...] = ("error", "complete_case")
 
 #: Version of the JSON-safe analysis record contract.
 ANALYSIS_SCHEMA_VERSION = 1
+
+#: Noise traces the bias-corrected estimates can be read under: one for every sample, one per group, or one
+#: per group × stage cell.
+CORRECTED_ESTIMATE_TRACES: tuple[str, ...] = ("pooled", "group", "cell")
 
 #: Units each declared transform yields, as recorded per block.
 _TRANSFORM_UNITS: dict[str, str] = {"identity": "as_supplied", "beta_to_mvalue": "mvalue"}
@@ -543,6 +556,26 @@ class TrajectoryAnalysisParams:
     where stage dispersion is unequal, but adds off-target ``delta`` and
     ``shape`` rejections on in-span rotations, so it stays an opt-in null that
     a case study does not report as its test.
+
+    ``corrected_estimates`` (``None``, ``"pooled"``, ``"group"`` or ``"cell"``)
+    adds the bias-corrected trajectory estimates in the full feature space
+    (:func:`motco.stats.corrected.estimate_corrected_difference`): the path
+    lengths, their difference, the net-displacement ``angle`` and ``shape`` of
+    the joint standardized features (block-weighted when a weighting is set),
+    read from the Gram matrix of the LS means minus its noise excess, with the
+    full trajectory model and its covariates. The value names the noise trace:
+    one for every sample, one per group, or one per group × stage cell. Each
+    estimate carries an interval or is reported as unresolved; nothing is
+    permuted and no p-value is given, so the estimates measure and do not
+    test. It reads the features before the latent fit, so it combines with
+    every other option and leaves every other output unchanged. It is rejected
+    with ``orientation_estimator="pc1"`` (the corrected angle is the
+    net-displacement angle), with an unknown value, and with a group × stage
+    cell of fewer than three samples, all before any fitting; it is omitted
+    from :meth:`to_dict` while ``None``. The validation of 2026-12-09 read
+    ``undercoverage``: the corrected values measure, and the ``angle``'s
+    interval misses a planted rotation too often at some designs, so the
+    block is a measurement without an interval claim.
     """
 
     permutations: int = 0
@@ -567,8 +600,21 @@ class TrajectoryAnalysisParams:
     interaction_scan_by_block: bool = False
     latent_coordinates: str | None = None
     permutation_strata: str | None = None
+    corrected_estimates: str | None = None
 
     def __post_init__(self) -> None:
+        trace = self.corrected_estimates
+        if trace is not None:
+            if trace not in CORRECTED_ESTIMATE_TRACES:
+                raise TrajectoryAnalysisError(
+                    f"Unknown corrected_estimates {trace!r}; allowed: {list(CORRECTED_ESTIMATE_TRACES)} or None."
+                )
+            if self.orientation_estimator == "pc1":
+                raise TrajectoryAnalysisError(
+                    f"corrected_estimates={trace!r} cannot be combined with orientation_estimator='pc1': the "
+                    "corrected angle is the net-displacement angle. Use orientation_estimator='net_displacement' "
+                    "or drop corrected_estimates."
+                )
         strata = self.permutation_strata
         if strata is not None:
             if strata not in PERMUTATION_STRATA:
@@ -685,6 +731,9 @@ class TrajectoryAnalysisParams:
         if self.permutation_strata is None:
             # Absent means the unrestricted null (0.24.0): its resolved parameters stay byte-identical.
             data.pop("permutation_strata")
+        if self.corrected_estimates is None:
+            # Absent means no full-space estimates (0.29.0): its resolved parameters stay byte-identical.
+            data.pop("corrected_estimates")
         return data
 
     @property
@@ -793,9 +842,18 @@ def analyze_trajectories(
     coordinates, ``pls_loadings`` stays the fitted model's, and the record's
     ``measurement`` block gains ``latent_coordinates`` (the value and the
     measured dimension).
+
+    ``params.corrected_estimates`` adds a ``corrected_estimates`` block after
+    ``measurement`` and any ``span_split`` and ``interaction_scan`` block: the
+    bias-corrected path lengths, their difference, ``angle`` and ``shape`` of
+    the joint features the latent space is fitted on, with the full trajectory
+    model, under the named noise trace. It needs no permutation and carries no
+    p-value.
     """
 
     params = params or TrajectoryAnalysisParams()
+    if params.corrected_estimates is not None:
+        _require_corrected_estimate_cells(dataset, params.corrected_estimates)
     if params.latent_coordinates is not None and len(dataset.stage_order) < 3:
         raise TrajectoryAnalysisError(
             f"latent_coordinates={params.latent_coordinates!r} needs at least three stages: its subspace has "
@@ -830,6 +888,10 @@ def analyze_trajectories(
     design = inputs.design
     group_levels, stage_levels = inputs.group_levels, inputs.stage_levels
     model_full, model_reduced, ls_means = inputs.model_full, inputs.model_reduced, inputs.ls_means
+    # Read before the latent fit: the estimates use the features and the full model only.
+    corrected_record = (
+        _corrected_estimates_record(dataset, inputs, params) if params.corrected_estimates is not None else None
+    )
 
     integration_params: dict[str, Any] = {
         "cv1_splits": params.cv1_splits,
@@ -1022,6 +1084,7 @@ def analyze_trajectories(
         },
         **({"span_split": span_split_record} if span_split_record is not None else {}),
         **({"interaction_scan": scan_record} if scan_record is not None else {}),
+        **({"corrected_estimates": corrected_record} if corrected_record is not None else {}),
         "params": params.to_dict(),
         "software": _software_versions(),
         "attribution": attribution_record,
@@ -1284,6 +1347,70 @@ def _span_split_record(
     payload = result.to_dict()
     payload["draws_match_rrpp"] = params.n_jobs in (None, 1)
     return payload
+
+
+def _require_corrected_estimate_cells(dataset: TrajectoryDataset, trace: str) -> None:
+    """Refuse the corrected estimates on a design whose jackknife cannot delete a sample of every cell."""
+
+    groups = dataset.metadata[dataset.group_col].astype(str)
+    stages = dataset.metadata[dataset.stage_col].astype(str)
+    for group in dataset.groups:
+        for stage in dataset.stages:
+            size = int(((groups == group) & (stages == stage)).sum())
+            if size < MIN_CELL_SIZE:
+                raise TrajectoryAnalysisError(
+                    f"corrected_estimates={trace!r} needs at least {MIN_CELL_SIZE} samples in every group × stage "
+                    f"cell for its delete-one jackknife; cell ({group!r}, {stage!r}) has {size}."
+                )
+
+
+def _corrected_estimate_strata(dataset: TrajectoryDataset, trace: str) -> np.ndarray | None:
+    """One label per sample for the noise traces: none, the group, or the group × stage cell."""
+
+    if trace == "pooled":
+        return None
+    groups = dataset.metadata[dataset.group_col].astype(str).to_numpy()
+    if trace == "group":
+        return groups
+    stages = dataset.metadata[dataset.stage_col].astype(str).to_numpy()
+    labels = np.asarray([f"{group} × {stage}" for group, stage in zip(groups, stages)], dtype=object)
+    if len(set(labels.tolist())) != len(set(zip(groups.tolist(), stages.tolist()))):
+        raise TrajectoryAnalysisError(
+            "corrected_estimates='cell' cannot label the group × stage cells: two cells share the label "
+            "'<group> × <stage>'. Rename a group or a stage so that the labels differ."
+        )
+    return labels
+
+
+def _corrected_estimates_record(
+    dataset: TrajectoryDataset, inputs: _TrajectoryInputs, params: TrajectoryAnalysisParams
+) -> dict[str, Any]:
+    """The bias-corrected full-space estimates on the analysed features, as the ``corrected_estimates`` block.
+
+    The features are the ones the latent space is fitted on (block-weighted
+    when a weighting is set), with the full trajectory model and LS-mean rows,
+    covariates included. The block is the estimator's own mapping after the
+    trace setting, the metric and the groups in the contrast's order.
+    """
+
+    trace = params.corrected_estimates
+    assert trace is not None
+    try:
+        estimate = estimate_corrected_difference(
+            inputs.features.to_numpy(dtype=float),
+            inputs.model_full,
+            inputs.ls_means,
+            inputs.design.contrast,
+            strata=_corrected_estimate_strata(dataset, trace),
+        )
+    except ValueError as exc:
+        raise TrajectoryAnalysisError(f"Corrected estimates: {exc}") from exc
+    metric = (
+        "standardized"
+        if params.block_weighting is None
+        else f"standardized, block-weighted ({params.block_weighting})"
+    )
+    return {"trace": trace, "metric": metric, "group_levels": inputs.group_levels, **estimate.to_dict()}
 
 
 def _unweighted_features(

@@ -19,6 +19,9 @@ interaction
     per-feature scan combined by the maximum F with step-down max-T adjusted p-values.
 attribution
     Feature attribution for two-group trajectories in a shared PLS space.
+corrected
+    Bias-corrected trajectory estimates in the full feature space: the Gram matrix of the LS means minus
+    its closed-form noise excess, with jackknife intervals. They measure and do not test.
 """
 
 from .attribution import (  # noqa: F401
@@ -37,6 +40,14 @@ from .attribution import (  # noqa: F401
     attribution_frames,
     run_orientation_attribution,
     write_attribution_outputs,
+)
+from .corrected import (  # noqa: F401
+    CorrectedDifference,
+    GramStatistics,
+    LSMeanGram,
+    estimate_corrected_difference,
+    gram_statistics,
+    ls_mean_gram,
 )
 from .design import build_ls_means, center_matrix, get_model_matrix  # noqa: F401
 from .interaction import (  # noqa: F401
@@ -109,6 +120,13 @@ __all__ = [
     "InteractionSplitResult",
     "interaction_feature_scan",
     "interaction_split_test",
+    # corrected
+    "CorrectedDifference",
+    "GramStatistics",
+    "LSMeanGram",
+    "estimate_corrected_difference",
+    "gram_statistics",
+    "ls_mean_gram",
     # snf
     "SNF",
     "get_affinity_matrix",
