@@ -65,6 +65,8 @@ the run, and the report states it in full.
 | gain | A cell where a candidate rejects more often than production by the run's paired test. |
 | leads | In a comparison with the per-feature test: one side rejects more often by a paired exact test with a 0.10 margin. A cell where neither leads is unresolved. |
 | `scan`, `fdr`, `total` | The three readings of the per-feature interaction test: its maximum under max-T permutation, any Benjamini–Hochberg discovery at 0.05, and its sum. |
+| resolved | Of a bias-corrected statistic: the corrected squared lengths it is built from are at least twice their jackknife standard error. An unresolved statistic has no corrected value and no interval. |
+| trace | The noise term the bias-corrected estimates subtract: one for every sample (`pooled`), one per group (`group`) or one per group × stage cell (`cell`). |
 | recorded, not judged | Measured and reported, but outside the decision the run fixed in advance. |
 | item N, open item N | A finished change in the [history](history.md#done), and an entry of the roadmap's [Open list](roadmap.md#open). |
 
@@ -148,6 +150,7 @@ Each label is listed with the item that returned it; the roadmap's
 | `small_cells` | 27 | That excess follows very small cells, not unbalance. |
 | `dispersion_excess` | 27 | A difference in the groups' noise dispersion alone loses size. |
 | `reference_failed` | 29 | The basis meant as a reference lost size itself, so the source of the dispersion excess is unread. |
+| `undercoverage` | 32 | The bias-corrected estimates measure, but an interval misses the truth more often than its level in a family it is judged in (the `angle`'s, at 4 times the features and with covariates), so they carry no interval claim. |
 
 ### Pre-checks of open items
 

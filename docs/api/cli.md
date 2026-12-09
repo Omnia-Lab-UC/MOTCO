@@ -283,6 +283,7 @@ usage: motco analyze [-h] --block NAME=PATH [--transform NAME=KIND] --metadata
                      [--residual-correction {df,leverage}]
                      [--permutation-strata {stage}] [--span-split-test]
                      [--interaction-scan] [--interaction-scan-by-block]
+                     [--corrected-estimates {pooled,group,cell}]
                      [--min-components MIN_COMPONENTS]
                      [--block-weighting {equal_variance,mfa}]
                      [--sparsity {joint,block}] [--sparsity-ladder F1,F2,...]
@@ -371,6 +372,21 @@ options:
                         block step-downs), so a large or heavy-tailed block
                         does not set every block's bar. Requires
                         --interaction-scan. Default: off (one joint maximum)
+  --corrected-estimates {pooled,group,cell}
+                        Also measure the two trajectories in the full
+                        standardized feature space with the noise of the
+                        sample geometry removed: path lengths, their
+                        difference, angle and shape from the Gram matrix of
+                        the LS means minus its noise excess, each with an
+                        interval or reported as unresolved. The value names
+                        the noise trace: one for every sample (pooled), one
+                        per group, or one per group x stage cell. The
+                        estimates measure and do not test: no permutation is
+                        drawn and no p-value is given. The validation read
+                        undercoverage (the angle's interval), so the intervals
+                        carry no coverage claim. Needs the net-displacement
+                        estimator and three samples in every cell. Default:
+                        off
   --min-components MIN_COMPONENTS
                         Rank floor of the cross-validated latent space: CV
                         considers ranks MIN..MAX-1 (default: 2; 1 restores the
@@ -424,6 +440,7 @@ with an `Error: …` message before anything is fitted. The options that cannot 
 - `--latent-adjustment` needs a covariate flag, and is rejected with `--span-split-test`;
 - `--permutation-strata stage` is rejected with `--span-split-test` and `--interaction-scan`;
 - `--interaction-scan-by-block` needs `--interaction-scan`;
+- `--corrected-estimates` is rejected with `--orientation-estimator pc1`;
 - `--sparsity-ladder` needs `--sparsity`.
 
 Covariates are declared in flag order across `--covariate` and

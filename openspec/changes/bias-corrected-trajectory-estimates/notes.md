@@ -121,3 +121,102 @@ The user approved the proposal as written on 2026-12-03, after the three decisio
 - a failure on real noise demotes a trace to `simulation_only` and does not veto it.
 
 Nothing is implemented. Rule version 1 can still be amended before any validation unit runs.
+
+## Implementation (from 2026-12-09)
+
+Worktree `/home/tomas/Documents/Repos/MOTCO-bcte`, branch `feat/corrected-estimates`, off `main` at `3289f8d`. The package version becomes 0.30.0.
+
+### Choices the artifacts left open
+
+- **The jackknife's cells are read from the model.** `estimate_corrected_difference` has no cell argument in design D1, but the stratified jackknife needs each sample's group × stage cell. A row belongs to the LS mean whose row it equals on the columns that differ between the LS-mean rows, which is its cell for a dummy-coded design with covariates held at one reference row. A row that equals none or several raises. An optional `cells=` (one label per row) overrides the reading, for a coding the rule cannot read. `motco analyze` does not pass it.
+- **Statistics with no value.** A statistic whose corrected value is undefined in the sample, or in a delete-one sample (so that its standard error is undefined), is reported as unresolved with that reason. At the default floor this cannot happen to a statistic whose squared lengths are resolved, except by rounding.
+- **The angle's `standard_error` is `None`.** Its interval is built on the cosine, whose corrected value and standard error are given beside it (`angle.cosine` in the mapping).
+- **The record block** is `{"trace", "metric", "group_levels"}` followed by the estimator's own mapping. The trace strata are labelled with the group names, and for `cell` with `"<group> × <stage>"`.
+- **The estimates are computed before the latent fit**, so an error of the estimator (a row of leverage 1, for example) stops the analysis before any fit.
+
+### An observation on the pre-check's shape rule (not changed)
+
+`gram_statistics` reads `shape` from each group's centred configuration after clipping its negative eigenvalues, and leaves `shape` without a value when no positive energy remains (`total <= 0.0`). A centred configuration always has one eigenvalue that is zero up to rounding. When every other eigenvalue of a corrected configuration is negative, the reading depends on the sign of that rounding-size eigenvalue: `None` when it is not positive, and a value computed from it otherwise. On 2,000 constructed negative semi-definite configurations the rule returned `None` in 1,051 and the value 1.414 (√2, no overlap) in 949.
+
+- **Where it shows.** Only where a corrected configuration has no positive energy, which is the weak design: in the committed pre-check table `shape_available` is 66–78 of 100 at `seaad_weak` and 100 everywhere else. Some of those available shapes are therefore rounding readings.
+- **Why it is kept.** Design D1 moves the estimator unchanged, and the validation must rebuild the committed table byte for byte. A relative threshold would change `shape_available` and the shape medians at `seaad_weak`, so the table could not be rebuilt.
+- **What shields the estimates.** `estimate_corrected_difference` reports `shape` only when every squared stage step of both groups is resolved, and a configuration with resolved steps has positive energy.
+- **What depends on it.** The byte-for-byte reproduction holds on one machine and one LAPACK build. On another, `shape_available` at `seaad_weak` may differ.
+
+### The validation driver: what the artifacts left open
+
+- **A family with no reading left.** Rule version 1 sets aside a reading with fewer than 100 resolved units, and does not say what a family means when every one of its readings is set aside. The driver reads such a family as `unread`, which does not hold: a trace cannot be `validated` on real noise where no interval was read. The settings record it (`decision.family_without_readings`). The local smoke (below) shows this is the likely case for `real_noise`, so the choice was put to the user before any validation unit ran.
+- **A complete profile** has no missing and no duplicated unit. A failed unit is recorded with its error and listed in the accounting; it does not make the profile incomplete.
+- **A miss** is a truth outside the interval by more than the pre-check's identity tolerances (1e-8 relative for the lengths, 1e-4° for the angle, 1e-6 for the shape), so that a population angle of 0° that rounding reads as 1e-6° does not miss an interval that ends at 0°.
+- **The measurement criterion** is the pre-check's: beside the Wilcoxon test at 0.05 / 8, the median paired difference of the absolute errors must be below zero.
+- **SEA-AD's label draws** are fresh: `plasmode_check.draw_labels` at this run's base seed 2044 with the stream name `paper`. ADNI's units are the anchor's own, through `adni_anchor_check.build_unit` on the anchor's committed base seed, attempts and design points.
+- **Wide units.** `estimate_difference` decomposes a features × features matrix, which takes 16 s at 1,992 features and minutes at 7,968. Above the harness's column threshold (1,000) the identity check reads the LS means through `geometry_from_means`, the harness's own route for wide means.
+- **Group dispersion designs** are named `n200_r<share>_s<scale>` and stage dispersion designs `<design>_<pattern>`, each with its own seeds. Width designs are named `<design>_w<width>` and keep the seeds of `<design>`.
+- **Imports.** The stage patterns come from `candidate_simulation_check`. The group-dispersion and width designs are written in the driver (two generator keys and one), so `group_dispersion_check` and `feature_count_check` are not imported.
+
+### Local smoke (task 4.1, 2026-12-09)
+
+On the workstation (16 threads), BLAS pinned to one thread in the shell, MOTCO 0.30.0 from the worktree. Scratch directories outside the repository; nothing committed.
+
+- **`simulation`, `--reps 1`, 8 workers:** 126 units (44 + 42 + 18 + 8 + 2 + 12), 0 failed, 11.6 s wall and 71 CPU-seconds. `merge` and `decide` ran; the verdict was `reproduction_failed` on the smoke's size alone (44 of 4,400 units).
+- **`real_noise`, `--reps 2`, 5 workers, both exports read in place:** 10 units, 0 failed, 3.1 s wall. Every export file's sha256 equalled its parent's committed settings.
+- **The package rebuilds the pre-check's unit records bit for bit** on 28 sampled units (23 of them at `seaad_weak`).
+
+Median seconds per unit, with 8 workers running:
+
+| family | units | seconds per unit | core-hours |
+|---|---|---|---|
+| `reproduction` | 4,400 | 0.35 | 0.43 |
+| `equal` | 16,800 | 0.34 | 1.59 |
+| `group_dispersion` | 9,000 | 0.40 | 1.00 |
+| `stage_dispersion` | 4,000 | 0.39 | 0.43 |
+| `covariates` | 1,000 | 0.43 | 0.12 |
+| `width` | 6,000 | 2.2 (about 1 at width 4, 3 at width 16) | 3.67 |
+| `real_noise`, SEA-AD | 500 | 0.33 | 0.05 |
+| `real_noise`, ADNI | 2,000 | 0.16 / 0.15 / 0.20 / 1.1 at 80 / 200 / 500 / 1,501 | 0.22 |
+
+- **Projection:** about 7.5 core-hours in all (7.2 simulated, 0.3 on real noise), against the proposal's estimate of 20–40. Records take about 6 KB per unit, 250 MB in all.
+- **Workers for the full run:** 10 of the 16 threads, so about 45 minutes of wall time for `simulation` and under 5 for `real_noise`.
+- **What the real-noise smoke showed.** In all 10 units, on both exports and at every ADNI design point including the full cohort of 1,501, no squared net displacement was resolved: the ratios to their standard errors ran from −0.8 to 1.0 against the floor of 2. The uncorrected angle between the two label-permuted halves read 58–89°. The stage signal of both exports is below the noise of the full feature space, so the estimator reports nothing there, and `real_noise` is likely to hold no reading with 100 resolved units.
+
+### The user's decision on an unread family (2026-12-09)
+
+Put to the user after the smoke and the trial of the reproduction block, before any validation unit ran: a family in which no reading has 100 resolved estimates **does not hold**. With real noise unread a trace reaches at most `simulation_only`, and the decision file records `unread`, distinct from `fails`. The alternatives were to let an unread family impose no constraint, or to stop before the runs.
+
+### Trial of the reproduction block (2026-12-09)
+
+In a scratch directory, before the runs: 4,400 units on 10 workers in 3 min 20 s (0.55 core-hours), 0 failed. The rebuilt `cell_table.csv` has the committed file's sha256 (`9ec58413…`).
+
+### The runs (tasks 4.2 to 4.5, 2026-12-09)
+
+On the workstation, 10 workers, BLAS pinned in the shell, from the worktree at `3289f8d` plus this change's working tree. Output directory `results/corrected-estimates-2026-12-09/`; the per-unit records stay under its `records/` directories, which git ignores.
+
+- **4.2, reproduction** (13:57–14:01): 4,400 units, 0 failed, 0.53 core-hours. `reproduction.json` reports the committed `cell_table.csv` rebuilt byte for byte (sha256 `9ec58413…`), before any other family ran.
+- **4.3, the other five families** (14:01–14:51): 36,800 units, 0 failed, 0 missing, 8.37 core-hours, 50 min 17 s of wall time. The accounting reports all 41,200 units complete.
+- **4.4, real noise** (14:52–14:54): 2,500 units, 0.40 core-hours. Every export file's sha256 equalled its parent's committed settings. One unit failed: `adni_n80`, replicate 369, `ValueError`: a row has leverage 1 in the model, so the jackknife cannot delete it. That subsample holds one participant alone at a level of a categorical covariate. The accounting is complete (no missing, no duplicate).
+- **4.5, decide:** `undercoverage`, with every trace labelled `undercoverage`. Reproduction and measurement hold. Coverage fails in `width` for every trace and in `covariates` for `pooled` and `group`; `real_noise` is unread (0 resolved estimates of 2,499 units). The readings are in the report, `docs/reports/corrected-estimates-2026-12-09.md`.
+- **An amendment after the units ran.** A failure message of the real-noise profile named a row position of the failing unit's sample. The driver now records it masked, and both profiles were merged again: every table and the decision regenerated byte for byte, and `real_noise/accounting.json` changed in that one message.
+- **Cost against the plan.** 9.3 core-hours against the proposal's 20–40 and the smoke's projection of 7.5.
+
+### What the run found that the plan did not expect
+
+- **Real noise holds no resolved estimate.** The plan expected coverage readings on both exports. At their designs the stage signal is below the full-space noise, so the family is unread and no trace can be validated, whatever the simulated families read.
+- **The `angle`'s interval fails between the two widths it was designed on.** Probe 4 read it at the reference width and at 16 times the features. The validation added 4 times the features, where the noise has about 32 effective dimensions, and there it misses planted rotations in 7.8–9.1 % of the units, on one side.
+- **Covariates cost resolution and coverage at 80 samples.** The `angle` is resolved in 207–209 of 500 units and misses in 20 of 209 under one trace. The `cell` trace holds there at its bound (16 of 200).
+
+### The second run (2026-12-09, 15:07–16:02), which the committed aggregates are
+
+The section above describes the first run. After it, the fast test suite failed in two guards of earlier validations, each of which scans every committed `settings.json`:
+
+- `tests/test_candidate_simulation_check.py::test_new_names_and_datasets_are_fresh`: no other run may carry the candidate comparison's design names. The first run's stage-dispersion designs `n200_last_narrow_strong` and `n200_last_wide_strong` had those names for different designs (two blocks at base seed 2044, against three blocks at 2043), so no seed collided, but the names did.
+- `tests/test_within_stage_permutation_check.py::test_no_committed_run_reads_a_fresh_label_draw`: any settings block naming the label stream `paper` must give a replicate count within the plasmode's. The first run drew SEA-AD's labels at base seed 2044 under the stream name `paper`.
+
+Both names enter the seeds, so renaming them changes the units. The driver now names stage-dispersion designs `<design>_stage_<pattern>` and SEA-AD's stream `corrected_estimates`, its tests check both guards on its own settings, and **every unit was run again in a fresh directory** (the first run's was moved out of the repository and is not committed).
+
+- **Unchanged families regenerate row for row.** `reproduction`, `equal`, `group_dispersion`, `covariates`, `width` and ADNI's units keep their seeds. Their rows of the estimate tables (1,368 and 72) and of the trace comparisons (228 and 12), the measurement table and the rebuilt pre-check table are identical in the two runs.
+- **What is fresh:** the 4,000 stage-dispersion units and SEA-AD's 500 label draws. First run: `stage_dispersion` held for every trace (24 readings, none above the bound, at most 23 misses of 500), and SEA-AD had no resolved estimate. Second run: the same statuses (at most 22 misses of 500; no resolved estimate).
+- **Verdict and labels are the same:** `undercoverage`, every trace `undercoverage`.
+- **Accounting:** 41,200 simulated units, 0 failed; 2,500 on real noise, the same one failed (`adni_n80`, replicate 369). 9.22 core-hours, 56 minutes on 10 workers. Settings hashes `a5db9a11…` (`simulation`) and `99775a3a…` (`real_noise`).
+- **The rule was not touched** between the runs, and nothing in the renamed parts could have moved the verdict: the readings that fail are in `width` and `covariates`, whose units are the same in both runs.
+
+**Lesson for a later driver:** before any unit runs, run the fast test suite with a settings file of the new driver in place under `results/`. Two earlier validations guard their names against every committed settings file, and a design name or stream name enters the seeds.

@@ -185,3 +185,88 @@ B ≫ K/α, not the B ≫ p/α a per-feature minP would.
 ::: motco.stats.interaction.InteractionScanResult
 
 ::: motco.stats.interaction.InteractionScanBlock
+
+## Bias-corrected estimates in the full feature space
+
+In the full standardized feature space nothing is projected away, so a group
+difference outside a fitted span is all there. But the LS-mean vectors carry
+noise in every feature, and `delta`, `angle` and `shape` read it as geometry.
+The three statistics are functions of the Gram matrix of the LS-mean vectors
+`M̂ = L·B̂`, and with independent rows and `W = L·X⁺` that matrix exceeds the
+population one by a known amount in expectation:
+
+    E[M̂·M̂ᵀ] = M·Mᵀ + Σ_s tr(Σ_s)·W_s·W_sᵀ
+
+over the strata `s` of the rows that share a noise covariance `Σ_s`. The full
+model's residuals estimate the traces without bias, so the excess is
+subtracted in closed form, with no basis and no refit. `ls_mean_gram` returns
+the Gram matrix and its excess, `gram_statistics` reads the statistics from a
+Gram matrix, and `estimate_corrected_difference` returns both readings with
+intervals.
+
+- **The trace strata** are one label per sample (`strata=`).
+    - No strata give every sample one trace, `RSS / (n − q)`. It is the most
+      precise when the noise dispersion is equal.
+    - The group labels give one trace per group, for a dispersion that differs
+      between the groups.
+    - The group × stage labels give one trace per cell, for a dispersion that
+      also differs by stage.
+- **Standard errors** come from a delete-one jackknife within the group × stage
+  cells, in closed form for any full-rank model. It draws nothing and needs no
+  seed. Every cell needs at least three samples.
+- **The resolution rule.** The root of an unbiased squared length is not
+  unbiased, and where the squared length is not above its noise the root reads
+  the noise. A corrected squared length is resolved when it is at least
+  `resolution_floor` (default 2) times its jackknife standard error. `angle`
+  needs both groups' squared net displacements resolved; the path lengths,
+  their signed difference, `delta` and `shape` need every squared stage step of
+  both groups. An unresolved statistic has no corrected value and no interval,
+  and the result gives the reason beside the squared lengths and their
+  standard errors.
+- **Intervals.** The path lengths, their signed difference and `shape` take the
+  estimate ± z·SE; `delta` takes the interval of the absolute value of the
+  signed difference. The `angle` takes a split interval on its cosine
+  (`angle_interval`): the part of the error that the correction accounts for is
+  read as a chi-square on the noise's effective degrees of freedom
+  (`noise_effective_df`), the rest of the jackknife variance as normal.
+- **They measure and do not test.** No permutation is drawn and no p-value is
+  returned. A permutation null carries the same noise excess as the observed
+  statistic, so the correction changes what is measured, not what is rejected,
+  and an interval that excludes zero is not a rejection at a test's size.
+  Detection outside a fitted span stays with `interaction_split_test`.
+- **Scope.** Two groups, under the net-displacement orientation. The cost is
+  one pass over the features, then `O(n²)` memory, whatever the feature count.
+- **Status: `undercoverage`.** The corrected values measure, and the intervals
+  of the lengths and of `shape` covered in the validation. The `angle`'s
+  interval misses a planted rotation too often at some designs, so the
+  estimates carry no interval claim
+  ([report](../reports/corrected-estimates-2026-12-09.md);
+  [measurement visibility](../measurement-visibility.md#measuring-in-the-full-feature-space)).
+
+::: motco.stats.corrected.estimate_corrected_difference
+
+::: motco.stats.corrected.CorrectedDifference
+
+::: motco.stats.corrected.CorrectedStatistic
+
+::: motco.stats.corrected.GroupLengths
+
+::: motco.stats.corrected.SquaredLength
+
+::: motco.stats.corrected.ls_mean_gram
+
+::: motco.stats.corrected.LSMeanGram
+
+::: motco.stats.corrected.gram_statistics
+
+::: motco.stats.corrected.GramStatistics
+
+::: motco.stats.corrected.delete_one_corrected_grams
+
+::: motco.stats.corrected.jackknife_standard_error
+
+::: motco.stats.corrected.noise_effective_df
+
+::: motco.stats.corrected.symmetric_interval
+
+::: motco.stats.corrected.angle_interval

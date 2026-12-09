@@ -27,6 +27,10 @@ tests. A different question needs a different space.
   spread outside it, and the
   [per-feature interaction scan](#testing-feature-by-feature-the-interaction-scan) for
   differences on few features.
+- **A difference outside the span can be measured in the full feature space, without an interval
+  claim.** The bias-corrected estimates read a rotation outside the span as well as one inside it;
+  their `angle` interval misses too often at some designs
+  ([measuring in the full feature space](#measuring-in-the-full-feature-space)).
 - **Against the per-feature test the trajectory test is complementary at 658 features**, and
   loses its leads as null features are added
   ([baseline](#against-the-default-analysis-the-univariate-baseline),
@@ -510,6 +514,83 @@ real-label reading.
 per feature, where the plain F is exact. No real-noise reading of either side exists on
 methylation, expression or proteomics blocks (roadmap open item 2), and the map depends on the
 plant families chosen.
+
+### Measuring in the full feature space
+
+The two tests above detect a difference outside the span. Neither measures it: they give a
+p-value, not an angle or a path length. The span's own statistics cannot hold such a
+difference, and the full standardized feature space, where all of it is, reads noise as
+geometry. The bias-corrected estimates (`motco.stats.corrected`;
+`motco analyze --corrected-estimates`) remove that noise in closed form and measure the two
+trajectories in the full space ([report](reports/corrected-estimates-2026-12-09.md),
+`undercoverage`).
+
+- **What the full space reads without the correction.** With 200 samples and no group
+  difference, the `angle` between the two groups' net displacements over all 498 features reads
+  19.9° in the median, and 31.3° on the SEA-AD table. A planted 45° rotation reads 3.2–3.4° too
+  wide at 200 samples and 7.6–7.8° on the SEA-AD table.
+- **What the correction does.** `delta`, `angle` and `shape` are functions of the Gram matrix
+  of the LS-mean vectors. That matrix exceeds the population one by the noise traces times a
+  known matrix, and the full model's residuals estimate the traces, so the excess is
+  subtracted with no basis and no refit. With no group difference the corrected `angle` reads
+  0° in the median. A planted 45° rotation reads 0.9° narrow at 200 samples and 2.1–2.4° narrow
+  on the SEA-AD table.
+- **A rotation outside the span reads like one inside it.** The corrected angle's median error
+  at φ = 90 is within 0.4° of the one at φ = 0, where the fitted span holds 0.008 of an
+  out-of-span rotation at 200 samples ([visibility profiles](#visibility-profiles-across-alignment)).
+
+**An estimate is not a finding.** The estimates draw no permutation and return no p-value. An
+interval that excludes zero is not a rejection at the trajectory test's size, and a permutation
+null carries the same noise excess as the observed statistic, so the correction does not change
+what is rejected. Detection outside the span stays with the
+[split interaction test](#testing-outside-the-span-the-split-interaction-test).
+
+**An unresolved statistic.** Every corrected statistic is built from squared lengths: the
+`angle` from each group's squared net displacement (last stage minus first), the path lengths,
+`delta` and `shape` from every squared stage step. A corrected squared length is unbiased, but
+its root is not, and where the squared length is not above its noise the root reads the noise.
+A statistic is therefore reported only when the squared lengths it depends on are at least
+twice their jackknife standard error. Otherwise it is recorded as unresolved, with no corrected
+value and no interval, and the reason names whether a net displacement or a stage step was the
+one not distinguishable from zero.
+
+- **Where nothing is resolved.** At the weak stage signal calibrated to SEA-AD's held-out AUROC
+  no statistic was resolved in 2,800 units. The SEA-AD table at 16 times the features resolves
+  the `angle` in 15–18 of 500 units and the lengths in none.
+- **Covariates cost resolution at small samples.** With three covariate columns on the SEA-AD
+  table the `angle` is resolved in 207–209 of 500 units, against 479–500 without them.
+
+**Which trace.** The noise trace can be one for every sample, one per group or one per
+group × stage cell.
+
+| trace | assumes | held in | failed in | label |
+|---|---|---|---|---|
+| `pooled` | one noise dispersion for every sample | equal dispersion | covariates, 4 times the features | `undercoverage` |
+| `group` | a dispersion that may differ between the groups | equal and unequal group dispersion | covariates, 4 times the features | `undercoverage` |
+| `cell` | a dispersion that may differ by group and by stage | equal, unequal group and unequal stage dispersion, covariates (at its bound) | 4 times the features | `undercoverage` |
+
+- **Under unequal group dispersion one trace is the wrong correction.** With the second group's
+  noise SD doubled, the `pooled` signed path-length difference misses the truth in 36 to 445 of
+  about 500 units. With a trace per group or per cell it misses in at most 15.
+- **At equal dispersion the traces agree**, and more traces cost at most 8 % of interval width
+  on the SEA-AD table.
+
+**What the intervals are worth.** Every reading above its bound is the `angle`'s interval on a
+planted rotation: it misses in 7.8–9.1 % of the units at 4 times the features and in 9.6 % with
+covariates on the SEA-AD table, against a level of 5 %, and nearly always with the true angle
+wider than the interval. At the reference width and at 16 times the features it misses in
+1.2–3.4 %. The intervals of the signed path-length difference and of `shape` covered in every
+family they were judged in. No trace is validated, so the block is a measurement without an
+interval claim, and the `angle` interval's repair is its own change.
+
+**How far the validation carries.** Real noise was read at the null only, on SEA-AD's astrocyte
+export and ADNI's metabolomics export, with the group labels permuted within stage. Neither is
+the intended data, and a real export has no population means against which a non-zero estimate
+could be checked. On both, at every design point up to 1,501 participants, no statistic was
+resolved in 2,499 units: the uncorrected `angle` between the two label-permuted halves reads
+71–86° where the truth is 0°. The stage signal of both exports is below the noise of the full
+feature space, so the estimator reports nothing there, and whether its intervals cover on real
+noise is unread.
 
 ## Operating limits
 
