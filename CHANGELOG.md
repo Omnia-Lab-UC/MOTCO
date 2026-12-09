@@ -8,6 +8,13 @@ Every opt-in option listed below leaves all outputs byte-identical while it is u
 
 ## [Unreleased]
 
+## 0.30.0 - 2026-12-09
+
+### Added
+
+- `motco.stats.corrected` measures two groups' stage trajectories in the full feature space with the noise of the sample geometry removed. `ls_mean_gram` returns the Gram matrix of the LS-mean vectors and its expected noise excess under one trace or one trace per stratum of the rows; `gram_statistics` reads both path lengths, their signed difference, `delta`, the net-displacement `angle` and `shape` from a Gram matrix; `estimate_corrected_difference` returns the uncorrected and the corrected statistics. Standard errors come from a delete-one jackknife within the group × stage cells, in closed form for any full-rank model, so nothing is drawn and no seed is needed. A corrected statistic is reported only when the squared lengths it is built from are at least `resolution_floor` (default 2) times their standard error, and otherwise as unresolved with the reason. The lengths and `shape` take the estimate ± z·SE, and the `angle` a split interval on its cosine that reads part of the error as a chi-square on the noise's effective degrees of freedom. The three functions and their result types are exported from `motco.stats`. They return no p-value: the estimates measure and do not test.
+- `TrajectoryAnalysisParams.corrected_estimates` (`"pooled"`, `"group"` or `"cell"`; CLI `motco analyze --corrected-estimates`) runs that estimator on the joint standardized features the latent space is fitted on, with the full trajectory model and its covariates, under one noise trace, one per group or one per group × stage cell. The record gains a `corrected_estimates` block after `measurement` and any `span_split` and `interaction_scan` block, and the command prints the corrected `angle` and signed path-length difference with their intervals. It needs no permutation and combines with every other option. It is rejected before any fitting with `orientation_estimator="pc1"`, with an unknown value and with a group × stage cell of fewer than three samples.
+
 ### Changed
 
 - The `motco analyze --help` text and the `TrajectoryAnalysisParams` docstring describe `--block-weighting` and `--sparsity` as opt-in settings that were measured against the default and not adopted, where they said "Unvalidated".

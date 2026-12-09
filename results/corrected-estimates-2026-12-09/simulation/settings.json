@@ -1,0 +1,929 @@
+{
+ "hash": "a5db9a1172d20b9b0f78697424e7c9a92d8e94feff27e27f7360f0224d9a5d3a",
+ "settings": {
+  "base_seed": 2044,
+  "cells": [
+   [
+    "anchor",
+    "none",
+    0.0,
+    null,
+    null
+   ],
+   [
+    "translation",
+    "translation",
+    1.0,
+    null,
+    null
+   ],
+   [
+    "magnitude",
+    "magnitude",
+    0.05,
+    null,
+    null
+   ],
+   [
+    "orient_e0.25_phi0",
+    "orientation",
+    0.25,
+    0.0,
+    null
+   ],
+   [
+    "orient_e0.25_phi30",
+    "orientation",
+    0.25,
+    30.0,
+    null
+   ],
+   [
+    "orient_e0.25_phi60",
+    "orientation",
+    0.25,
+    60.0,
+    null
+   ],
+   [
+    "orient_e0.25_phi90",
+    "orientation",
+    0.25,
+    90.0,
+    null
+   ],
+   [
+    "orient_e0.5_phi0",
+    "orientation",
+    0.5,
+    0.0,
+    null
+   ],
+   [
+    "orient_e0.5_phi30",
+    "orientation",
+    0.5,
+    30.0,
+    null
+   ],
+   [
+    "orient_e0.5_phi60",
+    "orientation",
+    0.5,
+    60.0,
+    null
+   ],
+   [
+    "orient_e0.5_phi90",
+    "orientation",
+    0.5,
+    90.0,
+    null
+   ],
+   [
+    "shape_e0.25",
+    "shape",
+    0.25,
+    null,
+    null
+   ],
+   [
+    "shape_e0.5",
+    "shape",
+    0.5,
+    null,
+    null
+   ],
+   [
+    "orient_e0.5_phi90_k20",
+    "orientation",
+    0.5,
+    90.0,
+    20
+   ]
+  ],
+  "decision": {
+   "family_without_readings": "unread: it does not hold",
+   "judged_statistics": [
+    "signed_difference",
+    "angle",
+    "shape"
+   ],
+   "measurement": {
+    "cells": [
+     "orient_e0.5_phi0",
+     "orient_e0.5_phi30",
+     "orient_e0.5_phi60",
+     "orient_e0.5_phi90"
+    ],
+    "designs": [
+     "n200",
+     "seaad"
+    ],
+    "level": 0.05,
+    "margin_degrees": 4.5,
+    "resolved_share": 0.95,
+    "trace": "pooled"
+   },
+   "min_resolved": 100,
+   "miss_tolerance": {
+    "angle": 0.0001,
+    "length": 1e-08,
+    "shape": 1e-06
+   },
+   "nominal_miss_rate": 0.05,
+   "trace_families": {
+    "cell": [
+     "equal",
+     "covariates",
+     "width",
+     "real_noise",
+     "group_dispersion",
+     "stage_dispersion"
+    ],
+    "group": [
+     "equal",
+     "covariates",
+     "width",
+     "real_noise",
+     "group_dispersion"
+    ],
+    "pooled": [
+     "equal",
+     "covariates",
+     "width",
+     "real_noise"
+    ]
+   },
+   "usefulness": {
+    "bound": 1.5,
+    "cells": [
+     "orient_e0.5_phi0",
+     "orient_e0.5_phi30",
+     "orient_e0.5_phi60",
+     "orient_e0.5_phi90"
+    ],
+    "design": "n200"
+   }
+  },
+  "driver": "corrected_estimates_check",
+  "driver_version": 1,
+  "families": {
+   "covariates": {
+    "covariates": {
+     "categorical": {
+      "levels": [
+       "c0",
+       "c1",
+       "c2"
+      ],
+      "logit_scale": 0.5,
+      "logits": "k * logit_scale * eta"
+     },
+     "numeric": {
+      "a_g": 0.5,
+      "a_gs": 2.0,
+      "a_s": 1.0,
+      "noise_sd": 1.0
+     }
+    },
+    "designs": [
+     {
+      "cells": [
+       "anchor",
+       "orient_e0.5_phi0"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_stage_sizes": [
+        [
+         11,
+         10,
+         28
+        ],
+        [
+         9,
+         10,
+         12
+        ]
+       ],
+       "magnitude_kind": "joint",
+       "n_stages": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "covariates",
+       "no_covariates"
+      ],
+      "name": "seaad_covariates",
+      "replicates": 500,
+      "seed_design": "seaad_covariates"
+     }
+    ],
+    "injection": {
+     "feature_fraction": 0.2,
+     "s_c": 2.0,
+     "s_z": 3.0,
+     "scale": "pooled feature SD on the analysed scale"
+    }
+   },
+   "equal": {
+    "designs": [
+     {
+      "cells": [
+       "anchor",
+       "translation",
+       "magnitude",
+       "orient_e0.25_phi0",
+       "orient_e0.25_phi30",
+       "orient_e0.25_phi60",
+       "orient_e0.25_phi90",
+       "orient_e0.5_phi0",
+       "orient_e0.5_phi30",
+       "orient_e0.5_phi60",
+       "orient_e0.5_phi90",
+       "shape_e0.25",
+       "shape_e0.5",
+       "orient_e0.5_phi90_k20"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_ratio": 0.5,
+       "magnitude_kind": "joint",
+       "n_samples": 200,
+       "n_stages": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "n200",
+      "replicates": 500,
+      "seed_design": "n200"
+     },
+     {
+      "cells": [
+       "anchor",
+       "translation",
+       "magnitude",
+       "orient_e0.25_phi0",
+       "orient_e0.25_phi30",
+       "orient_e0.25_phi60",
+       "orient_e0.25_phi90",
+       "orient_e0.5_phi0",
+       "orient_e0.5_phi30",
+       "orient_e0.5_phi60",
+       "orient_e0.5_phi90",
+       "shape_e0.25",
+       "shape_e0.5",
+       "orient_e0.5_phi90_k20"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_stage_sizes": [
+        [
+         11,
+         10,
+         28
+        ],
+        [
+         9,
+         10,
+         12
+        ]
+       ],
+       "magnitude_kind": "joint",
+       "n_stages": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "seaad",
+      "replicates": 500,
+      "seed_design": "seaad"
+     },
+     {
+      "cells": [
+       "anchor",
+       "translation",
+       "magnitude",
+       "orient_e0.25_phi0",
+       "orient_e0.25_phi30",
+       "orient_e0.25_phi60",
+       "orient_e0.25_phi90",
+       "orient_e0.5_phi0",
+       "orient_e0.5_phi30",
+       "orient_e0.5_phi60",
+       "orient_e0.5_phi90",
+       "shape_e0.25",
+       "shape_e0.5",
+       "orient_e0.5_phi90_k20"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "delta_expr": 0.11,
+       "delta_methyl": 0.11,
+       "delta_protein": 0.11,
+       "group_stage_sizes": [
+        [
+         11,
+         10,
+         28
+        ],
+        [
+         9,
+         10,
+         12
+        ]
+       ],
+       "magnitude_kind": "joint",
+       "n_stages": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "seaad_weak",
+      "replicates": 200,
+      "seed_design": "seaad_weak"
+     }
+    ]
+   },
+   "group_dispersion": {
+    "designs": [
+     {
+      "cells": [
+       "anchor",
+       "magnitude",
+       "orient_e0.5_phi0"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_dispersion_scale": 1.5,
+       "group_ratio": 0.5,
+       "magnitude_kind": "joint",
+       "n_samples": 200,
+       "n_stages": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "n200_r0.5_s1.5",
+      "replicates": 500,
+      "scale": 1.5,
+      "seed_design": "n200_r0.5_s1.5",
+      "share": 0.5
+     },
+     {
+      "cells": [
+       "anchor",
+       "magnitude",
+       "orient_e0.5_phi0"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_dispersion_scale": 2.0,
+       "group_ratio": 0.5,
+       "magnitude_kind": "joint",
+       "n_samples": 200,
+       "n_stages": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "n200_r0.5_s2",
+      "replicates": 500,
+      "scale": 2.0,
+      "seed_design": "n200_r0.5_s2",
+      "share": 0.5
+     },
+     {
+      "cells": [
+       "anchor",
+       "magnitude",
+       "orient_e0.5_phi0"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_dispersion_scale": 1.5,
+       "group_ratio": 0.8,
+       "magnitude_kind": "joint",
+       "n_samples": 200,
+       "n_stages": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "n200_r0.8_s1.5",
+      "replicates": 500,
+      "scale": 1.5,
+      "seed_design": "n200_r0.8_s1.5",
+      "share": 0.8
+     },
+     {
+      "cells": [
+       "anchor",
+       "magnitude",
+       "orient_e0.5_phi0"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_dispersion_scale": 2.0,
+       "group_ratio": 0.8,
+       "magnitude_kind": "joint",
+       "n_samples": 200,
+       "n_stages": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "n200_r0.8_s2",
+      "replicates": 500,
+      "scale": 2.0,
+      "seed_design": "n200_r0.8_s2",
+      "share": 0.8
+     },
+     {
+      "cells": [
+       "anchor",
+       "magnitude",
+       "orient_e0.5_phi0"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_dispersion_scale": 1.5,
+       "group_ratio": 0.2,
+       "magnitude_kind": "joint",
+       "n_samples": 200,
+       "n_stages": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "n200_r0.2_s1.5",
+      "replicates": 500,
+      "scale": 1.5,
+      "seed_design": "n200_r0.2_s1.5",
+      "share": 0.2
+     },
+     {
+      "cells": [
+       "anchor",
+       "magnitude",
+       "orient_e0.5_phi0"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_dispersion_scale": 2.0,
+       "group_ratio": 0.2,
+       "magnitude_kind": "joint",
+       "n_samples": 200,
+       "n_stages": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "n200_r0.2_s2",
+      "replicates": 500,
+      "scale": 2.0,
+      "seed_design": "n200_r0.2_s2",
+      "share": 0.2
+     }
+    ]
+   },
+   "reproduction": {
+    "base_seed": 2035,
+    "dispersion_scale": 2.0,
+    "replicates": 100
+   },
+   "stage_dispersion": {
+    "designs": [
+     {
+      "cells": [
+       "anchor",
+       "orient_e0.5_phi0"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_ratio": 0.5,
+       "magnitude_kind": "joint",
+       "n_samples": 200,
+       "n_stages": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ],
+       "stage_dispersion_scale": [
+        1.12,
+        1.278,
+        0.802
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "n200_stage_last_narrow_strong",
+      "pattern": "last_narrow_strong",
+      "replicates": 500,
+      "seed_design": "n200_stage_last_narrow_strong"
+     },
+     {
+      "cells": [
+       "anchor",
+       "orient_e0.5_phi0"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_ratio": 0.5,
+       "magnitude_kind": "joint",
+       "n_samples": 200,
+       "n_stages": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ],
+       "stage_dispersion_scale": [
+        0.805,
+        0.921,
+        1.137
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "n200_stage_last_wide_strong",
+      "pattern": "last_wide_strong",
+      "replicates": 500,
+      "seed_design": "n200_stage_last_wide_strong"
+     },
+     {
+      "cells": [
+       "anchor",
+       "orient_e0.5_phi0"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_stage_sizes": [
+        [
+         11,
+         10,
+         28
+        ],
+        [
+         9,
+         10,
+         12
+        ]
+       ],
+       "magnitude_kind": "joint",
+       "n_stages": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ],
+       "stage_dispersion_scale": [
+        1.12,
+        1.278,
+        0.802
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "seaad_stage_last_narrow_strong",
+      "pattern": "last_narrow_strong",
+      "replicates": 500,
+      "seed_design": "seaad_stage_last_narrow_strong"
+     },
+     {
+      "cells": [
+       "anchor",
+       "orient_e0.5_phi0"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_stage_sizes": [
+        [
+         11,
+         10,
+         28
+        ],
+        [
+         9,
+         10,
+         12
+        ]
+       ],
+       "magnitude_kind": "joint",
+       "n_stages": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ],
+       "stage_dispersion_scale": [
+        0.805,
+        0.921,
+        1.137
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "seaad_stage_last_wide_strong",
+      "pattern": "last_wide_strong",
+      "replicates": 500,
+      "seed_design": "seaad_stage_last_wide_strong"
+     }
+    ]
+   },
+   "width": {
+    "designs": [
+     {
+      "cells": [
+       "anchor",
+       "orient_e0.5_phi0",
+       "orient_e0.5_phi90"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_ratio": 0.5,
+       "magnitude_kind": "joint",
+       "n_samples": 200,
+       "n_stages": 3,
+       "null_feature_copies": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "n200_w4",
+      "replicates": 500,
+      "seed_design": "n200",
+      "width": 4
+     },
+     {
+      "cells": [
+       "anchor",
+       "orient_e0.5_phi0",
+       "orient_e0.5_phi90"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_ratio": 0.5,
+       "magnitude_kind": "joint",
+       "n_samples": 200,
+       "n_stages": 3,
+       "null_feature_copies": 15,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "n200_w16",
+      "replicates": 500,
+      "seed_design": "n200",
+      "width": 16
+     },
+     {
+      "cells": [
+       "anchor",
+       "orient_e0.5_phi0",
+       "orient_e0.5_phi90"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_stage_sizes": [
+        [
+         11,
+         10,
+         28
+        ],
+        [
+         9,
+         10,
+         12
+        ]
+       ],
+       "magnitude_kind": "joint",
+       "n_stages": 3,
+       "null_feature_copies": 3,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "seaad_w4",
+      "replicates": 500,
+      "seed_design": "seaad",
+      "width": 4
+     },
+     {
+      "cells": [
+       "anchor",
+       "orient_e0.5_phi0",
+       "orient_e0.5_phi90"
+      ],
+      "generator": {
+       "baseline_continuity": 0.0,
+       "construction": "stage_span",
+       "group_stage_sizes": [
+        [
+         11,
+         10,
+         28
+        ],
+        [
+         9,
+         10,
+         12
+        ]
+       ],
+       "magnitude_kind": "joint",
+       "n_stages": 3,
+       "null_feature_copies": 15,
+       "p_dmp": 0.1,
+       "span_layers": [
+        "methylation",
+        "expression"
+       ]
+      },
+      "layers": [
+       "methylation",
+       "expression"
+      ],
+      "models": [
+       "design"
+      ],
+      "name": "seaad_w16",
+      "replicates": 500,
+      "seed_design": "seaad",
+      "width": 16
+     }
+    ]
+   }
+  },
+  "level": 0.95,
+  "parent_files": {
+   "results/bias-corrected-trajectory-precheck-2026-12-03/cell_table.csv": "9ec58413e3ad7c1dce5dc78c2d37b0327a10e780babd006ab3c33a2a7c09cce0",
+   "results/covariate-type-i-2026-10-16/settings.json": "ec623343ce57ee9c42850186ed3f707db748c8ac82a7ea7e6bd1e88ca16a0d51",
+   "results/latent-space-comparison-2026-11-04/settings.json": "754ded6ce781a512e3670c23684235c4bebf7a5f58de7a2463bc24bf0ba17255"
+  },
+  "profile": "simulation",
+  "replicate_cap": null,
+  "resolution_floor": 2.0,
+  "rule_version": 1,
+  "traces": [
+   "pooled",
+   "group",
+   "cell"
+  ]
+ }
+}

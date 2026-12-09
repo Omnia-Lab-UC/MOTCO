@@ -344,6 +344,7 @@ def cmd_analyze(args: argparse.Namespace) -> None:
             span_split_test=args.span_split_test,
             interaction_scan=args.interaction_scan,
             interaction_scan_by_block=args.interaction_scan_by_block,
+            corrected_estimates=args.corrected_estimates,
             block_weighting=args.block_weighting,
             sparsity=(
                 None
@@ -434,9 +435,28 @@ def cmd_analyze(args: argparse.Namespace) -> None:
             )
         else:
             print(f"{heading}): {maximum}; no permutations, no p-values")
+    if "corrected_estimates" in record:
+        estimates = record["corrected_estimates"]
+        heading = f"full feature space, {estimates['trace']} trace, level {estimates['level']:g}; measured, not tested"
+        print(f"Corrected angle ({heading}): {_corrected_summary(estimates['angle'], ' deg')}")
+        print(
+            "Corrected path-length difference (first group minus second): "
+            f"{_corrected_summary(estimates['signed_difference'], '')}"
+        )
     print("Outputs:")
     for written in paths.values():
         print(f"  {written}")
+
+
+def _corrected_summary(statistic: dict[str, Any], unit: str) -> str:
+    """A corrected estimate with its interval, or why it is unresolved, beside the uncorrected value."""
+
+    uncorrected = statistic["uncorrected"]
+    beside = "unavailable" if uncorrected is None else f"{uncorrected:.4g}{unit}"
+    if not statistic["resolved"]:
+        return f"unresolved ({statistic['reason']}); uncorrected {beside}"
+    lower, upper = statistic["interval"]
+    return f"{statistic['corrected']:.4g}{unit}, interval {lower:.4g} to {upper:.4g}; uncorrected {beside}"
 
 
 def cmd_simulate(args: argparse.Namespace) -> None:
@@ -673,6 +693,15 @@ def build_parser() -> argparse.ArgumentParser:
                       help="Split the interaction scan's familywise error equally between the declared blocks "
                            "(Bonferroni over within-block step-downs), so a large or heavy-tailed block does not "
                            "set every block's bar. Requires --interaction-scan. Default: off (one joint maximum)")
+    p_an.add_argument("--corrected-estimates", type=str, default=None, choices=["pooled", "group", "cell"],
+                      help="Also measure the two trajectories in the full standardized feature space with the "
+                           "noise of the sample geometry removed: path lengths, their difference, angle and shape "
+                           "from the Gram matrix of the LS means minus its noise excess, each with an interval or "
+                           "reported as unresolved. The value names the noise trace: one for every sample "
+                           "(pooled), one per group, or one per group x stage cell. The estimates measure and do "
+                           "not test: no permutation is drawn and no p-value is given. The validation read "
+                           "undercoverage (the angle's interval), so the intervals carry no coverage claim. Needs "
+                           "the net-displacement estimator and three samples in every cell. Default: off")
     p_an.add_argument("--min-components", type=int, default=2,
                       help="Rank floor of the cross-validated latent space: CV considers ranks MIN..MAX-1 "
                            "(default: 2; 1 restores the unfloored 0.9.0 rule)")

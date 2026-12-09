@@ -1,0 +1,298 @@
+{
+ "hash": "99775a3af12ac7237094dd96f1ab007bd8005751183dbe4cb8bce6c14528cade",
+ "settings": {
+  "base_seed": 2044,
+  "cells": [
+   [
+    "anchor",
+    "none",
+    0.0,
+    null,
+    null
+   ]
+  ],
+  "decision": {
+   "family_without_readings": "unread: it does not hold",
+   "judged_statistics": [
+    "signed_difference",
+    "angle",
+    "shape"
+   ],
+   "measurement": {
+    "cells": [
+     "orient_e0.5_phi0",
+     "orient_e0.5_phi30",
+     "orient_e0.5_phi60",
+     "orient_e0.5_phi90"
+    ],
+    "designs": [
+     "n200",
+     "seaad"
+    ],
+    "level": 0.05,
+    "margin_degrees": 4.5,
+    "resolved_share": 0.95,
+    "trace": "pooled"
+   },
+   "min_resolved": 100,
+   "miss_tolerance": {
+    "angle": 0.0001,
+    "length": 1e-08,
+    "shape": 1e-06
+   },
+   "nominal_miss_rate": 0.05,
+   "trace_families": {
+    "cell": [
+     "equal",
+     "covariates",
+     "width",
+     "real_noise",
+     "group_dispersion",
+     "stage_dispersion"
+    ],
+    "group": [
+     "equal",
+     "covariates",
+     "width",
+     "real_noise",
+     "group_dispersion"
+    ],
+    "pooled": [
+     "equal",
+     "covariates",
+     "width",
+     "real_noise"
+    ]
+   },
+   "usefulness": {
+    "bound": 1.5,
+    "cells": [
+     "orient_e0.5_phi0",
+     "orient_e0.5_phi30",
+     "orient_e0.5_phi60",
+     "orient_e0.5_phi90"
+    ],
+    "design": "n200"
+   }
+  },
+  "driver": "corrected_estimates_check",
+  "driver_version": 1,
+  "exports": {
+   "adni": {
+    "anchor": {
+     "base_seed": 2039,
+     "max_attempts": 100,
+     "points": [
+      {
+       "name": "n80",
+       "participants": 80,
+       "subsampled": true,
+       "table": [
+        [
+         13,
+         16,
+         7
+        ],
+        [
+         12,
+         24,
+         8
+        ]
+       ]
+      },
+      {
+       "name": "n200",
+       "participants": 200,
+       "subsampled": true,
+       "table": [
+        [
+         31,
+         41,
+         17
+        ],
+        [
+         30,
+         60,
+         21
+        ]
+       ]
+      },
+      {
+       "name": "n500",
+       "participants": 500,
+       "subsampled": true,
+       "table": [
+        [
+         79,
+         103,
+         42
+        ],
+        [
+         74,
+         149,
+         53
+        ]
+       ]
+      },
+      {
+       "name": "cohort",
+       "participants": 1501,
+       "subsampled": false,
+       "table": [
+        [
+         237,
+         310,
+         125
+        ],
+        [
+         223,
+         448,
+         158
+        ]
+       ]
+      }
+     ]
+    },
+    "contract": "adni",
+    "covariates": [
+     "age",
+     "education",
+     "apoe4",
+     "phase",
+     "statin"
+    ],
+    "features": {
+     "nmr": 165,
+     "p180": 133
+    },
+    "files": {
+     "covariates.csv": "06999e827d4f6eb6987bfa9c63bb24f9dfd4c07dfac96ce0b55500e8cd3fccfd",
+     "manifest.json": "9f4adf8cbc1da0b4cacdfe6673479991b40676033c365bc1433cc382f67d7204",
+     "metadata.csv": "9c445b7de5a50ee14c0771f2ebf57416120e46f6daa3703e48ff90308cecf221",
+     "nmr.csv": "a90d3eb43a86db456861e53a413f73ce8c70ec4d121eaa56e258725493114e43",
+     "p180.csv": "5547356eb1761705eeee2295cfe5838e302821594b5b2675630419123861402e"
+    },
+    "participants": 1501
+   },
+   "sead": {
+    "blocks": {
+     "atac": 5000,
+     "rna": 5000
+    },
+    "cohort": "cohort_30",
+    "covariates": [
+     "age_at_death",
+     "pmi",
+     "rin",
+     "years_education",
+     "log10_n_rna",
+     "log10_n_atac"
+    ],
+    "files": {
+     "atac.csv": "32ebd055a8f513c498c26146edc809471d24736e667a6405f0849b2ad027b493",
+     "covariates.csv": "7ed4b1bffd195c11fbdb6736576ac444ba6ddc8149a7e15d6b5f56f21ffdc4a3",
+     "manifest.json": "18f2289e0d4c84ed18f4a437ae569052544e9d150ed2726385273694b4a3b0b6",
+     "metadata.csv": "e2d8a4127eeee23ee9fc6effa63528fc7dfa5e8eec89ee2e0f8c8d7248a41fb6",
+     "rna.csv": "186198b9c52d057a0aaf36cb65b98baf62807a76511045545805aca7a29d1ca2"
+    },
+    "group_stage_sizes": [
+     [
+      11,
+      10,
+      28
+     ],
+     [
+      9,
+      10,
+      12
+     ]
+    ],
+    "labels": {
+     "base_seed": 2044,
+     "function": "plasmode_check.draw_labels",
+     "stream": "corrected_estimates"
+    },
+    "n_donors": 80
+   }
+  },
+  "families": {
+   "real_noise": {
+    "designs": [
+     {
+      "cells": [
+       "anchor"
+      ],
+      "export": "sead",
+      "models": [
+       "design"
+      ],
+      "name": "seaad_cohort30",
+      "replicates": 500
+     },
+     {
+      "cells": [
+       "anchor"
+      ],
+      "export": "adni",
+      "models": [
+       "design"
+      ],
+      "name": "adni_n80",
+      "point": "n80",
+      "replicates": 500
+     },
+     {
+      "cells": [
+       "anchor"
+      ],
+      "export": "adni",
+      "models": [
+       "design"
+      ],
+      "name": "adni_n200",
+      "point": "n200",
+      "replicates": 500
+     },
+     {
+      "cells": [
+       "anchor"
+      ],
+      "export": "adni",
+      "models": [
+       "design"
+      ],
+      "name": "adni_n500",
+      "point": "n500",
+      "replicates": 500
+     },
+     {
+      "cells": [
+       "anchor"
+      ],
+      "export": "adni",
+      "models": [
+       "design"
+      ],
+      "name": "adni_cohort",
+      "point": "cohort",
+      "replicates": 500
+     }
+    ]
+   }
+  },
+  "level": 0.95,
+  "parent_files": {
+   "results/adni-real-noise-anchor-2026-11-17/settings.json": "e00c3216ade9b3eee02c222910e6f4156d4a5de0f17a9f1fb96b2cff6956a9b0",
+   "results/plasmode-2026-11-02/settings.json": "16883b12067e774d309d819a7649ceaf959a65ec9abc1a48b2400bae35d5e89c"
+  },
+  "profile": "real_noise",
+  "replicate_cap": null,
+  "resolution_floor": 2.0,
+  "rule_version": 1,
+  "traces": [
+   "pooled",
+   "group",
+   "cell"
+  ]
+ }
+}

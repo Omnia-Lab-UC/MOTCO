@@ -1,0 +1,12 @@
+{
+ "committed_file": "results/bias-corrected-trajectory-precheck-2026-12-03/cell_table.csv",
+ "committed_rows": 132,
+ "committed_sha256": "9ec58413e3ad7c1dce5dc78c2d37b0327a10e780babd006ab3c33a2a7c09cce0",
+ "completed_units": 4400,
+ "differing_lines": [],
+ "expected_units": 4400,
+ "rebuilt_rows": 132,
+ "rebuilt_sha256": "9ec58413e3ad7c1dce5dc78c2d37b0327a10e780babd006ab3c33a2a7c09cce0",
+ "replicate_cap": null,
+ "reproduced": true
+}

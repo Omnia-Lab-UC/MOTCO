@@ -71,6 +71,7 @@ analysis, ignoring the floor; the record then says `component_selection: "forced
 | `measurement` | orientation estimator, selected rank, the [predictive-subspace coordinates](#predictive-subspace-coordinates) and their measured dimension when set, permutations, seed, the [residual correction](#residual-correction) when one was applied, the [permutation strata](#within-stage-permutation) when set, runtime |
 | `span_split` | only with the [split interaction test](#split-interaction-test): per part (`total`, `span`, `complement`) the dimension, interaction and residual sums of squares, degrees of freedom, pseudo-F and, with permutations, the pseudo-F and interaction-SS p-values; the in-span share, the residual correction, permutations, seed and `draws_match_rrpp` |
 | `interaction_scan` | only with the [per-feature interaction scan](#per-feature-interaction-scan): feature and degenerate counts, df, the maximum F with its feature and block and, with permutations, the global p-value, the hits at adjusted p ≤ 0.05 (block, feature, F, adjusted p, by F), per block the hit count and the share of null maxima, and `draws_match_rrpp`; permutations, seed and residual correction. [By block](#by-block) it also gives `combination`, `n_blocks_tested` and per block the maximum F with its feature and the block's own p-value |
+| `corrected_estimates` | only with the [bias-corrected estimates](#bias-corrected-full-space-estimates): the trace setting, the metric, the groups in the contrast's order, feature and sample counts, each trace with its stratum and sample count, the noise's effective degrees of freedom, the level and the resolution floor; per group the path length, the squared net displacement (with its noise term) and the squared stage steps, each with its standard error and resolution ratio; for the signed path-length difference, `delta`, `angle` and `shape` the uncorrected value, the corrected value, `resolved`, the reason when not, and the interval; the counts of zeroed, clipped and projected readings. No p-value |
 | `params`, `software` | resolved parameters; MOTCO, numpy, scipy, scikit-learn, pandas and Python versions |
 | `attribution` | the compact attribution record, or a `not_requested` marker |
 
@@ -116,6 +117,7 @@ every output is identical to the release before the option existed
 | [Sparse stage-PLS](#sparse-stage-pls) | `--sparsity`, `--sparsity-ladder` | 0.22.0 | measured, not adopted; a sensitivity analysis |
 | [Predictive-subspace coordinates](#predictive-subspace-coordinates) | none | 0.24.0 | diagnostic only |
 | [Within-stage permutation](#within-stage-permutation) | `--permutation-strata` | 0.25.0 | opt-in null, not a reported test |
+| [Bias-corrected estimates](#bias-corrected-full-space-estimates) | `--corrected-estimates` | 0.30.0 | a measurement without an interval claim (`undercoverage`) |
 
 What each validation measured, and at which designs, is on the
 [measurement visibility](../measurement-visibility.md) page and in the
@@ -791,6 +793,78 @@ params = TrajectoryAnalysisParams(permutations=999, seed=1, latent_coordinates="
   candidates gain and give up in simulation is on the
   [measurement visibility](../measurement-visibility.md#the-measured-dimension-fit-rank-against-predictive-subspace)
   page. `motco analyze` measures in the scores.
+
+## Bias-corrected full-space estimates
+
+`delta`, `angle` and `shape` are measured in the fitted latent space, which
+holds a group difference only through its component inside the span. In the
+full standardized feature space the whole difference is there, but the sample
+statistics read the noise of every feature as geometry. The opt-in
+`corrected_estimates` measures the two trajectories in that space with the
+noise removed in expectation
+([`estimate_corrected_difference`](sd.md#bias-corrected-estimates-in-the-full-feature-space)):
+
+```python
+params = TrajectoryAnalysisParams(corrected_estimates="cell")
+```
+
+```bash
+motco analyze ... --corrected-estimates cell
+```
+
+- **Values.** The value names the noise trace: `"pooled"` (one for every
+  sample, the most precise when the noise dispersion is equal), `"group"` (one
+  per group) or `"cell"` (one per group × stage cell, which also follows a
+  dispersion that differs by stage).
+- **What it reads.** The joint standardized features the latent space is fitted
+  on (block-weighted when a [block weighting](#block-weighting) is set, which
+  the block's `metric` names), with the full trajectory model and LS-mean rows,
+  covariates included. It reads them before the latent fit, so the latent
+  adjustment, the coordinates, sparsity and the permutation settings do not
+  change it.
+- **What it reports.** For the signed path-length difference (first group
+  minus second), `delta`, `angle` and `shape`, and for each group's path
+  length: the uncorrected value, the corrected value and its interval at level
+  0.95. The uncorrected values are the trajectory statistics of the full
+  feature space under net displacement.
+- **Unresolved statistics.** A corrected squared length is resolved when it is
+  at least twice its jackknife standard error. `angle` needs both groups'
+  squared net displacements resolved; the lengths, `delta` and `shape` need
+  every squared stage step of both groups. An unresolved statistic is recorded
+  with `resolved: false` and the reason, and has no corrected value and no
+  interval: the squared length it depends on is not distinguishable from zero
+  at the sample's noise.
+- **It measures and does not test.** No permutation is drawn, the block is
+  complete with `permutations=0`, and it carries no p-value. An interval that
+  excludes zero is not a rejection at the trajectory test's size; detection
+  outside the fitted span stays with the
+  [split interaction test](#split-interaction-test).
+- **What stays the same.** Every other output is identical with and without
+  the setting: the latent scores, the loadings, the rank, the statistics, the
+  p-values, the null summary, the stage means and any split-test, scan or
+  attribution output.
+- **Rejections**, all before any fitting: an unknown value,
+  `orientation_estimator="pc1"` (the corrected angle is the net-displacement
+  angle) and a group × stage cell of fewer than three samples (the standard
+  errors come from a delete-one jackknife within the cells). It combines with
+  every other option.
+- **Record.** The `corrected_estimates` block follows `measurement` and any
+  `span_split` and `interaction_scan` block; `params.corrected_estimates` is
+  recorded only when set. The CLI prints the corrected `angle` and signed
+  path-length difference with their intervals, or that they are unresolved.
+
+**Status: a measurement without an interval claim (`undercoverage`).** The
+corrected values measure: the validation confirmed the pre-check's reading on
+fresh units, for a feature reweighting within the stage program or onto
+stage-constant features. The intervals of the
+path lengths and of `shape` covered wherever they were read, but the `angle`'s
+interval misses a planted feature reweighting too often at 4 times the features and with
+covariates in the model, so no trace is validated and the intervals are not
+reported as such ([report](../reports/corrected-estimates-2026-12-09.md);
+[measurement visibility](../measurement-visibility.md#measuring-in-the-full-feature-space)).
+With unequal group dispersion use `group` or `cell`: one trace is then the
+wrong correction for the lengths. At SEA-AD's and ADNI's designs the block
+records every statistic as unresolved.
 
 ## Example: SEA-AD-style design
 
