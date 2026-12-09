@@ -1,0 +1,3587 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-omics Trajectory Comparison — latent spaces (PLS, SNF) and group differences">
+      
+      
+      
+      
+        <link rel="prev" href="../../glossary/">
+      
+      
+        <link rel="next" href="../candidate-feature-count-2026-12-02/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Bias-corrected estimates (2026-12-09) - MOTCO</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bias-corrected-trajectory-estimates-validation-report-2026-12-09" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MOTCO" class="md-header__button md-logo" aria-label="MOTCO" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MOTCO
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bias-corrected estimates (2026-12-09)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Omnia-Lab-UC/MOTCO" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Omnia-Lab-UC/MOTCO
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MOTCO" class="md-nav__button md-logo" aria-label="MOTCO" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MOTCO
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Omnia-Lab-UC/MOTCO" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Omnia-Lab-UC/MOTCO
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scientific Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap History
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../measurement-visibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement Visibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background-reading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background Reading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study Reports
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Study Reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement visibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Measurement visibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bias-corrected estimates (2026-12-09)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bias-corrected estimates (2026-12-09)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-configuration-and-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Configuration and provenance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The gates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-coverage-by-trace-and-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Coverage by trace and family
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-readings-above-their-bound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The readings above their bound
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-lengths-and-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The lengths and shape
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Resolution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-the-three-traces-side-by-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. The three traces side by side
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-recorded-readings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Recorded readings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-real-noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Real noise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-what-follows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. What follows
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../candidate-feature-count-2026-12-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candidates at feature count (2026-12-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feature-count-2026-12-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature count (2026-12-01)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dispersion-diagnosis-2026-11-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The dispersion excess, diagnosed (2026-11-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../candidate-simulation-2026-11-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation-only candidate comparison (2026-11-25)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unbalance-diagnosis-2026-11-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unbalance at equal dispersion, diagnosed (2026-11-25)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group-dispersion-2026-11-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group-specific dispersion (2026-11-24)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-effect-scaling-2026-11-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage-effect sample-size scaling (2026-11-24)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../univariate-baseline-2026-11-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Univariate interaction baseline (2026-11-23)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-latent-plasmode-diagnosis-2026-11-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI latent plasmode, diagnosed (2026-11-18)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-latent-plasmode-2026-11-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI latent plasmode (2026-11-18)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-gain-specificity-2026-11-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI gain and specificity (2026-11-17)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-real-noise-anchor-2026-11-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI real-noise anchor (2026-11-17)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../within-stage-permutation-2026-11-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Within-stage permutation (2026-11-16)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../predictive-size-excess-2026-11-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictive-subspace size excess (2026-11-13)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../predictive-subspace-2026-11-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictive-subspace coordinates (2026-11-12)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../production-latent-space-2026-11-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production latent-space selection (2026-11-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interaction-scan-blocks-2026-11-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interaction scan by block (2026-11-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../orthonormal-coordinates-2026-11-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orthonormal span coordinates (2026-11-09)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interaction-scan-2026-11-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per-feature interaction scan (2026-11-09)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../span-split-2026-11-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Split interaction test (2026-11-05)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-span-paper-grade-2026-11-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage-span paper grade (2026-11-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-span-pilot-2026-11-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage-span pilot (2026-11-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-space-comparison-2026-11-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-space comparison (2026-11-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-data case study (Phase 6)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-data case study (Phase 6)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase6-exit-review-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 6 exit review (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plasmode-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plasmode attribution demonstration (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adjusted-attribution-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Covariate-adjusted attribution (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-design-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operating characteristics at the ADNI design (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../corrected-permutation-2026-10-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corrected-permutation check (2026-10-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-study-diagnosis-2026-10-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case-study configuration diagnosis (2026-10-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-study-type-i-2026-10-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case-study configuration Type I check (2026-10-29)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rank-floor-2026-10-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rank-floor check (2026-10-23)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-adjustment-power-2026-10-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-adjustment power comparison (2026-10-20)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-adjustment-type-i-2026-10-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-adjustment Type I check (2026-10-20)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../covariate-type-i-2026-10-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Covariate-adjustment Type I check (2026-10-16)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase6-small-n-2026-10-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Small-n operating study at the SEA-AD design (2026-10-09)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design guidance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Design guidance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design-guidance-slice-2026-10-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper-grade slice (2026-10-29)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design-guidance-pilot-2026-10-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pilot (2026-10-28)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation estimator
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Orientation estimator
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../net-displacement-power-2026-10-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Net-displacement power comparison (2026-10-14)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../net-displacement-type-i-2026-10-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Net-displacement Type I study (2026-10-13)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../orientation-measurement-probe-2026-10-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation measurement probe (2026-10-12)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 5 paper-grade study
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phase 5 paper-grade study
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase5-magnitude-remeasurement-2026-10-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Magnitude re-measurement, joint construction (2026-10-08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase5-exit-review-2026-09-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 5 exit review (2026-09-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase5-paper-grade-2026-09-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper-grade trajectory power study (2026-09-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../magnitude-construction-diagnostic-2026-09-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Magnitude-construction diagnostic (2026-09-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase5-design-point-pilot-2026-09-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-point pilot (2026-09-08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-rank-ladder-2026-09-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-rank ladder (2026-09-08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phases 1–4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phases 1–4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-config-spectrum-2026-09-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent configuration spectrum (2026-09-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../geometry-audit-2026-09-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry audit (2026-09-01)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../angle-null-pivotality-2026-09-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Angle-null pivotality (2026-09-01)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../orientation-sign-anchor-2026-08-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation sign anchor (2026-08-28)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase4-medium-pls-pilot-2026-08-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 4 medium PLS pilot (2026-08-27)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../realized-generator-geometry-2026-08-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Realized generator geometry (2026-08-05)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../procrustes-shape-invariance-audit-2026-08-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procrustes shape invariance audit (2026-08-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mvalue-pls-pilot-2026-07-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M-value/PLS specificity pilot (2026-07-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-Data Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/pls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PLS-DA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/snf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SNF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/sd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trajectory Analysis (SD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation Driver Attribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/simulations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-configuration-and-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Configuration and provenance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The gates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-coverage-by-trace-and-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Coverage by trace and family
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-readings-above-their-bound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The readings above their bound
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-lengths-and-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The lengths and shape
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Resolution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-the-three-traces-side-by-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. The three traces side by side
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-recorded-readings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Recorded readings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-real-noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Real noise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-what-follows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. What follows
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="bias-corrected-trajectory-estimates-validation-report-2026-12-09">Bias-corrected trajectory estimates — validation report (2026-12-09)</h1>
+<p><strong>Change:</strong> <code>bias-corrected-trajectory-estimates</code> (MOTCO 0.30.0: <code>motco.stats.corrected</code> and
+<code>motco analyze --corrected-estimates</code>; roadmap open item 3). <strong>Reads:</strong> <code>results/corrected-estimates-2026-12-09/</code>
+(<code>corrected_estimates_decision.json</code>; per profile <code>settings.json</code>, <code>accounting.json</code>, <code>estimate_table.csv</code> and
+<code>trace_comparison.csv</code>; for <code>simulation</code> also <code>measurement_table.csv</code> and <code>reproduction.json</code>; <code>resolved_share.csv</code>,
+<code>uncorrected_error.csv</code>, <code>covariates_unadjusted.csv</code>, <code>real_noise_readings.csv</code>; <code>PROVENANCE.txt</code>). <strong>Parents:</strong> the
+estimator's pre-check (<code>results/bias-corrected-trajectory-precheck-2026-12-03/</code>, its cell table), the
+<a href="../latent-space-comparison-2026-11-04/">latent-space comparison</a> (its designs and cells), the
+<a href="../covariate-type-i-2026-10-16/">covariate validation</a> (its covariates and injection), the
+<a href="../plasmode-2026-11-02/">plasmode demonstration</a> and the <a href="../adni-real-noise-anchor-2026-11-17/">ADNI anchor</a> (the
+exports' file hashes and ADNI's units), bound by sha256. <strong>Concept page:</strong>
+<a href="../../measurement-visibility/#measuring-in-the-full-feature-space">measurement visibility</a>.</p>
+<p>The trajectory statistics are measured in a fitted span, which holds a group difference only through its component
+inside it. In the full standardized feature space the whole difference is there, but the sample statistics read the
+noise of every feature as geometry. The estimator removes that noise in closed form: the statistics are read from the
+Gram matrix of the LS means minus its expected excess, each with an interval, or reported as unresolved. This run
+reads those estimates and intervals against known truths: on simulated data at equal and unequal dispersion, with
+covariates and at 4 and 16 times the features, and on the null of two real exports. Nothing is permuted, and the
+decision was fixed before any unit ran.</p>
+<p><strong>In one paragraph.</strong> <strong>The verdict is <code>undercoverage</code>.</strong> The corrected estimates measure, and the intervals of the
+path lengths and of <code>shape</code> cover in every family. The <code>angle</code>'s interval misses a planted feature reweighting too often at 4
+times the features and with covariates in the model, so no trace is validated and the estimates stay available
+without an interval claim.</p>
+<ul>
+<li><strong>The estimator measures on fresh units.</strong> On the eight cells with a planted 45° feature reweighting the corrected <code>angle</code> is
+  0.9° narrow in the median at 200 samples and 2.1–2.4° narrow on the SEA-AD table, where the uncorrected one is
+  3.2–3.4° and 7.6–7.8° wide. With no group difference the uncorrected <code>angle</code> reads 19.9° and 31.3° in the median, and the
+  corrected one 0°.</li>
+<li><strong>The <code>angle</code>'s interval is what fails.</strong> At 4 times the features it misses the planted reweighting in 39 and 44 of
+  500 units at 200 samples and in 33 of 404 and 38 of 418 on the SEA-AD table (7.8–9.1 %, against a level of 5 %).
+  With three covariate columns on the SEA-AD table it misses in 20 of 209 (9.6 %). Every reading above its bound is
+  an <code>angle</code> on a planted feature reweighting.</li>
+<li><strong>The misses are on one side.</strong> In 169 of those 174 misses the true angle is wider than the interval. They sit
+  where the noise has about 32 effective dimensions. At the reference width (about 8) and at 16 times the features
+  (about 128) the same interval misses in 1.2–3.4 % and 3.0 % of the units.</li>
+<li><strong>The lengths and <code>shape</code> cover everywhere they are judged.</strong> The signed path-length difference misses in at most
+  3.5 % of the units and <code>shape</code> in at most 6.3 %, and no reading of either is above its bound.</li>
+<li><strong>A trace per group repairs the lengths under unequal group dispersion.</strong> With one trace the signed difference
+  misses in 36 to 445 of about 500 units where the second group's noise SD is doubled. With a trace per group or per
+  cell it misses in at most 15.</li>
+<li><strong>Real noise is unread.</strong> In 2,499 units on SEA-AD's and ADNI's exports, at every design point up to 1,501
+  participants, no statistic was resolved under any trace. The stage signal of both exports is below the noise of
+  the full feature space, so the estimator reports nothing there and no interval was read.</li>
+<li><strong>The intervals are not wide for what they cover.</strong> At 200 samples the <code>angle</code>'s interval is 0.98 to 1.03 times as
+  wide as one built from the real spread.</li>
+<li><strong>The gates passed.</strong> The package rebuilt the pre-check's committed table byte for byte, and every unit of both
+  profiles is recorded (41,200 simulated, none failed; 2,500 on real noise, one failed).</li>
+</ul>
+<h2 id="1-configuration-and-provenance">1. Configuration and provenance</h2>
+<ul>
+<li><strong>The unit</strong> is one dataset, standardized with pooled per-feature scalers on methylation (M-values) and expression,
+  on which <code>estimate_corrected_difference</code> runs once per noise trace with the unit's full model: <code>pooled</code> (one trace
+  for every sample), <code>group</code> (one per group) and <code>cell</code> (one per group × stage cell). The truth is the statistics of
+  the population stage means through the unit's own scalers. The uncorrected statistics of every unit agreed with
+  <code>estimate_difference</code> within the pre-check's identity tolerances.</li>
+<li><strong>Profile <code>simulation</code></strong>, 41,200 units in six families:<ul>
+<li><code>reproduction</code>: the pre-check's 4,400 units at their own seeds.</li>
+<li><code>equal</code>: the latent-space comparison's three designs and fourteen cells at base seed 2044. <code>n200</code> (200 samples,
+  equal groups) and <code>seaad</code> (the SEA-AD table of 80, cells 11/10/28 and 9/10/12) at 500 replicates, <code>seaad_weak</code>
+  (the same table at a stage effect of 0.11) at 200 (16,800 units).</li>
+<li><code>group_dispersion</code>: <code>n200</code> with the second group's noise SD scaled by 1.5 and 2, at first-group shares of 0.5,
+  0.8 and 0.2, on the anchor, the 5 % stage-effect scaling and the 45° feature reweighting within the stage program (9,000 units).</li>
+<li><code>stage_dispersion</code>: <code>n200</code> and <code>seaad</code> under the candidate comparison's two strong stage patterns (stage SD
+  multipliers 1.120 / 1.278 / 0.802 and 0.805 / 0.921 / 1.137), on the anchor and the 45° feature reweighting within the stage program (4,000).</li>
+<li><code>covariates</code>: the SEA-AD table with the covariate validation's numeric and three-level categorical covariates
+  and their injection at its committed strengths, on the anchor and the 45° feature reweighting within the stage program. Each unit is read
+  with the three covariate columns in the model, which is judged, and without them, which is recorded (1,000).</li>
+<li><code>width</code>: <code>n200</code> and <code>seaad</code> with 3 and 15 null copies of the reference features (1,992 and 7,968 features), on
+  the anchor and the 45° feature reweightings at φ = 0 (within the stage program) and φ = 90 (onto stage-constant
+  features). A design keeps its seeds, so a unit's reference features are
+  those of its <code>equal</code> unit (6,000).</li>
+</ul>
+</li>
+<li><strong>Profile <code>real_noise</code></strong>, 2,500 units on two exports read in place under their parents' contracts, with the group
+  labels permuted within stage so that the signed difference, <code>angle</code> and <code>shape</code> are truly zero:<ul>
+<li>SEA-AD's astrocyte <code>cohort_30</code> export (80 donors, 10,000 features, six covariates), 500 label draws.</li>
+<li>ADNI's metabolomics export (1,501 participants, 298 features, five covariates), on the ADNI anchor's own units
+  at 80, 200 and 500 participants and the full cohort, 500 each.</li>
+</ul>
+</li>
+<li><strong>Rule version 1.</strong> One point the written rule left open was settled by the user after the smoke and before any
+  validation unit ran: a family in which no reading has 100 resolved estimates is <code>unread</code> and does not hold.</li>
+<li><strong>Cost.</strong> 9.2 core-hours on the workstation (8.8 simulated, 0.4 on real noise), 56 minutes on 10 workers. The
+  proposal estimated 20–40.</li>
+<li><strong>The run was made twice, and this report reads the second.</strong> After the first run two guards of earlier
+  validations failed: they scan every committed settings file, one for the candidate comparison's design names
+  and one for the plasmode's label stream. Two stage-dispersion designs had the candidate comparison's names for
+  different designs, and SEA-AD's label draws used the stream name <code>paper</code> at another base seed. Both names enter
+  the seeds, so they were changed and every unit was run again in a fresh directory.<ul>
+<li><strong>What did not change.</strong> The other four simulated families, the reproduction block and ADNI's units keep
+  their seeds: their 1,368 and 72 rows of the estimate tables, the measurement table and the rebuilt pre-check
+  table are identical in both runs, row for row.</li>
+<li><strong>What did.</strong> The 4,000 stage-dispersion units and SEA-AD's 500 label draws are fresh. In the first run the
+  stage-dispersion family also held for every trace with no reading above its bound (at most 23 misses of
+  500), and SEA-AD also had no resolved estimate in 500 units. The verdict and every label are the same.</li>
+</ul>
+</li>
+<li><strong>Provenance:</strong> <code>PROVENANCE.txt</code>. The units ran from <code>main</code> at <code>3289f8d</code> plus this change's working tree.</li>
+</ul>
+<h2 id="2-the-gates">2. The gates</h2>
+<ul>
+<li><strong>Reproduction holds.</strong> The 4,400 units of the pre-check, rerun through the package's <code>ls_mean_gram</code> and
+  <code>gram_statistics</code>, rebuild its committed <code>cell_table.csv</code> byte for byte (132 rows, sha256 <code>9ec58413…</code>). The rebuild
+  holds on this machine and BLAS build: the pre-check's <code>shape</code> reading at a configuration with no positive energy
+  depends on rounding, which shows only at <code>seaad_weak</code> (see §9).</li>
+<li><strong>Both profiles are complete.</strong> <code>simulation</code>: 41,200 units recorded, none failed, missing or duplicated.
+  <code>real_noise</code>: 2,500 recorded, one failed. That unit (<code>adni_n80</code>, replicate 369) holds a participant who is alone
+  at a level of a categorical covariate, so the model fits that row exactly and the delete-one jackknife cannot
+  delete it.</li>
+</ul>
+<h2 id="3-measurement">3. Measurement</h2>
+<p>The pre-check's rule on fresh units, for the <code>pooled</code> angle on the eight cells with a planted 45° feature reweighting
+(500 units each, level 0.05 / 8). Errors are in degrees against the unit's population angle.</p>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th>φ</th>
+<th>resolved</th>
+<th>corrected, median error</th>
+<th>uncorrected, median error</th>
+<th>paired |error| difference, median</th>
+<th>Wilcoxon p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n200</code></td>
+<td>0</td>
+<td>500</td>
+<td>−0.86</td>
+<td>+3.35</td>
+<td>−2.41</td>
+<td>1.9e-60</td>
+</tr>
+<tr>
+<td><code>n200</code></td>
+<td>30</td>
+<td>500</td>
+<td>−0.92</td>
+<td>+3.23</td>
+<td>−2.28</td>
+<td>7.5e-58</td>
+</tr>
+<tr>
+<td><code>n200</code></td>
+<td>60</td>
+<td>500</td>
+<td>−0.96</td>
+<td>+3.21</td>
+<td>−2.24</td>
+<td>5.7e-55</td>
+</tr>
+<tr>
+<td><code>n200</code></td>
+<td>90</td>
+<td>500</td>
+<td>−0.96</td>
+<td>+3.25</td>
+<td>−2.27</td>
+<td>3.4e-53</td>
+</tr>
+<tr>
+<td><code>seaad</code></td>
+<td>0</td>
+<td>500</td>
+<td>−2.11</td>
+<td>+7.74</td>
+<td>−5.01</td>
+<td>5.5e-55</td>
+</tr>
+<tr>
+<td><code>seaad</code></td>
+<td>30</td>
+<td>500</td>
+<td>−2.11</td>
+<td>+7.63</td>
+<td>−4.91</td>
+<td>3.6e-54</td>
+</tr>
+<tr>
+<td><code>seaad</code></td>
+<td>60</td>
+<td>500</td>
+<td>−2.30</td>
+<td>+7.62</td>
+<td>−4.82</td>
+<td>1.0e-52</td>
+</tr>
+<tr>
+<td><code>seaad</code></td>
+<td>90</td>
+<td>500</td>
+<td>−2.45</td>
+<td>+7.79</td>
+<td>−4.97</td>
+<td>6.3e-51</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>All eight cells measure.</strong> Every unit is resolved, every median error is within the 4.5° margin, and the
+  corrected angle is closer than the uncorrected one in every cell.</li>
+<li><strong>A reweighting onto stage-constant features reads like one within the stage program.</strong> The corrected error at φ = 90 is within 0.4° of the one at
+  φ = 0 on both designs.</li>
+<li><strong>With no group difference</strong> the uncorrected angle's median is 19.9° at <code>n200</code> and 31.3° on the SEA-AD table. The corrected
+  angle's median is 0° on both.</li>
+</ul>
+<h2 id="4-coverage-by-trace-and-family">4. Coverage by trace and family</h2>
+<p>A resolved estimate misses when its interval excludes the truth. For each trace and family the miss counts of the
+signed path-length difference, <code>angle</code> and <code>shape</code> over the family's cells are judged at a nominal 0.05 by the
+count-plus-ceiling rule. A reading with fewer than 100 resolved units is set aside. The entries give the readings
+judged, those above their bound against the number allowed, and those above the ceiling.</p>
+<table>
+<thead>
+<tr>
+<th>family</th>
+<th><code>pooled</code></th>
+<th><code>group</code></th>
+<th><code>cell</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>equal</code></td>
+<td>holds: 84 judged, 0 of 5, 0</td>
+<td>holds: 84, 0 of 5, 0</td>
+<td>holds: 84, 0 of 5, 0</td>
+</tr>
+<tr>
+<td><code>group_dispersion</code></td>
+<td>not judged (fails: 54, 14 of 4, 11)</td>
+<td>holds: 54, 0 of 4, 0</td>
+<td>holds: 54, 0 of 4, 0</td>
+</tr>
+<tr>
+<td><code>stage_dispersion</code></td>
+<td>not judged (holds)</td>
+<td>not judged (holds)</td>
+<td>holds: 24, 0 of 2, 0</td>
+</tr>
+<tr>
+<td><code>covariates</code></td>
+<td><strong>fails</strong>: 6, 1 of 1, 1</td>
+<td><strong>fails</strong>: 6, 1 of 1, 1</td>
+<td>holds: 6, 0 of 1, 0</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><strong>fails</strong>: 27, 4 of 2, 2</td>
+<td><strong>fails</strong>: 27, 4 of 2, 1</td>
+<td><strong>fails</strong>: 27, 4 of 2, 2</td>
+</tr>
+<tr>
+<td><code>real_noise</code></td>
+<td>unread: 0 judged, 15 set aside</td>
+<td>unread</td>
+<td>unread</td>
+</tr>
+<tr>
+<td><strong>label</strong></td>
+<td><code>undercoverage</code></td>
+<td><code>undercoverage</code></td>
+<td><code>undercoverage</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Set aside:</strong> the 42 readings of <code>seaad_weak</code> in <code>equal</code>, the 9 of <code>seaad</code> at 16 times the features in <code>width</code>,
+  and all 15 of <code>real_noise</code>, in each case because fewer than 100 units were resolved (§7).</li>
+<li><strong>The <code>cell</code> trace's hold in <code>covariates</code> is at its bound.</strong> Its reweighting <code>angle</code> misses in 16 of 200 units, and 16
+  is the largest count the bound allows at 200.</li>
+</ul>
+<h2 id="5-the-readings-above-their-bound">5. The readings above their bound</h2>
+<p>Every one is the <code>angle</code>'s interval on a planted 45° feature reweighting.</p>
+<table>
+<thead>
+<tr>
+<th>family</th>
+<th>design</th>
+<th>φ</th>
+<th><code>pooled</code></th>
+<th><code>group</code></th>
+<th><code>cell</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>n200</code>, 4×</td>
+<td>0</td>
+<td>39 / 500 (7.8 %)</td>
+<td>39 / 500</td>
+<td>41 / 500</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>n200</code>, 4×</td>
+<td>90</td>
+<td>44 / 500 (8.8 %)</td>
+<td>44 / 500</td>
+<td>43 / 500</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>seaad</code>, 4×</td>
+<td>0</td>
+<td>33 / 404 (8.2 %)</td>
+<td>28 / 380</td>
+<td>29 / 370</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>seaad</code>, 4×</td>
+<td>90</td>
+<td>38 / 418 (9.1 %)</td>
+<td>33 / 395</td>
+<td>28 / 379</td>
+</tr>
+<tr>
+<td><code>covariates</code></td>
+<td><code>seaad</code></td>
+<td>0</td>
+<td>20 / 209 (9.6 %)</td>
+<td>22 / 208</td>
+<td>16 / 200 (at its bound)</td>
+</tr>
+</tbody>
+</table>
+<p>For comparison, the same reading elsewhere under the <code>pooled</code> trace:</p>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th>features</th>
+<th>noise effective df, median</th>
+<th>reweighting at φ = 0</th>
+<th>reweighting at φ = 90</th>
+<th>anchor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n200</code></td>
+<td>498</td>
+<td>7.6</td>
+<td>9 / 500 (1.8 %)</td>
+<td>17 / 500 (3.4 %)</td>
+<td>1 / 500</td>
+</tr>
+<tr>
+<td><code>n200</code></td>
+<td>1,992</td>
+<td>31.7</td>
+<td>39 / 500 (7.8 %)</td>
+<td>44 / 500 (8.8 %)</td>
+<td>2 / 500</td>
+</tr>
+<tr>
+<td><code>n200</code></td>
+<td>7,968</td>
+<td>128</td>
+<td>15 / 499 (3.0 %)</td>
+<td>15 / 499 (3.0 %)</td>
+<td>5 / 499</td>
+</tr>
+<tr>
+<td><code>seaad</code></td>
+<td>498</td>
+<td>7.7</td>
+<td>10 / 500 (2.0 %)</td>
+<td>6 / 500 (1.2 %)</td>
+<td>2 / 500</td>
+</tr>
+<tr>
+<td><code>seaad</code></td>
+<td>1,992</td>
+<td>32.6</td>
+<td>33 / 404 (8.2 %)</td>
+<td>38 / 418 (9.1 %)</td>
+<td>2 / 405</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The misses are one-sided.</strong> Under the <code>pooled</code> trace the truth is wider than the interval in 38 of 39 and 43 of
+  44 misses at <code>n200</code>, in 31 of 33 and 37 of 38 on the SEA-AD table, and in all 20 with covariates. The corrected
+  angle is 1.7° narrow in the median at <code>n200</code> with 4 times the features and 5.7–6.4° narrow on the SEA-AD table.</li>
+<li><strong>The null is covered at every width.</strong> With no group difference the interval misses 0° in at most 5 of 499 units.</li>
+<li><strong>Why 4 times the features, as far as this run shows.</strong> The interval reads the part of the cosine's error that the
+  correction accounts for as a chi-square on the noise's effective degrees of freedom. It was designed on units with
+  about 8 and about 128, and the misses appear between the two, at about 32. With covariates the effective degrees of
+  freedom stay near 8 and the corrected angle is 5.0° narrow in the median, so that reading has another cause that
+  this run does not isolate.</li>
+</ul>
+<h2 id="6-the-lengths-and-shape">6. The lengths and <code>shape</code></h2>
+<ul>
+<li><strong>No reading of the signed path-length difference or of <code>shape</code> is above its bound</strong> in any family a trace is
+  judged in.</li>
+<li><strong>Signed difference.</strong> Its worst reading is 3 of 374 (0.8 %) under <code>pooled</code>, and 11 of 321 and 11 of 313 (3.4 % and
+  3.5 %) under <code>group</code> and <code>cell</code>, the last two at a first-group share of 0.8 with the second group's SD doubled.
+  Elsewhere it misses in at most 15 of 500. The interval is conservative: at <code>n200</code> it misses in at most 1 of 500.</li>
+<li><strong><code>shape</code>.</strong> Its worst reading is the covariate family's anchor: 26 of 464 (5.6 %) under <code>pooled</code>, 29 of 463
+  (6.3 %) under <code>group</code> and 26 of 457 (5.7 %) under <code>cell</code>, each within its bound. The corrected <code>shape</code> stays above a
+  true 0 (median error +0.02 at <code>n200</code>, +0.05 on the SEA-AD table), and its interval's lower bound stops at 0.</li>
+</ul>
+<h2 id="7-resolution">7. Resolution</h2>
+<p>A statistic is reported only where the corrected squared lengths it is built from are at least twice their jackknife
+standard error. Resolved units of those run, under the <code>pooled</code> trace:</p>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th>units</th>
+<th><code>angle</code></th>
+<th>lengths and <code>shape</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n200</code></td>
+<td>500 per cell</td>
+<td>500</td>
+<td>500</td>
+</tr>
+<tr>
+<td><code>seaad</code></td>
+<td>500</td>
+<td>479–500</td>
+<td>500</td>
+</tr>
+<tr>
+<td><code>seaad_weak</code></td>
+<td>200</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>n200</code>, group dispersion, share 0.8, scale 2</td>
+<td>500</td>
+<td>493–499</td>
+<td>486–493</td>
+</tr>
+<tr>
+<td><code>seaad</code> with covariates in the model</td>
+<td>500</td>
+<td>207–209</td>
+<td>464–465</td>
+</tr>
+<tr>
+<td><code>n200</code>, 4× and 16× features</td>
+<td>500</td>
+<td>500 and 499</td>
+<td>500 and 497–499</td>
+</tr>
+<tr>
+<td><code>seaad</code>, 4× features</td>
+<td>500</td>
+<td>404–418</td>
+<td>374–403</td>
+</tr>
+<tr>
+<td><code>seaad</code>, 16× features</td>
+<td>500</td>
+<td>15–18</td>
+<td>0</td>
+</tr>
+<tr>
+<td>SEA-AD export</td>
+<td>500</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>ADNI export, 80 / 200 / 500 / 1,501 participants</td>
+<td>499 / 500 / 500 / 500</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>At a weak stage signal nothing is resolved.</strong> <code>seaad_weak</code> has no resolved estimate in 2,800 units, which is the
+  pre-check's reading that the full space measures nothing there, now stated by the estimator itself.</li>
+<li><strong>Covariates cost resolution at 80 samples.</strong> With three covariate columns in the model the <code>angle</code> is resolved in
+  207–209 of 500 units, against 479–500 without covariates on the same table.</li>
+<li><strong>A trace per group or per cell costs resolution where a group is small and wide.</strong> At a share of 0.8 with the
+  second group's SD doubled, the lengths are resolved in 321–381 of 500 units under <code>group</code> and 309–363 under <code>cell</code>,
+  against 486–493 under <code>pooled</code>.</li>
+</ul>
+<h2 id="8-the-three-traces-side-by-side">8. The three traces side by side</h2>
+<p>On the units where all three traces resolve the statistic (<code>trace_comparison.csv</code>).</p>
+<ul>
+<li><strong>At equal dispersion the traces agree.</strong> The signed difference's median interval width is 3.85 / 3.91 / 3.90
+  (<code>pooled</code> / <code>group</code> / <code>cell</code>) at <code>n200</code> and 11.2 / 11.6 / 12.0 on the SEA-AD table. The <code>angle</code>'s is 10.2 / 10.2 /
+  10.2° and 33.3 / 32.7 / 33.0° on the planted reweighting. More traces cost up to 8 % of width on the small table.</li>
+<li><strong>Under unequal group dispersion one trace is the wrong correction.</strong> With the second group's SD at 1.5 and 2 and
+  equal group sizes, the <code>pooled</code> signed difference is off by −1.19 and −1.98 in the mean (population 0 or 0.04) and
+  misses in 12–13 and 73–83 of 500 units. Where the wider group is the larger (share 0.2) it misses in 271–273 and
+  443–445 of 500, and its <code>angle</code> misses the reweighting in 61 and 207. Under <code>group</code> and <code>cell</code> the signed difference
+  is off by at most 0.17 at equal sizes and misses in at most 15 of 500, and the <code>angle</code> in at most 10.</li>
+<li><strong>Under unequal stage dispersion every trace holds</strong>, and the <code>cell</code> trace removes most of a bias the others
+  keep: at <code>n200</code> with the last stage narrow, the reweighting's <code>angle</code> is 1.16° narrow in the mean under <code>pooled</code> and
+  <code>group</code> and 0.19° under <code>cell</code>, with 21, 22 and 16 misses of 500.</li>
+</ul>
+<h2 id="9-recorded-readings">9. Recorded readings</h2>
+<ul>
+<li><strong>Without the covariates in the model</strong> (the covariate family's second reading, not judged) the estimates are
+  confounded, as the covariate validation found for the tests. <code>shape</code> misses a true 0 in 163 of 500 units and the
+  reweighting's <code>shape</code> in 126; the anchor's <code>angle</code> reads 19.9° in the median where the truth is 0°; the signed
+  difference is off by −1.8.</li>
+<li><strong>The uncorrected statistics.</strong> With no group difference the uncorrected <code>angle</code>'s median is 19.9° at <code>n200</code>, 42.0° and
+  66.9° at 4 and 16 times its features, 31.3° on the SEA-AD table and 57.6° at 4 times its features
+  (<code>uncorrected_error.csv</code>).</li>
+<li><strong>The pre-check's <code>shape</code> rule depends on rounding where a configuration has no positive energy.</strong> A centred
+  configuration has one eigenvalue that is zero up to rounding. When every other eigenvalue of a corrected
+  configuration is negative, <code>gram_statistics</code> returns no <code>shape</code> or a value computed from that rounding, by its
+  sign. This shows at <code>seaad_weak</code> alone, where the pre-check's committed table counts 66–78 available shapes of 100.
+  The estimator is the pre-check's, moved unchanged, so the rule is kept and the table is rebuilt. No reported
+  statistic depends on it: <code>shape</code> is reported only where every squared stage step is resolved.</li>
+</ul>
+<h2 id="10-real-noise">10. Real noise</h2>
+<ul>
+<li><strong>Nothing was resolved.</strong> Of 500 SEA-AD units and 1,999 ADNI units, none has a resolved net displacement or stage
+  step under any trace, so no corrected value and no interval was reported, and the family is <code>unread</code>.</li>
+<li><strong>Why.</strong> Under labels permuted within stage the two groups share one stage program, so the true angle between
+  them is 0°. The uncorrected angle reads 78.1° in the median on SEA-AD and 86.0°, 84.3°, 81.0° and 71.4° on ADNI at
+  80, 200, 500 and 1,501 participants. The net displacements of both exports are dominated by noise in the full
+  feature space, even at the full ADNI cohort.</li>
+<li><strong>What this says and does not say.</strong> The estimator behaves as designed where it has nothing to measure: it reports
+  no value. It does not say that the intervals cover on real noise: no interval was read. It is consistent with the
+  ADNI latent plasmode's diagnosis that the cohort's stage program is information-limited.</li>
+</ul>
+<h2 id="11-limits">11. Limits</h2>
+<ul>
+<li><strong>Real noise was read at the null only</strong>, on two exports that are convenience data, and nothing was resolved
+  there. Coverage of any estimate on real noise, zero or not, is unread.</li>
+<li><strong>The simulated noise is Gaussian</strong>, with one covariance shape for every cell, scaled by group or by stage in the
+  dispersion families. The added features of the <code>width</code> family are independent null copies with no signal.</li>
+<li><strong>The truth is conditional on the unit's scalers</strong>, as the harness's population checkpoint is.</li>
+<li><strong>The split interval was designed on units from two of the widths read here</strong> (the reference and 16 times its
+  features), with one trace and no covariates. The width between them and the covariate family are where it fails.</li>
+<li><strong>The cause of the covariate family's misses is not isolated.</strong> It has 80 samples, nine model columns and about 200
+  resolved units per cell.</li>
+<li><strong>One machine.</strong> The byte-for-byte rebuild of the pre-check's table holds on this workstation's BLAS build (§9).</li>
+</ul>
+<h2 id="12-what-follows">12. What follows</h2>
+<ul>
+<li><strong>The verdict's consequence.</strong> The estimates stay available in <code>motco.stats.corrected</code> and through
+  <code>motco analyze --corrected-estimates</code>, without an interval claim. No trace is one a case study may report
+  intervals under. The repair of the <code>angle</code>'s interval is its own change, not proposed here.</li>
+<li><strong>What a repair would have to read.</strong> The interval at intermediate effective degrees of freedom (4 times the
+  reference features) and with covariates in the model at 80 samples, on fresh seeds. The misses are one-sided, with
+  the truth wider than the interval.</li>
+<li><strong>What is established and stays.</strong> The corrected <code>angle</code> measures a feature reweighting, within the stage program or onto stage-constant features,
+  where the uncorrected one reads noise. The intervals of the signed path-length difference and of <code>shape</code> covered in
+  every family they were judged in, and a trace per group or per cell is needed where the groups' noise dispersion
+  differs.</li>
+<li><strong>Roadmap.</strong> Open item 3 stays open with this verdict. Open item 5 still reads its payoff against this
+  estimator's point estimate, and open item 17's per-group trace is read here for the lengths' intervals in the full
+  space, not for a test.</li>
+<li><strong>Real data.</strong> Neither export gives the estimator anything to report at its design. A case study on them would
+  record the block as unresolved.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
