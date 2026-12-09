@@ -47,10 +47,13 @@ where `0` is the null for every mode):
 | Mode | Injected group-specific pattern |
 |------|---------------------------------|
 | `none` | Identical to baseline; useful for Type I error scenarios |
-| `translation` | Constant observed-space location offset |
-| `magnitude` | Scales δ (size); see the `magnitude_kind` table below |
-| `orientation` | One global per-omic feature permutation (rotation) |
-| `shape` | Permutes interior stages only (bend); requires at least three stages |
+| `translation` | Constant offset: an observed-space location offset, the same at every stage |
+| `magnitude` | Stage-effect scaling: scales δ (size); see the `magnitude_kind` table below |
+| `orientation` | Feature relocation: one global per-omic feature permutation |
+| `shape` | Single-stage relocation: permutes interior stages only; requires at least three stages |
+
+The plants are named by what they change in group B's features; the [glossary](../glossary.md#plants)
+lists the names for both constructions.
 
 `magnitude_kind` selects how `magnitude` scales group B (the `motco simulate --magnitude-kind`
 flag has the same default):
@@ -58,7 +61,7 @@ flag has the same default):
 | `magnitude_kind` | Construction |
 |------------------|--------------|
 | `'joint'` (default) | Scales every omic's δ (methylation, expression, proteomics) by the same `1 + e`. Size-pure in the joint standardized space, not only within each block. This is the construction the Phase 5 magnitude re-measurement validated. |
-| `'all'` | Scales the methylation δ alone at every stage. Size-pure within the methylation block but rotates the concatenated trajectory. |
+| `'all'` | Scales the methylation δ alone at every stage. Size-pure within the methylation block but changes the direction of the concatenated trajectory. |
 | `'extremes'` | Scales only the endpoint stages' methylation indicators. |
 
 `'extremes'` and the shape mode's `shape_kind='magnitude'` remain methylation-only scalings; the
@@ -194,7 +197,7 @@ biologically grounded constructions.
 SemiSyntheticTrajectoryParams(
     seed=1,
     trajectory_mode="orientation",
-    group_effect_size=0.5,          # a 45° rotation
+    group_effect_size=0.5,          # a 45° feature reweighting
     construction="stage_span",
     span_layers=("methylation", "expression"),  # must equal the measured blocks
 )
@@ -206,12 +209,12 @@ reference covariance diagonal) plus the between-cell variance of the null means 
 cell proportions. With `z_s` B's standardized stage means, centroid `c`, path length `L`, mean step
 `L̄ = L / (S − 1)` and `u` the unit net displacement:
 
-| Mode | Stage-span edit | Intended population geometry |
-|------|-----------------|------------------------------|
-| `magnitude` | `c + (1 + e)(z_s − c)` | path length ×(1 + e); `angle` = `shape` = 0 |
-| `orientation` | rigid rotation about `c` by θ = 90°·e in the plane of `u` and the next principal direction `v` (e ≤ 2) | net-displacement `angle` = θ; `delta` = `shape` = 0 |
-| `shape` | the stage the `shape` surgery perturbs moves e·L̄ off the chord between its neighbours, then the path is rescaled to `L` and recentred on `c` | `shape` > 0; `delta` = `angle` = 0 |
-| `translation` | every stage moves e·L̄ along `u` | all three statistics 0 (the in-span negative control) |
+| Mode | Plant | Stage-span edit | Intended population geometry |
+|------|-------|-----------------|------------------------------|
+| `magnitude` | stage-effect scaling | `c + (1 + e)(z_s − c)` | path length ×(1 + e); `angle` = `shape` = 0 |
+| `orientation` | feature reweighting within the stage program | rigid rotation of the configuration about `c` by θ = 90°·e in the plane of `u` and the next principal direction `v` (e ≤ 2) | net-displacement `angle` = θ; `delta` = `shape` = 0 |
+| `shape` | single-stage shift | the stage the `shape` surgery perturbs moves e·L̄ off the chord between its neighbours, then the path is rescaled to `L` and recentred on `c` | `shape` > 0; `delta` = `angle` = 0 |
+| `translation` | constant offset | every stage moves e·L̄ along `u` | all three statistics 0 (the in-span negative control) |
 
 The plant is mapped back to analysed units and added to group B's cell means before sampling
 (`generate_omics(..., cell_shift_*=)`); blocks outside `span_layers` are untouched. The construction
@@ -229,8 +232,9 @@ null-standardized coordinates) and the `plant_norm` per stage. The population tr
 the plant. Stage-span cells draw from no feature pool, so they have no surgery headroom and no
 realized-surgery summary.
 
-**Alignment with the stage span.** `span_alignment` (φ, in degrees, 0–90) tilts the stage-span
-`orientation`'s rotation plane out of the stage span. The rotation is made in the plane of `u` and
+**Alignment with the stage span.** `span_alignment` (φ, in degrees, 0–90) moves the feature
+reweighting onto stage-constant features, by turning the plane of the stage-span `orientation` edit
+out of the stage span. The edit is made in the plane of `u` and
 w_φ = cos φ·`v` + sin φ·`o`, where `o` is a unit direction on the span-layer features the null stage
 program does not use: those whose standardized null stage means are constant across stages (within
 `1e-10`), so `o` is orthogonal to every centred null stage mean without a projection.
@@ -239,10 +243,10 @@ program does not use: those whose standardized null stage means are constant acr
 SemiSyntheticTrajectoryParams(
     seed=1,
     trajectory_mode="orientation",
-    group_effect_size=0.5,          # a 45° rotation
+    group_effect_size=0.5,          # a 45° feature reweighting
     construction="stage_span",
     span_layers=("methylation", "expression"),
-    span_alignment=90.0,            # the rotation plane leaves the stage span
+    span_alignment=90.0,            # the reweighting goes onto stage-constant features
     span_support=20,                # o on 20 unused features (absent: all of them)
 )
 ```
@@ -250,7 +254,7 @@ SemiSyntheticTrajectoryParams(
 - **Fixed geometry.** The intended population geometry is the same at every φ (net-displacement
   `angle` θ, `delta` = `shape` = 0). Only where the difference points changes, so differences in
   capture and power across φ are visibility, not effect size.
-- **The two ends.** φ = 0 normalizes to `None`, the in-span rotation, byte-identical to a dataset
+- **The two ends.** φ = 0 normalizes to `None`, the reweighting within the stage program, byte-identical to a dataset
   without the setting. At φ = 90 with balanced cells, B − A minus its mean over stages is orthogonal
   to the centred pooled stage means (the rhombus): the controlled analogue of the relocation surgery.
 - **Support.** `span_support` = k draws `o` on k unused features chosen uniformly; absent, `o` is
@@ -261,7 +265,7 @@ SemiSyntheticTrajectoryParams(
   every effect and every φ > 0 at a seed and support.
 - **Scope.** Both settings are accepted only under `stage_span` with `orientation` (or `none`). φ
   outside [0, 90], a support without φ > 0, a non-positive support and a k larger than the unused
-  features are errors. Alignment applies to orientation only: at three stages a bend out of the plane
+  features are errors. Alignment applies to orientation only: at three stages a single-stage shift out of the plane
   makes a different triangle, so the intended `shape` would change with φ; magnitude and translation
   have no out-of-span version.
 
@@ -271,7 +275,7 @@ a `stage_span.out_of_span` block: the `span_layers`, the `support_size`, the num
 
 **Planted scale (0.17.0).** By default the stage-span edit is defined in coordinates divided by the
 **null** population pooled SD, which does not depend on the plant. The measurement's sample scaler
-estimates the **planted** population's pooled SD, which does, so under the null scale a bend shortens
+estimates the **planted** population's pooled SD, which does, so under the null scale a single-stage shift shortens
 B's path where the scaler looks (−0.65 % to −1.06 % of A's path at e = 0.5 across the paper-grade
 columns). `span_scale="planted"` removes that route. The edit is solved as a fixed point under the
 planted pooled SD: `planted_pooled_scale` is the within-cell variance plus the between-cell variance of
@@ -281,7 +285,7 @@ A's null and B's planted cell means at the realized sizes.
 SemiSyntheticTrajectoryParams(
     seed=1,
     trajectory_mode="shape",
-    group_effect_size=0.5,          # a half-step bend
+    group_effect_size=0.5,          # a half-step single-stage shift
     construction="stage_span",
     span_layers=("methylation", "expression"),
     span_scale="planted",           # exact under the planted pooled SD
@@ -289,13 +293,13 @@ SemiSyntheticTrajectoryParams(
 ```
 
 - **Exactness.** At the fixed point B's planted-standardized configuration is the mode's edit of A's,
-  so the bend, the rotation and the translation keep `delta`, and the off-target statistics, exactly
+  so the single-stage shift, the feature reweighting and the constant offset keep `delta`, and the off-target statistics, exactly
   in those coordinates.
 - **Convergence.** The iteration starts at the null SD and stops when no feature's SD moves by more than
   `1e-12` (relative). After 200 updates it raises a `SemiSyntheticTrajectoryError` naming the mode,
   the effect and the last change, rather than returning an inexact plant. That happens when the
-  configuration with the net displacement removed has two nearly tied singular values, so the rotation
-  plane swings with the scale and the iteration cycles.
+  configuration with the net displacement removed has two nearly tied singular values, so the plane of the
+  reweighting swings with the scale and the iteration cycles.
 - **Magnitude** needs no iteration: scaling about the centroid commutes with a per-feature scale, so
   the plant is the null-scale plant bit for bit.
 - **Randomness.** The dataset is still the null dataset plus the plant.

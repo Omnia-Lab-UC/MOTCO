@@ -541,7 +541,7 @@ class TrajectoryAnalysisParams:
     omitted from :meth:`to_dict` while ``None``. The within-stage permutation
     pilot (2026-11-16) read ``specificity_excess``: it holds size, including
     where stage dispersion is unequal, but adds off-target ``delta`` and
-    ``shape`` rejections on in-span rotations, so it stays an opt-in null that
+    ``shape`` rejections on feature reweightings within the stage program, so it stays an opt-in null that
     a case study does not report as its test.
     """
 

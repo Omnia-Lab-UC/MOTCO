@@ -495,8 +495,8 @@ motco analyze ... --permutation-strata stage
   `SimulationEvaluationParams.permutation_strata`.
 
 **Status: opt-in, not a reported test (`specificity_excess`).** The within-stage
-null holds size, including under stage-unequal dispersion, but on in-span
-rotations at a weak stage effect it adds off-target `delta` and `shape`
+null holds size, including under stage-unequal dispersion, but on feature
+reweightings within the stage program at a weak stage effect it adds off-target `delta` and `shape`
 rejections ([report](../reports/within-stage-permutation-2026-11-16.md);
 [measurement visibility](../measurement-visibility.md#the-permutation-null-unrestricted-or-within-stage)).
 The default is the unrestricted null, and a case study does not report
