@@ -92,3 +92,32 @@ The squared length of the net displacement pooled over the two groups on the ind
 Three designs at 150 or 300 replicates, at probe seeds and forced ranks, read by a scratch script and not by the driver. At 300 units the counts cannot separate a rate of 0.05 from 0.08 on one reading. It motivated the population-means nulls, the exchange, the fixed-rank readings, the balanced band design, the ladder and the common-trajectory table. The run's rule is the standing size rule, with no threshold taken from these counts.
 
 Scratch script and records: `ib_probe.py`, `ib_summary.py` and `ib_probe.jsonl` in the session scratchpad (not committed). The probe seeds above are spent.
+
+## Smoke (2026-12-18; task 3.1)
+
+On the workstation (16 threads) on `feat/independent-basis-weak-stage-diagnosis` at `e551e7c` with the driver, its sbatch and its tests uncommitted, MOTCO 0.30.0, numpy 2.3.5, scikit-learn 1.8.0, the repository's venv. BLAS pinned to one thread in the shell, 8 workers. `run --reps 2 --gate-reps 2` at 999 permutations on every design: 16 units, none failed, no failed block, basis or null; 77 s wall. Every unit's own basis reproduced production's statistics and p-values exactly (16 of 16).
+
+**Per-unit timing (mean of 2 units, seconds):**
+
+| design | unit | CV fit, or the diagnosis's unit | evaluation, or own refit | independent sample | three fits | nulls: own / independent / r2 / r19 |
+|---|---|---|---|---|---|---|
+| `band_n320_r0.8` (gate) | 50.8 | 45.5 | 0.5 | 0.5 | 0.1 | 1.0 / 1.6 / 0.6 / 0.8 |
+| `band_n320_r0.5_s2` (gate) | 55.5 | 50.2 | 0.5 | 0.5 | 0.2 | 1.0 / 1.7 / 0.6 / 0.8 |
+| `ib_band_r0.8` | 13.2 | 6.6 | 1.0 | 0.5 | 0.2 | 1.1 / 1.7 / 0.6 / 0.8 |
+| `ib_band_r0.5` | 12.8 | 6.5 | 1.0 | 0.5 | 0.1 | 1.0 / 1.6 / 0.6 / 0.8 |
+| `ib_band_r0.5_s2` | 12.9 | 6.5 | 1.0 | 0.5 | 0.2 | 1.0 / 1.7 / 0.6 / 0.8 |
+| `ib_delta0.1_r0.8` | 12.6 | 6.3 | 1.0 | 0.5 | 0.2 | 1.0 / 1.6 / 0.6 / 0.8 |
+| `ib_delta0.2_r0.8` | 12.3 | 6.1 | 0.9 | 0.5 | 0.1 | 1.0 / 1.6 / 0.6 / 0.8 |
+| `ib_delta0.5_r0.8` | 11.2 | 5.4 | 0.9 | 0.5 | 0.1 | 0.9 / 1.4 / 0.6 / 0.8 |
+
+A gate unit is 53.1 s in the mean (75.3 at most), nearly all of it the diagnosis's unit; a fresh unit 12.5 s (13.7 at most). The independent-basis block adds about 5 s to either.
+
+**Projection.** At workstation times: 1,000 gate units × 53.1 s = 14.8 core-hours, plus 6,000 fresh units × 12.5 s = 20.8, so 35.6 core-hours. The dispersion diagnosis ran on `ing` at 0.55 times its workstation projection (51 recorded core-hours against 93), so about 20 recorded core-hours on `ing`.
+
+**Proposed cap and array.** A cap of 60 recorded core-hours: 1.7 times the workstation projection, 3 times the `ing` one. 140 shards at `%48` (`--array=0-139%48`, 1 CPU and 4 GB per task, 24 h limit, `n11` excluded). Each shard holds 50 units, 7 or 8 of them gate units, about 15 min at workstation times and about 9 min at the diagnosis's `ing` ratio. Pre-flight as the diagnosis did it: this driver's tests and the diagnosis's on an `ing` compute node before the array.
+
+**The smoke's outputs.** `merge`, the reproduction check and `decide` ran. The reproduction compared 64 rows (32 per gate design: 30 rate arms, the within-group row and the diagnosis row) and found 56 differing. Every difference is the smoke's size: 2 units against the committed 500. The 8 rows that agree are the `concat` arms, unrecorded in both runs. `decide` read `reproduction_failed`, with every family reading unavailable (2 units against 900).
+
+**Amendment.** None.
+
+**Approval.** Approved by the user on 2026-12-18: commit and push, then the array on `ing` at 140 shards and `%48`, capped at 60 recorded core-hours, with no amendment.
