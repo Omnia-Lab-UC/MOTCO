@@ -121,3 +121,22 @@ A gate unit is 53.1 s in the mean (75.3 at most), nearly all of it the diagnosis
 **Amendment.** None.
 
 **Approval.** Approved by the user on 2026-12-18: commit and push, then the array on `ing` at 140 shards and `%48`, capped at 60 recorded core-hours, with no amendment.
+
+## Resume (2026-12-18; task 3.2 not started)
+
+**Why the array is not running.** The `sbatch` on `ing` failed with "Required partition not available (inactive or drain)". The cluster stopped taking new jobs on Monday 2026-12-14 for a maintenance: every partition `State=DRAIN`, running jobs kept. It is down all day Monday 2026-12-21. After it, RAM is a consumable resource and every job must declare `#SBATCH --mem=`. The user chose to wait for `ing` rather than run on the workstation.
+
+**What is ready on `ing`.**
+- `/home1/tgonza/MOTCO-independent-basis` is a clean detached worktree at `3b12fa9`, with `.venv` linked to `/home1/tgonza/MOTCO/.venv` and `logs/` made. Its driver and the four bound parent files have the workstation's sha256. It imports motco 0.30.0 from its own `src`, with numpy 2.3.5, scikit-learn 1.8.0, scipy 1.16.3, pandas 2.3.3 and Python 3.11.16.
+- `/home1/tgonza/MOTCO-independent-basis-run` holds only `settings.json` (settings hash `d836b50d…`, equal to the workstation's; 7,000 units). It was written on the login node with `run --shard 0/1 --limit 0`, and its empty `records/` was removed.
+- `logs/preflight.sh` in the worktree is the pre-flight job: this driver's tests and the dispersion diagnosis's, serially (the `ing` venv has no pytest-xdist), on a `512x1024` node with `n11` excluded.
+
+**Steps.**
+1. `scontrol show partition 512x1024 | grep State` reads `State=UP`. Check `sinfo -p 512x1024 -N -o "%N %T %C %e"` for memory-starved nodes.
+2. From the worktree root: `sbatch logs/preflight.sh`. Every test passes.
+3. From the worktree root: `sbatch --array=0-139%48 --export=ALL,IB_OUT=/home1/tgonza/MOTCO-independent-basis-run,N_SHARDS=140 scripts/independent_basis_array.sbatch`, under the approved cap of 60 recorded core-hours.
+4. Once every task completes: `merge`, then `decide`, on the login node. Then tasks 3.2 to 3.4.
+
+**Memory.** The array asks `--mem=4G` per task. A shard process running three gate units and three fresh units in a row peaked at 243 MB on the workstation.
+
+**Fallback.** The workstation reproduced the cluster's records of the smoke's four gate units field for field. A workstation run (about 36 core-hours, 3 to 4 hours at 13 workers) is possible if `ing` stays down, but it amends task 3.2 and needs the user's approval first.
