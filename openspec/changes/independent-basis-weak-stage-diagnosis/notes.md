@@ -140,3 +140,23 @@ A gate unit is 53.1 s in the mean (75.3 at most), nearly all of it the diagnosis
 **Memory.** The array asks `--mem=4G` per task. A shard process running three gate units and three fresh units in a row peaked at 243 MB on the workstation.
 
 **Fallback.** The workstation reproduced the cluster's records of the smoke's four gate units field for field. A workstation run (about 36 core-hours, 3 to 4 hours at 13 workers) is possible if `ing` stays down, but it amends task 3.2 and needs the user's approval first.
+
+## Amendment (2026-12-19; task 3.2)
+
+**What changes.** The run happens on the workstation, not on `ing`. On 2026-12-19 the `512x1024` partition still read `State=DRAIN`, and the maintenance takes the cluster down all day on 2026-12-21. Everything else in task 3.2 stands: the same settings (hash `d836b50d…`, 7,000 units, 999 permutations), the same seeds, the reproduction of both gate designs before the families are read, and the cap of 60 recorded core-hours, counted as the sum of the units' recorded runtimes.
+
+**How it runs.**
+- The code is a clean detached worktree at `be7e5f0`, at `/home/tomas/Documents/Repos/MOTCO-independent-basis`. Its driver and parent files are the same as at `3b12fa9`, the revision on `ing`, because `be7e5f0` only adds these notes. It runs on the main checkout's venv with `PYTHONPATH` on the worktree's `src`.
+- The run root is `/home/tomas/Documents/Repos/MOTCO-independent-basis-run`, outside both git trees. It holds a single shard (`--shard 0/1`) run by 13 worker processes, with BLAS pinned to one thread in the shell.
+- `settings.json` is written first with `--limit 0`, and its hash must equal the one on `ing`.
+- An interruption is resumed by running the same command again, which skips complete units.
+
+**What task 3.3 commits instead.** There is no job id and no `sacct.txt`. `PROVENANCE.txt` names the workstation, the worktree's revision, the package versions, the wall time and the summed unit runtime, and it includes the run log's first and last lines.
+
+**Approval.** Approved by the user on 2026-12-19.
+
+## Run (2026-12-19; task 3.2)
+
+On the workstation under the amendment above, from 13:52:04 to 17:10:58 (−03), with 13 workers. All 7,000 units completed: none failed, missing or duplicated, and no basis or null failed. Recorded cost was 43.08 core-hours against the cap of 60. The reproduction passed: 64 rows, none differing. The verdict is `estimated_null`. Provenance is in `results/independent-basis-2026-12-19/PROVENANCE.txt`.
+
+**The conditional consequence on production's own `angle`** (Migration Plan, `estimated_null`). The decision records `band_angle_exceeds: true`. That comes only from `ib_band_r0.5_s2`, the band design at unequal dispersion (s = 2), where production's `angle` reads 441 of 1,000 (the committed parent `band_n320_r0.5_s2` read 229 of 500). At equal dispersion production holds: 58 and 46 of 1,000, under the bound of 63. The user decided on 2026-12-19 to put the count in the "Not yet established" entry on the stage effect, and to give the question of what a null would need there to open item 17, the unequal-dispersion item that this verdict names a reference for, instead of opening a new item.

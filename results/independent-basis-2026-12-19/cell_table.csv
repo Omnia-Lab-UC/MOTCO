@@ -1,0 +1,9 @@
+design,cell,trajectory_mode,effect_size,span_alignment,span_support,completed,failures,rank_q10,rank_median,rank_q90,auroc_median,capture_pooled_stage_median,capture_group_difference_median,own_consistent
+band_n320_r0.8,anchor,none,0,,,500,0,5,10,19,0.66355,0.285886,,500
+band_n320_r0.5_s2,anchor,none,0,,,500,0,2,9,19,0.580572,0.169382,,500
+ib_band_r0.8,anchor,none,0,,,1000,0,5,10,19,0.663049,0.285408,,1000
+ib_band_r0.5,anchor,none,0,,,1000,0,5,10,19,0.66282,0.285982,,1000
+ib_band_r0.5_s2,anchor,none,0,,,1000,0,2,9,19,0.580879,0.167188,,1000
+ib_delta0.1_r0.8,anchor,none,0,,,1000,0,10,14,19,0.926481,0.588197,,1000
+ib_delta0.2_r0.8,anchor,none,0,,,1000,0,7,9,12,0.99993,0.81801,,1000
+ib_delta0.5_r0.8,anchor,none,0,,,1000,0,3,3,3,1,0.937874,,1000

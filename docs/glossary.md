@@ -172,6 +172,7 @@ Each label is listed with the item that returned it; the roadmap's
 | `small_cells` | 27 | That excess follows very small cells, not unbalance. |
 | `dispersion_excess` | 27 | A difference in the groups' noise dispersion alone loses size. |
 | `reference_failed` | 29 | The basis meant as a reference lost size itself, so the source of the dispersion excess is unread. |
+| `estimated_null` | 33 | A basis the samples did not fit holds size at a weak stage effect under draws about the population means, and not under Freedman–Lane draws, so the excess comes from the null's fitted values. |
 | `undercoverage` | 32 | The bias-corrected estimates measure, but an interval misses the truth more often than its level in a family it is judged in (the `angle`'s, at 4 times the features and with covariates), so they carry no interval claim. |
 
 ### Pre-checks of open items

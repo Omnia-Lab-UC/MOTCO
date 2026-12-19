@@ -716,19 +716,69 @@ group's own dispersion. Rejections of 500 on the anchor at s = 2, unrestricted �
 | n = 200, wider group the larger (share 0.2) | 109 → 223 | 2 → 21 | 0 → 30 |
 
 They bring `angle` and `shape` back where the wider group is the smaller, and leave `delta`
-above its ceiling in every dispersion family. Where that `delta` excess comes from is unread:
-the [dispersion diagnosis](reports/dispersion-diagnosis-2026-11-30.md) measured the units on a
-stage basis fitted to a second sample of the same population, and its verdict is
-`reference_failed`, because that basis loses size on `angle` at equal dispersion in the
+above its ceiling in every dispersion family. Where that `delta` excess comes from is still
+unread. The [dispersion diagnosis](reports/dispersion-diagnosis-2026-11-30.md) measured the
+units on a stage basis fitted to a second sample of the same population. Its verdict is
+`reference_failed`, because that basis lost size on `angle` at equal dispersion in the
 weak-stage band (42 of 500 against a ceiling of 39). Beside the verdict, deciding nothing, the
-independent basis's `delta` reads 13–34 of 500 in every design. No null that keeps production's
-fitted basis fixed is known to hold size under unequal dispersion (roadmap open items 17 and
-18).
+independent basis's `delta` read 13–34 of 500 in every design. No null that keeps production's
+fitted basis fixed is known to hold size under unequal dispersion (roadmap open item 17).
+
+**At a weak stage effect, the reference's excess comes from the Freedman–Lane draws, not from
+the basis (`estimated_null`).** The
+[independent-basis report](reports/independent-basis-2026-12-19.md) read that basis on 6,000
+fresh null units, under several nulls that share its draws.
+
+- **Freedman–Lane draws** keep the reduced model's fitted values. With no group effect, those
+  are the stage means pooled over the groups, noise included. Every draw adds each cell's own
+  noise on top, so the trajectory common to both groups is longer in the null than in the data.
+- **The population nulls** put the generator's population cell means where the fitted values
+  were. The population null also permutes the samples' deviations from those means.
+
+Rejections of 1,000 at p < 0.05, `delta` / `angle` / `shape`. The independent basis is fitted
+at the unit's cross-validated rank. Bold is above the ceiling of 68.
+
+| design (n = 320, share 0.8, equal dispersion unless named) | independent, Freedman–Lane within group | independent, population means + residuals | independent, population null | production (own scores and draws) |
+|---|---|---|---|---|
+| band, δ = 0.05 | 46 / **76** / 37 | 45 / 60 / 47 | 42 / 61 / 49 | 53 / 58 / 53 |
+| band, balanced | 19 / **69** / 39 | 55 / 49 / 46 | 55 / 48 / 46 | 44 / 46 / 46 |
+| band, balanced, s = 2 | 40 / **103** / 51 | 59 / 43 / 54 | 56 / 41 / 54 | **989** / **441** / **217** |
+| δ = 0.1 | 49 / 52 / 43 | 58 / 40 / 51 | 51 / 40 / 49 | 46 / 47 / 49 |
+| δ = 0.2 | 51 / 51 / 58 | 54 / 50 / 53 | 54 / 48 / 53 | 47 / 50 / 52 |
+| δ = 0.5 | 52 / 52 / 49 | 55 / 53 / 55 | 53 / 53 / 52 | 42 / 55 / 38 |
+
+- **A basis the samples did not fit holds size under the population null in every design.** On
+  the same basis and indices, Freedman–Lane draws exceed on `angle` in all three band designs
+  and hold from δ = 0.1. Replacing only the fitted values removes the excess. On the units
+  where the diagnosis read 42 and 49 of 500, the population null reads 24 and 23.
+- **The common trajectory.** In the band, the Freedman–Lane draws make its squared length 1.30
+  to 1.72 times the data's on the independent basis, and the population nulls 0.98 to 1.03
+  times. The Freedman–Lane ratio is 1.09 at δ = 0.1, 1.02 at 0.2 and 1.01 at 0.5.
+- **The excess grows with the measured dimension.** It is absent at a fixed rank of 2, and at
+  rank 19 `angle` reads 76–120. The population null holds at both ranks.
+- **Production holds at equal dispersion** in the band and on the ladder, at most 58 of 1,000.
+  Its fit puts the samples' noise into the stage directions, so beside that apparent program
+  the pooled means' noise is small: the Freedman–Lane ratio on its scores is 1.01–1.05.
+- **At s = 2 in the band, production exceeds on every statistic.** Its `angle` reads 441 of
+  1,000, against 27 of 500 at δ = 2.0. Where the stage fit is weak, a dispersion difference
+  moves `angle` too.
+- **`motco analyze` and the harness run what they ran.**
+- **Neither population null is a remedy.** The population null needs the population's cell
+  means, and the independent basis a second sample of the population. No cohort has either, so
+  they locate the excess and repair nothing.
+- **The exchange of rows within stage is the one null here a cohort could run.** It tests the
+  absence of any group effect, a group offset included. Its labels are not exchangeable at
+  unequal dispersion, and it was recorded only, with no power reading.
+- **What it opens.** Open item 17 now names its reference: the independent basis under the
+  population null, read on fresh units of the unequal-dispersion designs.
 
 **Limits.** Simulated Gaussian noise at 658 features, one scale applied to every feature of one
 group, three stages and no covariates. A dispersion that varies by feature, a difference in
 correlation structure, and power under unequal dispersion were not read. `small_cells` rests on
-one reading, and the re-read rule was written after the dispersion rates were known.
+one reading, and the re-read rule was written after the dispersion rates were known. The
+independent-basis run read null units only, so no null's power was read. Its rule was written
+after a pre-check that saw rejection rates. No real cohort's stage effect was read against its
+nulls, although the case studies' held-out AUROC (0.60 and 0.64) is the band's.
 
 ### Many null features
 
