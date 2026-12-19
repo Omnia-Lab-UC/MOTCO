@@ -1,0 +1,27 @@
+{
+ "by_design": {
+  "band_n320_r0.5_s2": {
+   "differing": 0,
+   "rows_compared": 32
+  },
+  "band_n320_r0.8": {
+   "differing": 0,
+   "rows_compared": 32
+  }
+ },
+ "designs": [
+  "band_n320_r0.8",
+  "band_n320_r0.5_s2"
+ ],
+ "differing": [],
+ "files": {
+  "results/dispersion-diagnosis-2026-11-30/diagnosis_table.csv": "c2828f33d694d0370a6cd5774983018395bd48f58faab902484cba2e33130f3d",
+  "results/dispersion-diagnosis-2026-11-30/rate_table.csv": "b44c912f10dedd07769f59b9ebc1b95bbda321f025f6471c1769bea3ce310d53",
+  "results/dispersion-diagnosis-2026-11-30/settings.json": "7dfc13ca60d70067c5c783e2f53791401711228d6495da3511b5217de4393f00",
+  "results/dispersion-diagnosis-2026-11-30/within_group_table.csv": "68c73fa432e5b2461ddbde7f90ce0207aa8d28362a69d729b9855eb610b99ca9"
+ },
+ "passed": true,
+ "rows_compared": 64,
+ "source": "dispersion diagnosis 2026-11-30",
+ "unresolved_rows": []
+}

@@ -1,0 +1,543 @@
+{
+ "hash": "d836b50dd9b898e2ae322074fd2e21c6bbfd7ffd817c31928a42497c6634b5bc",
+ "settings": {
+  "base_seed": 2043,
+  "bases": {
+   "independent": "dispersion_diagnosis_check.independent_dataset at basis_seed, production fitted to it at the unit's recorded rank with no cross-validation, the unit's pooled-standardized features projected by its transform",
+   "independent_r19": "the same independent sample fitted at rank 19 with no cross-validation",
+   "independent_r2": "the same independent sample fitted at rank 2 with no cross-validation",
+   "own": "the production scores (a gate unit: production refitted at its recorded rank)"
+  },
+  "basis_nulls": {
+   "independent": [
+    "fl_within",
+    "fl_unrestricted",
+    "population_means",
+    "population_null",
+    "exchange"
+   ],
+   "independent_r19": [
+    "fl_within",
+    "population_null"
+   ],
+   "independent_r2": [
+    "fl_within",
+    "population_null"
+   ],
+   "own": [
+    "fl_within",
+    "fl_unrestricted",
+    "exchange"
+   ]
+  },
+  "draws": "one loop of the unit's permutations per basis at its RRPP seed: within group as RRPP(..., strata=<group>), unrestricted as RRPP without strata, within stage as RRPP(..., strata=<stage>)",
+  "driver": "independent_basis_check",
+  "driver_version": 1,
+  "families": {
+   "reference": {
+    "basis": "independent",
+    "designs": [
+     "ib_band_r0.8",
+     "ib_band_r0.5",
+     "ib_band_r0.5_s2",
+     "ib_delta0.1_r0.8",
+     "ib_delta0.2_r0.8",
+     "ib_delta0.5_r0.8"
+    ],
+    "null": "population_null"
+   },
+   "replication": {
+    "basis": "independent",
+    "designs": [
+     "ib_band_r0.8",
+     "ib_band_r0.5",
+     "ib_band_r0.5_s2"
+    ],
+    "null": "fl_within"
+   }
+  },
+  "fresh": {
+   "band_generator": {
+    "baseline_continuity": 0.0,
+    "construction": "stage_span",
+    "delta_expr": 0.05,
+    "delta_methyl": 0.05,
+    "delta_protein": 0.05,
+    "group_ratio": 0.5,
+    "magnitude_kind": "joint",
+    "n_samples": 320,
+    "n_stages": 3,
+    "p_dmp": 0.1
+   },
+   "design_index": {
+    "ib_band_r0.5": {
+     "delta": 0.05,
+     "group": "band",
+     "n_samples": 320,
+     "scale": null,
+     "share": 0.5
+    },
+    "ib_band_r0.5_s2": {
+     "delta": 0.05,
+     "group": "band",
+     "n_samples": 320,
+     "scale": 2.0,
+     "share": 0.5
+    },
+    "ib_band_r0.8": {
+     "delta": 0.05,
+     "group": "band",
+     "n_samples": 320,
+     "scale": null,
+     "share": 0.8
+    },
+    "ib_delta0.1_r0.8": {
+     "delta": 0.1,
+     "group": "ladder",
+     "n_samples": 320,
+     "scale": null,
+     "share": 0.8
+    },
+    "ib_delta0.2_r0.8": {
+     "delta": 0.2,
+     "group": "ladder",
+     "n_samples": 320,
+     "scale": null,
+     "share": 0.8
+    },
+    "ib_delta0.5_r0.8": {
+     "delta": 0.5,
+     "group": "ladder",
+     "n_samples": 320,
+     "scale": null,
+     "share": 0.8
+    }
+   },
+   "designs": [
+    "ib_band_r0.8",
+    "ib_band_r0.5",
+    "ib_band_r0.5_s2",
+    "ib_delta0.1_r0.8",
+    "ib_delta0.2_r0.8",
+    "ib_delta0.5_r0.8"
+   ],
+   "replicates": 1000,
+   "unit": "the dataset, production's cross-validated fit and its evaluation at the unit's RRPP seed (univariate_baseline_check's production arm), then the independent-basis block",
+   "unit_settings": {
+    "alpha": 0.05,
+    "arms": [
+     "production",
+     "delta",
+     "angle",
+     "shape",
+     "production_minp",
+     "scan",
+     "fdr",
+     "total",
+     "span",
+     "complement",
+     "concat",
+     "concat_delta",
+     "concat_angle",
+     "concat_shape",
+     "pca_matched",
+     "pca_matched_delta",
+     "pca_matched_angle",
+     "pca_matched_shape"
+    ],
+    "baseline": {
+     "fdr": "scipy.stats.f.sf at the scan's degrees of freedom, scipy.stats.false_discovery_control (method 'bh') over the non-degenerate features",
+     "features": "the production fit's standardized features in the PLS input coordinates",
+     "models": "the trajectory test's full (group x stage) and reduced (group + stage) models",
+     "scan": "motco.stats.interaction.interaction_feature_scan at the unit's RRPP seed, uncorrected",
+     "split": "motco.stats.interaction.interaction_split_test on qr(x_rotations_) at the unit's RRPP seed, uncorrected",
+     "statistic": "per-feature group x stage interaction F (SS_int / df_int) / (RSS / df_res)"
+    },
+    "baseline_arms": [
+     "scan",
+     "fdr",
+     "total"
+    ],
+    "control_cells": [
+     "anchor",
+     "translation"
+    ],
+    "designs": [
+     "ib_band_r0.8",
+     "ib_band_r0.5",
+     "ib_band_r0.5_s2",
+     "ib_delta0.1_r0.8",
+     "ib_delta0.2_r0.8",
+     "ib_delta0.5_r0.8"
+    ],
+    "driver": "univariate_baseline_check",
+    "driver_version": 1,
+    "parent_files": {},
+    "permutations": 999,
+    "population_null_tolerance": 1e-09,
+    "production": "pls with the comparison's CV knobs on all three blocks, rank floor 2, net displacement, span capture, null distributions kept",
+    "profile": "stage_span",
+    "recorded_space_definitions": {
+     "concat": "the unit's production parameters with integration_method 'concat' on the same blocks",
+     "pca_matched": "the unit's production parameters with integration_method 'pca' at the unit's production rank on the same blocks"
+    },
+    "recorded_spaces": [
+     "pca_matched"
+    ],
+    "replicates": {
+     "control": 1000,
+     "other": 1000
+    },
+    "rules": {
+     "angle": "p < alpha",
+     "complement": "p < alpha",
+     "concat": "min p <= alpha / 3",
+     "concat_angle": "p < alpha",
+     "concat_delta": "p < alpha",
+     "concat_shape": "p < alpha",
+     "delta": "p < alpha",
+     "fdr": "min BH-adjusted p <= alpha",
+     "pca_matched": "min p <= alpha / 3",
+     "pca_matched_angle": "p < alpha",
+     "pca_matched_delta": "p < alpha",
+     "pca_matched_shape": "p < alpha",
+     "production": "min p <= alpha / 3",
+     "production_minp": "p <= alpha",
+     "scan": "p <= alpha",
+     "shape": "p < alpha",
+     "span": "p < alpha",
+     "total": "p < alpha"
+    },
+    "units": {
+     "base_seed": 2043,
+     "cells": [
+      [
+       "anchor",
+       "none",
+       0.0,
+       null,
+       null,
+       "planted"
+      ]
+     ],
+     "designs": {
+      "ib_band_r0.5": {
+       "generator": {
+        "baseline_continuity": 0.0,
+        "construction": "stage_span",
+        "delta_expr": 0.05,
+        "delta_methyl": 0.05,
+        "delta_protein": 0.05,
+        "group_ratio": 0.5,
+        "magnitude_kind": "joint",
+        "n_samples": 320,
+        "n_stages": 3,
+        "p_dmp": 0.1
+       },
+       "layers": null
+      },
+      "ib_band_r0.5_s2": {
+       "generator": {
+        "baseline_continuity": 0.0,
+        "construction": "stage_span",
+        "delta_expr": 0.05,
+        "delta_methyl": 0.05,
+        "delta_protein": 0.05,
+        "group_dispersion_scale": 2.0,
+        "group_ratio": 0.5,
+        "magnitude_kind": "joint",
+        "n_samples": 320,
+        "n_stages": 3,
+        "p_dmp": 0.1
+       },
+       "layers": null
+      },
+      "ib_band_r0.8": {
+       "generator": {
+        "baseline_continuity": 0.0,
+        "construction": "stage_span",
+        "delta_expr": 0.05,
+        "delta_methyl": 0.05,
+        "delta_protein": 0.05,
+        "group_ratio": 0.8,
+        "magnitude_kind": "joint",
+        "n_samples": 320,
+        "n_stages": 3,
+        "p_dmp": 0.1
+       },
+       "layers": null
+      },
+      "ib_delta0.1_r0.8": {
+       "generator": {
+        "baseline_continuity": 0.0,
+        "construction": "stage_span",
+        "delta_expr": 0.1,
+        "delta_methyl": 0.1,
+        "delta_protein": 0.1,
+        "group_ratio": 0.8,
+        "magnitude_kind": "joint",
+        "n_samples": 320,
+        "n_stages": 3,
+        "p_dmp": 0.1
+       },
+       "layers": null
+      },
+      "ib_delta0.2_r0.8": {
+       "generator": {
+        "baseline_continuity": 0.0,
+        "construction": "stage_span",
+        "delta_expr": 0.2,
+        "delta_methyl": 0.2,
+        "delta_protein": 0.2,
+        "group_ratio": 0.8,
+        "magnitude_kind": "joint",
+        "n_samples": 320,
+        "n_stages": 3,
+        "p_dmp": 0.1
+       },
+       "layers": null
+      },
+      "ib_delta0.5_r0.8": {
+       "generator": {
+        "baseline_continuity": 0.0,
+        "construction": "stage_span",
+        "delta_expr": 0.5,
+        "delta_methyl": 0.5,
+        "delta_protein": 0.5,
+        "group_ratio": 0.8,
+        "magnitude_kind": "joint",
+        "n_samples": 320,
+        "n_stages": 3,
+        "p_dmp": 0.1
+       },
+       "layers": null
+      }
+     },
+     "min_components": 2,
+     "orientation_estimator": "net_displacement",
+     "pls_cv_params": {
+      "cv1_splits": 3,
+      "cv2_splits": 4,
+      "max_components": 20,
+      "n_repeats": 5,
+      "random_state": 1203
+     },
+     "seed_functions": "latent_space_comparison.generator_seed / rrpp_seed"
+    }
+   }
+  },
+  "gate": {
+   "design_index": {
+    "band_n320_r0.5_s2": {
+     "column": "band_n320",
+     "family": "balanced",
+     "scale": 2.0,
+     "share": 0.5
+    },
+    "band_n320_r0.8": {
+     "column": "band_n320",
+     "family": "control",
+     "scale": null,
+     "share": 0.8
+    }
+   },
+   "designs": [
+    "band_n320_r0.8",
+    "band_n320_r0.5_s2"
+   ],
+   "replicates": 500,
+   "unit": "dispersion_diagnosis_check.evaluate_unit, unchanged, then production refitted at the recorded rank and the independent-basis block",
+   "unit_settings": {
+    "alpha": 0.05,
+    "arms": [
+     "production",
+     "delta",
+     "angle",
+     "shape",
+     "production_minp",
+     "scan",
+     "fdr",
+     "total",
+     "span",
+     "complement",
+     "concat",
+     "concat_delta",
+     "concat_angle",
+     "concat_shape",
+     "pca_matched",
+     "pca_matched_delta",
+     "pca_matched_angle",
+     "pca_matched_shape"
+    ],
+    "baseline": {
+     "fdr": "scipy.stats.f.sf at the scan's degrees of freedom, scipy.stats.false_discovery_control (method 'bh') over the non-degenerate features",
+     "features": "the production fit's standardized features in the PLS input coordinates",
+     "models": "the trajectory test's full (group x stage) and reduced (group + stage) models",
+     "scan": "motco.stats.interaction.interaction_feature_scan at the unit's RRPP seed, uncorrected",
+     "split": "motco.stats.interaction.interaction_split_test on qr(x_rotations_) at the unit's RRPP seed, uncorrected",
+     "statistic": "per-feature group x stage interaction F (SS_int / df_int) / (RSS / df_res)"
+    },
+    "baseline_arms": [
+     "scan",
+     "fdr",
+     "total"
+    ],
+    "control_cells": [
+     "anchor",
+     "translation"
+    ],
+    "designs": [
+     "band_n320_r0.8",
+     "band_n320_r0.5_s2"
+    ],
+    "driver": "univariate_baseline_check",
+    "driver_version": 1,
+    "parent_files": {},
+    "permutations": 999,
+    "population_null_tolerance": 1e-09,
+    "production": "pls with the comparison's CV knobs on all three blocks, rank floor 2, net displacement, span capture, null distributions kept",
+    "profile": "stage_span",
+    "recorded_space_definitions": {
+     "concat": "the unit's production parameters with integration_method 'concat' on the same blocks",
+     "pca_matched": "the unit's production parameters with integration_method 'pca' at the unit's production rank on the same blocks"
+    },
+    "recorded_spaces": [
+     "pca_matched"
+    ],
+    "replicates": {
+     "control": 500,
+     "other": 500
+    },
+    "rules": {
+     "angle": "p < alpha",
+     "complement": "p < alpha",
+     "concat": "min p <= alpha / 3",
+     "concat_angle": "p < alpha",
+     "concat_delta": "p < alpha",
+     "concat_shape": "p < alpha",
+     "delta": "p < alpha",
+     "fdr": "min BH-adjusted p <= alpha",
+     "pca_matched": "min p <= alpha / 3",
+     "pca_matched_angle": "p < alpha",
+     "pca_matched_delta": "p < alpha",
+     "pca_matched_shape": "p < alpha",
+     "production": "min p <= alpha / 3",
+     "production_minp": "p <= alpha",
+     "scan": "p <= alpha",
+     "shape": "p < alpha",
+     "span": "p < alpha",
+     "total": "p < alpha"
+    },
+    "units": {
+     "base_seed": 2043,
+     "cells": [
+      [
+       "anchor",
+       "none",
+       0.0,
+       null,
+       null,
+       "planted"
+      ]
+     ],
+     "designs": {
+      "band_n320_r0.5_s2": {
+       "generator": {
+        "baseline_continuity": 0.0,
+        "construction": "stage_span",
+        "delta_expr": 0.05,
+        "delta_methyl": 0.05,
+        "delta_protein": 0.05,
+        "group_dispersion_scale": 2.0,
+        "group_ratio": 0.5,
+        "magnitude_kind": "joint",
+        "n_samples": 320,
+        "n_stages": 3,
+        "p_dmp": 0.1
+       },
+       "layers": null
+      },
+      "band_n320_r0.8": {
+       "generator": {
+        "baseline_continuity": 0.0,
+        "construction": "stage_span",
+        "delta_expr": 0.05,
+        "delta_methyl": 0.05,
+        "delta_protein": 0.05,
+        "group_ratio": 0.8,
+        "magnitude_kind": "joint",
+        "n_samples": 320,
+        "n_stages": 3,
+        "p_dmp": 0.1
+       },
+       "layers": null
+      }
+     },
+     "min_components": 2,
+     "orientation_estimator": "net_displacement",
+     "pls_cv_params": {
+      "cv1_splits": 3,
+      "cv2_splits": 4,
+      "max_components": 20,
+      "n_repeats": 5,
+      "random_state": 1203
+     },
+     "seed_functions": "latent_space_comparison.generator_seed / rrpp_seed"
+    }
+   }
+  },
+  "geometry": "per basis: the squared length of the net displacement pooled over the two groups in the observed LS means, the projected population means and as the mean over each null's draws; dispersion_diagnosis_check.path_geometry",
+  "judged_statistics": [
+   "delta",
+   "angle",
+   "shape"
+  ],
+  "label_groups": {
+   "band": [
+    "ib_band_r0.8",
+    "ib_band_r0.5",
+    "ib_band_r0.5_s2"
+   ],
+   "ladder": [
+    "ib_delta0.1_r0.8",
+    "ib_delta0.2_r0.8",
+    "ib_delta0.5_r0.8"
+   ]
+  },
+  "ladder": [
+   "ib_band_r0.8",
+   "ib_delta0.1_r0.8",
+   "ib_delta0.2_r0.8",
+   "ib_delta0.5_r0.8"
+  ],
+  "min_available": 900,
+  "nulls": {
+   "exchange": "the rows of the coordinates permuted within stage",
+   "fl_unrestricted": "the reduced model's fitted values plus its residuals, permuted with no restriction",
+   "fl_within": "the reduced model's fitted values plus its residuals, permuted within group",
+   "population_means": "the projected population cell means plus the reduced model's residuals, permuted within group",
+   "population_null": "the projected population cell means plus the samples' deviations from them, permuted within group"
+  },
+  "parent": {
+   "dir": "results/dispersion-diagnosis-2026-11-30",
+   "files": {
+    "results/dispersion-diagnosis-2026-11-30/diagnosis_table.csv": "c2828f33d694d0370a6cd5774983018395bd48f58faab902484cba2e33130f3d",
+    "results/dispersion-diagnosis-2026-11-30/rate_table.csv": "b44c912f10dedd07769f59b9ebc1b95bbda321f025f6471c1769bea3ce310d53",
+    "results/dispersion-diagnosis-2026-11-30/settings.json": "7dfc13ca60d70067c5c783e2f53791401711228d6495da3511b5217de4393f00",
+    "results/dispersion-diagnosis-2026-11-30/within_group_table.csv": "68c73fa432e5b2461ddbde7f90ce0207aa8d28362a69d729b9855eb610b99ca9"
+   },
+   "settings_hash": "ff52091e0bf085c8c0703bc97a6df71d2bbf04a6d87d22122deefca5a5b0157e",
+   "source": "dispersion diagnosis 2026-11-30"
+  },
+  "parent_files": {
+   "results/dispersion-diagnosis-2026-11-30/diagnosis_table.csv": "c2828f33d694d0370a6cd5774983018395bd48f58faab902484cba2e33130f3d",
+   "results/dispersion-diagnosis-2026-11-30/rate_table.csv": "b44c912f10dedd07769f59b9ebc1b95bbda321f025f6471c1769bea3ce310d53",
+   "results/dispersion-diagnosis-2026-11-30/settings.json": "7dfc13ca60d70067c5c783e2f53791401711228d6495da3511b5217de4393f00",
+   "results/dispersion-diagnosis-2026-11-30/within_group_table.csv": "68c73fa432e5b2461ddbde7f90ce0207aa8d28362a69d729b9855eb610b99ca9"
+  },
+  "permutations": 999,
+  "population": "dataset.population_trajectories under the unit's own fitted preprocessor, one row per sample, projected by the basis's model",
+  "profile": "independent_basis",
+  "rule": "p < alpha"
+ }
+}

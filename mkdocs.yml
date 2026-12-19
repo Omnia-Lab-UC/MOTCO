@@ -23,6 +23,7 @@ nav:
   - Glossary: glossary.md
   - Study Reports:
     - Measurement visibility:
+      - An independent basis at a weak stage effect (2026-12-19): reports/independent-basis-2026-12-19.md
       - Bias-corrected estimates (2026-12-09): reports/corrected-estimates-2026-12-09.md
       - Candidates at feature count (2026-12-02): reports/candidate-feature-count-2026-12-02.md
       - Feature count (2026-12-01): reports/feature-count-2026-12-01.md
