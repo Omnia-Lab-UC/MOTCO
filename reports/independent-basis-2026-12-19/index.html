@@ -1,0 +1,3946 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-omics Trajectory Comparison — latent spaces (PLS, SNF) and group differences">
+      
+      
+      
+      
+        <link rel="prev" href="../../glossary/">
+      
+      
+        <link rel="next" href="../corrected-estimates-2026-12-09/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>An independent basis at a weak stage effect (2026-12-19) - MOTCO</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#an-independent-basis-at-a-weak-stage-effect-report-2026-12-19" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MOTCO" class="md-header__button md-logo" aria-label="MOTCO" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MOTCO
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              An independent basis at a weak stage effect (2026-12-19)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Omnia-Lab-UC/MOTCO" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Omnia-Lab-UC/MOTCO
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MOTCO" class="md-nav__button md-logo" aria-label="MOTCO" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MOTCO
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Omnia-Lab-UC/MOTCO" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Omnia-Lab-UC/MOTCO
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scientific Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap History
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../measurement-visibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement Visibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background-reading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background Reading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study Reports
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Study Reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measurement visibility
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Measurement visibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An independent basis at a weak stage effect (2026-12-19)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An independent basis at a weak stage effect (2026-12-19)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-configuration-and-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Configuration and provenance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-accounting-and-the-reproduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Accounting and the reproduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The decision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-stage-effect-ladder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The stage-effect ladder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-common-trajectory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The common trajectory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-fixed-ranks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The fixed ranks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-recorded-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The recorded labels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-the-gate-under-the-new-nulls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. The gate under the new nulls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-productions-own-readings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Production's own readings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-the-fit-by-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. The fit by design
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-what-follows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. What follows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../corrected-estimates-2026-12-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bias-corrected estimates (2026-12-09)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../candidate-feature-count-2026-12-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candidates at feature count (2026-12-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feature-count-2026-12-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature count (2026-12-01)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dispersion-diagnosis-2026-11-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The dispersion excess, diagnosed (2026-11-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../candidate-simulation-2026-11-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation-only candidate comparison (2026-11-25)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unbalance-diagnosis-2026-11-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unbalance at equal dispersion, diagnosed (2026-11-25)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group-dispersion-2026-11-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group-specific dispersion (2026-11-24)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-effect-scaling-2026-11-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage-effect sample-size scaling (2026-11-24)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../univariate-baseline-2026-11-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Univariate interaction baseline (2026-11-23)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-latent-plasmode-diagnosis-2026-11-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI latent plasmode, diagnosed (2026-11-18)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-latent-plasmode-2026-11-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI latent plasmode (2026-11-18)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-gain-specificity-2026-11-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI gain and specificity (2026-11-17)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-real-noise-anchor-2026-11-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADNI real-noise anchor (2026-11-17)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../within-stage-permutation-2026-11-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Within-stage permutation (2026-11-16)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../predictive-size-excess-2026-11-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictive-subspace size excess (2026-11-13)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../predictive-subspace-2026-11-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictive-subspace coordinates (2026-11-12)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../production-latent-space-2026-11-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production latent-space selection (2026-11-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interaction-scan-blocks-2026-11-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interaction scan by block (2026-11-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../orthonormal-coordinates-2026-11-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orthonormal span coordinates (2026-11-09)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interaction-scan-2026-11-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per-feature interaction scan (2026-11-09)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../span-split-2026-11-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Split interaction test (2026-11-05)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-span-paper-grade-2026-11-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage-span paper grade (2026-11-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-span-pilot-2026-11-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage-span pilot (2026-11-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-space-comparison-2026-11-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-space comparison (2026-11-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-data case study (Phase 6)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-data case study (Phase 6)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase6-exit-review-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 6 exit review (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plasmode-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plasmode attribution demonstration (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adjusted-attribution-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Covariate-adjusted attribution (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adni-design-2026-11-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operating characteristics at the ADNI design (2026-11-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../corrected-permutation-2026-10-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corrected-permutation check (2026-10-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-study-diagnosis-2026-10-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case-study configuration diagnosis (2026-10-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-study-type-i-2026-10-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case-study configuration Type I check (2026-10-29)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rank-floor-2026-10-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rank-floor check (2026-10-23)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-adjustment-power-2026-10-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-adjustment power comparison (2026-10-20)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-adjustment-type-i-2026-10-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-adjustment Type I check (2026-10-20)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../covariate-type-i-2026-10-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Covariate-adjustment Type I check (2026-10-16)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase6-small-n-2026-10-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Small-n operating study at the SEA-AD design (2026-10-09)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design guidance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Design guidance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design-guidance-slice-2026-10-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper-grade slice (2026-10-29)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design-guidance-pilot-2026-10-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pilot (2026-10-28)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation estimator
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Orientation estimator
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../net-displacement-power-2026-10-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Net-displacement power comparison (2026-10-14)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../net-displacement-type-i-2026-10-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Net-displacement Type I study (2026-10-13)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../orientation-measurement-probe-2026-10-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation measurement probe (2026-10-12)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 5 paper-grade study
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phase 5 paper-grade study
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase5-magnitude-remeasurement-2026-10-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Magnitude re-measurement, joint construction (2026-10-08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase5-exit-review-2026-09-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 5 exit review (2026-09-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase5-paper-grade-2026-09-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper-grade trajectory power study (2026-09-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../magnitude-construction-diagnostic-2026-09-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Magnitude-construction diagnostic (2026-09-10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase5-design-point-pilot-2026-09-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design-point pilot (2026-09-08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-rank-ladder-2026-09-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent-rank ladder (2026-09-08)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phases 1–4
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phases 1–4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../latent-config-spectrum-2026-09-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latent configuration spectrum (2026-09-02)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../geometry-audit-2026-09-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry audit (2026-09-01)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../angle-null-pivotality-2026-09-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Angle-null pivotality (2026-09-01)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../orientation-sign-anchor-2026-08-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation sign anchor (2026-08-28)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase4-medium-pls-pilot-2026-08-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 4 medium PLS pilot (2026-08-27)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../realized-generator-geometry-2026-08-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Realized generator geometry (2026-08-05)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../procrustes-shape-invariance-audit-2026-08-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procrustes shape invariance audit (2026-08-04)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mvalue-pls-pilot-2026-07-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M-value/PLS specificity pilot (2026-07-30)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-Data Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/pls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PLS-DA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/snf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SNF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/sd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trajectory Analysis (SD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientation Driver Attribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/simulations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-configuration-and-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Configuration and provenance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-accounting-and-the-reproduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Accounting and the reproduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The decision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-stage-effect-ladder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The stage-effect ladder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-common-trajectory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The common trajectory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-fixed-ranks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The fixed ranks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-recorded-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The recorded labels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-the-gate-under-the-new-nulls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. The gate under the new nulls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-productions-own-readings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Production's own readings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-the-fit-by-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. The fit by design
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-what-follows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. What follows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="an-independent-basis-at-a-weak-stage-effect-report-2026-12-19">An independent basis at a weak stage effect — report (2026-12-19)</h1>
+<p><strong>Change:</strong> <code>independent-basis-weak-stage-diagnosis</code> (roadmap open item 18; no package change, MOTCO 0.30.0).
+<strong>Reads:</strong> <code>results/independent-basis-2026-12-19/</code> (<code>independent_basis_decision.json</code>, <code>settings.json</code>,
+<code>rate_table.csv</code>, <code>cell_table.csv</code>, <code>geometry_table.csv</code>, <code>diagnosis_table.csv</code>, <code>accounting.json</code>,
+<code>reproduction.json</code>, <code>PROVENANCE.txt</code>). <strong>Parent:</strong> the <a href="../dispersion-diagnosis-2026-11-30/">dispersion diagnosis</a>
+(its settings, rate, within-group and diagnosis tables, bound by sha256). <strong>Concept page:</strong>
+<a href="../../measurement-visibility/#unequal-group-dispersion-and-unbalance">measurement visibility</a>.</p>
+<p>The dispersion diagnosis read the group-dispersion null units on a stage basis fitted to a second sample of the same
+population. In the weak-stage band (δ = 0.05, n = 320) that basis's <code>angle</code> exceeded under within-group draws, at
+equal dispersion (42 of 500) and with balanced groups at s = 2 (49 of 500). That made the basis no reference, and the
+source of the dispersion excess stayed unread (item 29, <code>reference_failed</code>). The design of this change guessed why.
+RRPP's draws are Freedman–Lane's: the reduced model's fitted values plus its permuted residuals. With no group effect
+the fitted values are the stage means pooled over the groups, and they carry the pooled means' noise. Every draw keeps
+that noise and adds each cell's own, so the trajectory common to both groups is longer in the null than in the data.
+A longer common part narrows the null of <code>angle</code> and widens that of <code>delta</code>. This run tests the guess on fresh units
+under nulls that keep the basis and change what is permuted. Every unit is a null unit.</p>
+<ul>
+<li><strong>The units.</strong> Six fresh designs, 1,000 units each: the band three ways and a stage-effect ladder. The diagnosis's
+  two failing designs are rerun at their names and seeds as a gate, 500 units each.</li>
+<li><strong>The bases.</strong> The unit's own production scores (<code>own</code>), and production fitted to a second sample of the unit's
+  population at the unit's cross-validated rank (<code>independent</code>). The same second sample is also fitted at ranks 2 and
+  19 (<code>independent_r2</code>, <code>independent_r19</code>).</li>
+<li><strong>The nulls</strong>, on one loop of 999 draws per basis at the unit's RRPP seed:<ul>
+<li><code>fl_within</code>: Freedman–Lane, with draws within group (the diagnosis's judged arm).</li>
+<li><code>fl_unrestricted</code>: Freedman–Lane with unrestricted draws (production's own null on the own basis).</li>
+<li><code>population_means</code>: the projected population cell means plus the reduced model's permuted residuals.</li>
+<li><code>population_null</code>: the projected population cell means plus the samples' permuted deviations from them.</li>
+<li><code>exchange</code>: the rows permuted within stage.</li>
+</ul>
+</li>
+<li><strong>The decision</strong>, fixed before any unit ran, judges two families on the independent basis at the cross-validated
+  rank: <code>reference</code> (<code>population_null</code> on the six fresh designs), then <code>replication</code> (<code>fl_within</code> on the three band
+  designs).</li>
+</ul>
+<p><strong>In one paragraph.</strong></p>
+<ul>
+<li><strong>The verdict is <code>estimated_null</code>.</strong> <code>reference</code> holds: 18 readings, none above the bound, at most 61 of 1,000.
+  <code>replication</code> fails: <code>angle</code> reads 76, 69 and 103 of 1,000 in the three band designs, all above the ceiling of 68.</li>
+<li><strong>What the rule reads from it.</strong> On the same units, basis and indices, a stage basis the measured samples did not
+  fit holds size under draws about the population means. It loses size under Freedman–Lane draws. The excess belongs
+  to the null's fitted values, not to the basis.</li>
+<li><strong>Replacing only the fitted values removes the excess.</strong> <code>population_means</code> keeps the Freedman–Lane residuals and
+  puts the population means where the reduced model's fitted values were. Its <code>angle</code> reads 60, 49 and 43 in the band.
+  On the gate units, where <code>fl_within</code> read the committed 42 and 49 of 500, <code>population_null</code> reads 24 and 23.</li>
+<li><strong>The common trajectory is where the design said to look.</strong> In the band, the Freedman–Lane draws make the common
+  trajectory's squared length 1.30 to 1.72 times the data's on the independent basis. The population nulls make it 0.98
+  to 1.03 times, and the exchange 0.99 to 1.00. The ratio falls to 1.09 at δ = 0.1, 1.02 at 0.2 and 1.01 at 0.5.</li>
+<li><strong>The ladder.</strong> <code>fl_within</code>'s <code>angle</code> on the independent basis reads 76 at δ = 0.05 and 52, 51 and 52 at 0.1, 0.2
+  and 0.5. The Freedman–Lane draws come back between the first two steps.</li>
+<li><strong>It grows with the measured dimension.</strong> At a fixed rank of 2, <code>fl_within</code>'s <code>angle</code> holds in the band (54, 35,
+  59). At 19 it exceeds (81, 76, 120). <code>population_null</code> holds at both ranks.</li>
+<li><strong>Production at equal dispersion holds.</strong> On its own scores and draws, production reads at most 58 of 1,000 on every
+  statistic in every fresh equal-dispersion design. In the band at s = 2 it reads <code>delta</code> 989, <code>angle</code> 441 and <code>shape</code> 217
+  of 1,000, which is the dispersion excess of item 26, larger in the band than at δ = 2.0.</li>
+<li><strong>The gate passed.</strong> All 64 compared rows reproduce the diagnosis's committed counts exactly. 7,000 of 7,000 units
+  completed, with no failed basis or null, in 43.1 recorded core-hours against the approved cap of 60.</li>
+<li><strong>What it holds for.</strong> Simulated Gaussian noise at 658 features, three stages and no covariates. Every unit is a
+  null unit, so no null's power was read. The independent basis and the population means need what no cohort has, a
+  second sample and the population itself: they locate the excess and repair nothing. The exchange within stage tests
+  the absence of any group effect and was recorded only. The rule was written after a pre-check that saw rejection
+  rates.</li>
+</ul>
+<h2 id="1-configuration-and-provenance">1. Configuration and provenance</h2>
+<ul>
+<li><strong>One run, no profile.</strong> Methylation, expression and proteomics (658 features), three stages, the anchor cell, base
+  seed 2043, 999 permutations.</li>
+<li><strong>The designs</strong> (s is the second group's noise scale, the share the first group's):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>role</th>
+<th>design</th>
+<th>n</th>
+<th>δ</th>
+<th>share</th>
+<th>s</th>
+<th>units</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gate</td>
+<td><code>band_n320_r0.8</code></td>
+<td>320</td>
+<td>0.05</td>
+<td>0.8</td>
+<td>1</td>
+<td>500</td>
+</tr>
+<tr>
+<td>gate</td>
+<td><code>band_n320_r0.5_s2</code></td>
+<td>320</td>
+<td>0.05</td>
+<td>0.5</td>
+<td>2</td>
+<td>500</td>
+</tr>
+<tr>
+<td>band</td>
+<td><code>ib_band_r0.8</code></td>
+<td>320</td>
+<td>0.05</td>
+<td>0.8</td>
+<td>1</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>band</td>
+<td><code>ib_band_r0.5</code></td>
+<td>320</td>
+<td>0.05</td>
+<td>0.5</td>
+<td>1</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>band</td>
+<td><code>ib_band_r0.5_s2</code></td>
+<td>320</td>
+<td>0.05</td>
+<td>0.5</td>
+<td>2</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>ladder</td>
+<td><code>ib_delta0.1_r0.8</code></td>
+<td>320</td>
+<td>0.1</td>
+<td>0.8</td>
+<td>1</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>ladder</td>
+<td><code>ib_delta0.2_r0.8</code></td>
+<td>320</td>
+<td>0.2</td>
+<td>0.8</td>
+<td>1</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>ladder</td>
+<td><code>ib_delta0.5_r0.8</code></td>
+<td>320</td>
+<td>0.5</td>
+<td>0.8</td>
+<td>1</td>
+<td>1,000</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The gate units</strong> are the diagnosis's: its generators, names and seeds, through
+    <code>dispersion_diagnosis_check.evaluate_unit</code>, imported unchanged.</li>
+<li><strong>The fresh designs</strong> take the group-dispersion run's committed <code>band_n320</code> generator, with the share and the
+    scale set by <code>group_dispersion_check.design_generator</code>. On the ladder the three stage-effect keys are replaced.</li>
+<li><strong>Every fresh name and seed is new.</strong> No dataset, draw or second sample is a committed one.</li>
+<li><strong>A fresh unit</strong> generates its dataset, fits production with cross-validation (<code>pls_cv</code>, rank floor 2, net
+  displacement) and evaluates it at the unit's RRPP seed. A gate unit runs the diagnosis's unit and refits production
+  at its recorded rank. Every own basis reproduced production's statistics and p-values exactly (7,000 of 7,000).</li>
+<li><strong>The independent basis</strong> is the diagnosis's:</li>
+<li>It uses that run's builder and <code>basis_seed</code>, imported unchanged.</li>
+<li>Production is fitted to the second sample at the unit's cross-validated rank (and at 2 and 19), with no
+    cross-validation and under its own pooled preprocessing.</li>
+<li>The unit's pooled-standardized features are projected by each fit.</li>
+<li><strong>The population means</strong> are the generator's population trajectories under the unit's own fitted preprocessor, one
+  row per sample, projected by the basis's model.</li>
+<li><strong>Every null on a basis shares one loop of draws</strong> and one observed statistic, so a difference between two nulls'
+  p-values on a unit is a difference in what was permuted.</li>
+<li><strong>Code and host.</strong></li>
+<li>Revision <code>be7e5f0</code>, pushed before any unit ran, run from a clean detached worktree. The driver is byte-identical
+    to the one at <code>3b12fa9</code>, the revision prepared on <code>ing</code>.</li>
+<li>Python 3.11.15, numpy 2.3.5, scipy 1.16.3, scikit-learn 1.8.0, pandas 2.3.3, BLAS pinned to one thread.</li>
+<li><strong>Where it ran: the workstation, by amendment.</strong> On the day of the run <code>ing</code>'s partition was drained for a
+  maintenance. The user approved running task 3.2 on the workstation before any unit ran, with settings, seeds, gate
+  and cap unchanged (the change's <code>notes.md</code>).</li>
+<li>The settings hash equals the one written on <code>ing</code> (<code>d836b50d…</code>).</li>
+<li>The run used one shard with 13 workers and took 3 h 19 min.</li>
+<li>It cost <strong>43.08 recorded core-hours</strong> against the cap of 60, from a smoke projection of 35.6. A gate unit took
+    70.5 s in the mean and a fresh unit 14.1 s.</li>
+</ul>
+<h2 id="2-accounting-and-the-reproduction">2. Accounting and the reproduction</h2>
+<ul>
+<li><strong>Units.</strong> 7,000 of 7,000 complete: no failed unit, no missing unit, no duplicate.</li>
+<li><strong>Bases and nulls.</strong> Every basis completed on every unit, and so did every null on it. Nothing failed.</li>
+<li><strong>Reproduction: passed.</strong> 64 rows compared, 32 per gate design: every arm's available and rejected counts, equal to
+  the committed <code>rate_table.csv</code>, its within-group row, equal to <code>within_group_table.csv</code>, and its diagnosis row, equal
+  to <code>diagnosis_table.csv</code>. None differ, none are unresolved. The committed 42 and 49 are among them.</li>
+<li><strong>The workstation reproduces the cluster.</strong> The gate's records were produced on <code>ing</code> and are reproduced here
+  count for count.</li>
+<li><strong>The decision regenerates.</strong> <code>decide</code> on the committed aggregates alone, in an empty directory, writes a decision
+  byte-identical to the run's (sha256 <code>c983efac…</code>).</li>
+</ul>
+<h2 id="3-the-decision">3. The decision</h2>
+<ul>
+<li><strong>The readings.</strong> <code>delta</code>, <code>angle</code> and <code>shape</code> at p &lt; 0.05 on the independent basis at the cross-validated rank, on
+  the fresh designs.</li>
+<li><strong>The rule.</strong> <code>judge_rates</code> of the stage-span paper grade, imported unchanged.</li>
+<li>At 1,000 replicates a reading is above the per-reading bound (0.0638) at 64 or more rejections.</li>
+<li>A family holds when its readings above the bound stay within the count a run of exact size stays within, and
+    none is above the family's Bonferroni ceiling.</li>
+<li>A reading with fewer than 900 available units would be unavailable and fail its family. None was.</li>
+<li><strong>The verdict</strong> is the first that applies: <code>reproduction_failed</code>, <code>reference_invalid</code> (<code>reference</code> fails),
+  <code>not_replicated</code> (both hold), <code>estimated_null</code> (<code>reference</code> holds and <code>replication</code> fails). Both families are
+  recorded whatever the verdict.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>family</th>
+<th>null</th>
+<th>m</th>
+<th>allowed above the bound</th>
+<th>ceiling (of 1,000)</th>
+<th>above the bound</th>
+<th>above the ceiling</th>
+<th>holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reference</code></td>
+<td><code>population_null</code></td>
+<td>18</td>
+<td>2</td>
+<td>70</td>
+<td>0</td>
+<td>0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>replication</code></td>
+<td><code>fl_within</code></td>
+<td>9</td>
+<td>1</td>
+<td>68</td>
+<td>3</td>
+<td><strong>3</strong></td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict: <code>estimated_null</code>.</strong> The reproduction passed, <code>reference</code> held and <code>replication</code> failed.</p>
+<ul>
+<li><strong>The family readings</strong> (rejections of 1,000, <code>delta</code> / <code>angle</code> / <code>shape</code>; bold is above the ceiling):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th><code>population_null</code> (<code>reference</code>)</th>
+<th><code>fl_within</code> (<code>replication</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ib_band_r0.8</code></td>
+<td>42 / 61 / 49</td>
+<td>46 / <strong>76</strong> / 37</td>
+</tr>
+<tr>
+<td><code>ib_band_r0.5</code></td>
+<td>55 / 48 / 46</td>
+<td>19 / <strong>69</strong> / 39</td>
+</tr>
+<tr>
+<td><code>ib_band_r0.5_s2</code></td>
+<td>56 / 41 / 54</td>
+<td>40 / <strong>103</strong> / 51</td>
+</tr>
+<tr>
+<td><code>ib_delta0.1_r0.8</code></td>
+<td>51 / 40 / 49</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ib_delta0.2_r0.8</code></td>
+<td>54 / 48 / 53</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ib_delta0.5_r0.8</code></td>
+<td>53 / 53 / 52</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The failing readings are all <code>angle</code>, one per band design.</strong> <code>delta</code> under <code>fl_within</code> reads 19 of 1,000 with
+  balanced groups, under its size, the sign the design predicted.</li>
+<li><strong>The consequence</strong> (the design's Migration Plan). A stage basis the measured samples did not fit holds size at a
+  weak stage effect under draws about the population means, and Freedman–Lane draws on it do not. The reduced model's
+  fitted stage means carry noise that every draw keeps, and that noise lengthens the trajectory common to both groups.
+  Open item 18 moves to Done, and open item 17 names its reference (§11).</li>
+</ul>
+<h2 id="4-the-stage-effect-ladder">4. The stage-effect ladder</h2>
+<p>Rejections of 1,000 at p &lt; 0.05, <code>delta</code> / <code>angle</code> / <code>shape</code>, at share 0.8 and equal dispersion. The independent basis
+is at the cross-validated rank. Bold is above the bound (64 or more).</p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>independent, <code>fl_within</code></th>
+<th>independent, <code>population_means</code></th>
+<th>independent, <code>population_null</code></th>
+<th>own, <code>fl_unrestricted</code> (production)</th>
+<th>own, <code>exchange</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.05 (<code>ib_band_r0.8</code>)</td>
+<td>46 / <strong>76</strong> / 37</td>
+<td>45 / 60 / 47</td>
+<td>42 / 61 / 49</td>
+<td>53 / 58 / 53</td>
+<td>57 / 53 / 50</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>49 / 52 / 43</td>
+<td>58 / 40 / 51</td>
+<td>51 / 40 / 49</td>
+<td>46 / 47 / 49</td>
+<td>46 / 37 / 54</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>51 / 51 / 58</td>
+<td>54 / 50 / 53</td>
+<td>54 / 48 / 53</td>
+<td>47 / 50 / 52</td>
+<td>50 / 47 / 53</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>52 / 52 / 49</td>
+<td>55 / 53 / 55</td>
+<td>53 / 53 / 52</td>
+<td>42 / 55 / 38</td>
+<td>44 / 51 / 39</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Freedman–Lane draws on the independent basis hold from δ = 0.1.</strong> Its <code>angle</code> falls from 76 to 52 between the
+  first two steps and stays at 51–52. The ladder's steps do not say where between 0.05 and 0.1 it comes back.</li>
+<li><strong>The two population nulls hold at every step</strong>, at most 61.</li>
+<li><strong>The own basis holds at every step under both of its nulls</strong>, at most 58.</li>
+<li><strong>At δ = 0.1 the held-out AUROC is already 0.93</strong> (§10), against 0.66 at 0.05.</li>
+</ul>
+<h2 id="5-the-common-trajectory">5. The common trajectory</h2>
+<p>The squared length of the net displacement pooled over the two groups, mean over units: in the projected population
+means, in the data, and each null's mean over its draws divided by the data's (<code>geometry_table.csv</code>).</p>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th>basis</th>
+<th>population</th>
+<th>data</th>
+<th><code>fl_within</code></th>
+<th><code>population_means</code></th>
+<th><code>population_null</code></th>
+<th><code>exchange</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ib_band_r0.8</code></td>
+<td>independent</td>
+<td>3.44</td>
+<td>7.08</td>
+<td>1.301</td>
+<td>0.976</td>
+<td>0.979</td>
+<td>0.991</td>
+</tr>
+<tr>
+<td><code>ib_band_r0.5</code></td>
+<td>independent</td>
+<td>3.33</td>
+<td>5.48</td>
+<td>1.403</td>
+<td>1.010</td>
+<td>1.012</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td><code>ib_band_r0.5_s2</code></td>
+<td>independent</td>
+<td>0.94</td>
+<td>3.09</td>
+<td>1.715</td>
+<td>1.025</td>
+<td>1.030</td>
+<td>0.996</td>
+</tr>
+<tr>
+<td><code>ib_delta0.1_r0.8</code></td>
+<td>independent</td>
+<td>24.2</td>
+<td>27.0</td>
+<td>1.092</td>
+<td>1.027</td>
+<td>1.028</td>
+<td>1.009</td>
+</tr>
+<tr>
+<td><code>ib_delta0.2_r0.8</code></td>
+<td>independent</td>
+<td>83.1</td>
+<td>85.9</td>
+<td>1.021</td>
+<td>1.002</td>
+<td>1.003</td>
+<td>0.999</td>
+</tr>
+<tr>
+<td><code>ib_delta0.5_r0.8</code></td>
+<td>independent</td>
+<td>197.2</td>
+<td>199.3</td>
+<td>1.010</td>
+<td>1.005</td>
+<td>1.005</td>
+<td>1.001</td>
+</tr>
+<tr>
+<td><code>ib_band_r0.8</code></td>
+<td>own</td>
+<td>3.40</td>
+<td>49.9</td>
+<td>1.044</td>
+<td>—</td>
+<td>—</td>
+<td>0.999</td>
+</tr>
+<tr>
+<td><code>ib_band_r0.5</code></td>
+<td>own</td>
+<td>3.38</td>
+<td>49.1</td>
+<td>1.046</td>
+<td>—</td>
+<td>—</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td><code>ib_band_r0.5_s2</code></td>
+<td>own</td>
+<td>0.95</td>
+<td>40.4</td>
+<td>1.053</td>
+<td>—</td>
+<td>—</td>
+<td>0.996</td>
+</tr>
+<tr>
+<td><code>ib_delta0.1_r0.8</code></td>
+<td>own</td>
+<td>24.0</td>
+<td>72.0</td>
+<td>1.032</td>
+<td>—</td>
+<td>—</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td><code>ib_delta0.2_r0.8</code></td>
+<td>own</td>
+<td>82.4</td>
+<td>121.3</td>
+<td>1.013</td>
+<td>—</td>
+<td>—</td>
+<td>0.995</td>
+</tr>
+<tr>
+<td><code>ib_delta0.5_r0.8</code></td>
+<td>own</td>
+<td>193.5</td>
+<td>208.8</td>
+<td>1.009</td>
+<td>—</td>
+<td>—</td>
+<td>0.999</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>In the band, noise is a large part of the data's common trajectory on the independent basis.</strong> The population's
+  is 3.4 of the data's 7.1 at share 0.8, 3.3 of 5.5 with balanced groups and 0.9 of 3.1 at s = 2. The Freedman–Lane
+  draws lengthen it by a further 30 to 72 %.</li>
+<li><strong>The draws that replace the fitted values with the population means</strong> read 0.98 to 1.03 times the data's. So does
+  the exchange, which leaves the pooled stage means unchanged.</li>
+<li><strong>As the stage program grows against the same noise, the ratio falls</strong>: 1.09 at δ = 0.1, 1.02 at 0.2, 1.01 at 0.5.</li>
+<li><strong>The own basis reads 1.01 to 1.05 under Freedman–Lane draws at every step.</strong> Its fit puts the samples' noise into
+  the stage directions, so the data's common trajectory on it is 14.7 times the population's in the band (49.9
+  against 3.4). Beside that apparent program, the pooled means' noise is small.</li>
+</ul>
+<h2 id="6-the-fixed-ranks">6. The fixed ranks</h2>
+<p>The same second sample fitted at ranks 2 and 19, with no cross-validation (rejections of 1,000, <code>delta</code> / <code>angle</code> /
+<code>shape</code>; bold is above the bound):</p>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th>r2, <code>fl_within</code></th>
+<th>r2, <code>population_null</code></th>
+<th>r19, <code>fl_within</code></th>
+<th>r19, <code>population_null</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ib_band_r0.8</code></td>
+<td>41 / 54 / 47</td>
+<td>41 / 50 / 42</td>
+<td>43 / <strong>81</strong> / 33</td>
+<td>37 / 61 / 45</td>
+</tr>
+<tr>
+<td><code>ib_band_r0.5</code></td>
+<td>17 / 35 / 58</td>
+<td>53 / 47 / 50</td>
+<td>23 / <strong>76</strong> / 40</td>
+<td>54 / 45 / 48</td>
+</tr>
+<tr>
+<td><code>ib_band_r0.5_s2</code></td>
+<td>39 / 59 / 45</td>
+<td>53 / 52 / 41</td>
+<td>40 / <strong>120</strong> / 49</td>
+<td>54 / 53 / 50</td>
+</tr>
+<tr>
+<td><code>ib_delta0.1_r0.8</code></td>
+<td>46 / 38 / 47</td>
+<td>48 / 47 / 49</td>
+<td>47 / 56 / 42</td>
+<td>50 / 38 / 49</td>
+</tr>
+<tr>
+<td><code>ib_delta0.2_r0.8</code></td>
+<td>50 / 44 / 52</td>
+<td>59 / 41 / 54</td>
+<td>53 / 50 / 58</td>
+<td>57 / 43 / 52</td>
+</tr>
+<tr>
+<td><code>ib_delta0.5_r0.8</code></td>
+<td><strong>67</strong> / 46 / 39</td>
+<td><strong>66</strong> / 47 / 41</td>
+<td>51 / <strong>64</strong> / 47</td>
+<td>57 / 59 / 51</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The Freedman–Lane excess grows with the measured dimension.</strong> At rank 2 it is absent in the band. At rank 19 it
+  is 76 to 120, above the cross-validated rank's 69 to 103.</li>
+<li><strong><code>population_null</code> holds in the band at both ranks.</strong> Neither the rank selected on the measured samples nor the
+  pooled scalers carry the excess.</li>
+<li><strong><code>delta</code> at rank 2 and δ = 0.5 reads 67 and 66 under both nulls</strong>, one reading above the bound on the ladder. It
+  is the same under the population null, so it belongs to that basis at that rank (the cross-validated rank there is
+  3), not to the draws. The ladder's labels hold with it (§7).</li>
+</ul>
+<h2 id="7-the-recorded-labels">7. The recorded labels</h2>
+<p>Labels per basis and null under the same rule, on the three band designs and on the three ladder designs (m = 9 each;
+readings above the bound, above the ceiling). They decide nothing.</p>
+<table>
+<thead>
+<tr>
+<th>basis, null</th>
+<th>band</th>
+<th>ladder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>independent, <code>fl_within</code></td>
+<td>exceeds (3, 3)</td>
+<td>holds (0, 0)</td>
+</tr>
+<tr>
+<td>independent, <code>fl_unrestricted</code></td>
+<td>exceeds (4, 3)</td>
+<td>holds (0, 0)</td>
+</tr>
+<tr>
+<td>independent, <code>population_means</code></td>
+<td>holds (0, 0)</td>
+<td>holds (0, 0)</td>
+</tr>
+<tr>
+<td>independent, <code>population_null</code></td>
+<td>holds (0, 0)</td>
+<td>holds (0, 0)</td>
+</tr>
+<tr>
+<td>independent, <code>exchange</code></td>
+<td>exceeds (2, 1)</td>
+<td>holds (0, 0)</td>
+</tr>
+<tr>
+<td>independent r19, <code>fl_within</code></td>
+<td>exceeds (3, 3)</td>
+<td>holds (1, 0)</td>
+</tr>
+<tr>
+<td>independent r19, <code>population_null</code></td>
+<td>holds (0, 0)</td>
+<td>holds (0, 0)</td>
+</tr>
+<tr>
+<td>independent r2, <code>fl_within</code></td>
+<td>holds (0, 0)</td>
+<td>holds (1, 0)</td>
+</tr>
+<tr>
+<td>independent r2, <code>population_null</code></td>
+<td>holds (0, 0)</td>
+<td>holds (1, 0)</td>
+</tr>
+<tr>
+<td>own, <code>fl_unrestricted</code></td>
+<td>exceeds (3, 3)</td>
+<td>holds (0, 0)</td>
+</tr>
+<tr>
+<td>own, <code>fl_within</code></td>
+<td>exceeds (3, 3)</td>
+<td>holds (0, 0)</td>
+</tr>
+<tr>
+<td>own, <code>exchange</code></td>
+<td>exceeds (3, 3)</td>
+<td>holds (0, 0)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Every null on the independent basis that keeps the reduced model's fitted values fails in the band</strong>
+  (<code>fl_within</code>, <code>fl_unrestricted</code>), and every null that replaces them holds.</li>
+<li><strong><code>fl_unrestricted</code> on the independent basis</strong> reads <code>angle</code> 79, 68 and 85 in the band, and at s = 2 <code>delta</code> 133.
+  That is the excess of exchanging residuals between groups of unequal dispersion, as in the diagnosis.</li>
+<li><strong>The exchange within stage on the independent basis</strong> reads <code>angle</code> 66 at share 0.8 (above the bound, under the
+  ceiling) and <code>delta</code> 283 at s = 2. Its labels are not exchangeable at unequal dispersion, so that reading was
+  expected to fail.</li>
+<li><strong>The own basis's three labels fail in the band on one design only</strong>, <code>ib_band_r0.5_s2</code>, on every statistic (§9).</li>
+</ul>
+<h2 id="8-the-gate-under-the-new-nulls">8. The gate under the new nulls</h2>
+<p>Rejections of 500 on the diagnosis's units, <code>delta</code> / <code>angle</code> / <code>shape</code>. The committed columns reproduce exactly (§2),
+and the new ones are read on the same units and indices.</p>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th>basis</th>
+<th><code>fl_within</code> (committed)</th>
+<th><code>fl_unrestricted</code> (committed)</th>
+<th><code>population_means</code></th>
+<th><code>population_null</code></th>
+<th><code>exchange</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>band_n320_r0.8</code></td>
+<td>independent</td>
+<td>13 / 42 / 19</td>
+<td>20 / 40 / 20</td>
+<td>17 / 24 / 24</td>
+<td>14 / 24 / 24</td>
+<td>16 / 23 / 24</td>
+</tr>
+<tr>
+<td><code>band_n320_r0.8</code></td>
+<td>own</td>
+<td>23 / 34 / 26</td>
+<td>24 / 37 / 30</td>
+<td>—</td>
+<td>—</td>
+<td>24 / 33 / 28</td>
+</tr>
+<tr>
+<td><code>band_n320_r0.5_s2</code></td>
+<td>independent</td>
+<td>14 / 49 / 26</td>
+<td>76 / 43 / 23</td>
+<td>20 / 26 / 24</td>
+<td>18 / 23 / 23</td>
+<td>149 / 34 / 26</td>
+</tr>
+<tr>
+<td><code>band_n320_r0.5_s2</code></td>
+<td>own</td>
+<td>497 / 233 / 113</td>
+<td>498 / 229 / 120</td>
+<td>—</td>
+<td>—</td>
+<td>498 / 228 / 133</td>
+</tr>
+</tbody>
+</table>
+<p>At fixed ranks on the gate units, <code>fl_within</code>'s <code>angle</code> reads 21 and 32 at rank 2 and 48 and 58 at rank 19. Under
+<code>population_null</code> it reads 23 and 27 at rank 2 and 28 and 27 at rank 19.</p>
+<ul>
+<li><strong>On the units whose <code>angle</code> read 42 and 49 under <code>fl_within</code>, <code>population_null</code> reads 24 and 23.</strong> The diagnosis's
+  two failing readings are the excess this run locates.</li>
+<li><strong>The common trajectory on the gate</strong> matches the fresh band's. On the independent basis the Freedman–Lane draws
+  read 1.30 and 1.71 times the data's, the population null 0.98 and 1.02.</li>
+</ul>
+<h2 id="9-productions-own-readings">9. Production's own readings</h2>
+<p>Production's statistics on its own scores under its own draws (<code>fl_unrestricted</code> on the own basis), with the exchange
+beside them (rejections of 1,000, <code>delta</code> / <code>angle</code> / <code>shape</code>):</p>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th>production</th>
+<th>exchange within stage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ib_band_r0.8</code></td>
+<td>53 / 58 / 53</td>
+<td>57 / 53 / 50</td>
+</tr>
+<tr>
+<td><code>ib_band_r0.5</code></td>
+<td>44 / 46 / 46</td>
+<td>55 / 50 / 50</td>
+</tr>
+<tr>
+<td><code>ib_band_r0.5_s2</code></td>
+<td><strong>989</strong> / <strong>441</strong> / <strong>217</strong></td>
+<td><strong>991</strong> / <strong>430</strong> / <strong>234</strong></td>
+</tr>
+<tr>
+<td><code>ib_delta0.1_r0.8</code></td>
+<td>46 / 47 / 49</td>
+<td>46 / 37 / 54</td>
+</tr>
+<tr>
+<td><code>ib_delta0.2_r0.8</code></td>
+<td>47 / 50 / 52</td>
+<td>50 / 47 / 53</td>
+</tr>
+<tr>
+<td><code>ib_delta0.5_r0.8</code></td>
+<td>42 / 55 / 38</td>
+<td>44 / 51 / 39</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>At equal dispersion production holds in the band and on the ladder</strong>: at most 58 of 1,000.</li>
+<li><strong>At s = 2 in the band it exceeds on every statistic.</strong> That is the dispersion excess of item 26.</li>
+<li>Production's <code>angle</code> there reads 441 of 1,000. The committed parent design read 229 of 500, and at δ = 2.0 the
+    same scale read 27 of 500 (<code>n200_r0.5_s2</code>). Where the stage fit is weak, unequal dispersion moves <code>angle</code> too, not
+    only <code>delta</code>.</li>
+<li>Within-group draws on the own basis leave it (982 / 438 / 203).</li>
+<li>On the independent basis <code>population_null</code> holds there (56 / 41 / 54).</li>
+<li><strong>The decision records this as <code>band_angle_exceeds</code>.</strong> The Migration Plan's conditional on production's own
+  <code>angle</code> applies, and its count goes into the stage-effect entry (§11).</li>
+</ul>
+<h2 id="10-the-fit-by-design">10. The fit by design</h2>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th>rank (q10 / median / q90)</th>
+<th>held-out AUROC</th>
+<th>pooled-stage capture</th>
+<th>independent path kept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ib_band_r0.8</code></td>
+<td>5 / 10 / 19</td>
+<td>0.663</td>
+<td>0.285</td>
+<td>0.42</td>
+</tr>
+<tr>
+<td><code>ib_band_r0.5</code></td>
+<td>5 / 10 / 19</td>
+<td>0.663</td>
+<td>0.286</td>
+<td>0.38</td>
+</tr>
+<tr>
+<td><code>ib_band_r0.5_s2</code></td>
+<td>2 / 9 / 19</td>
+<td>0.581</td>
+<td>0.167</td>
+<td>0.32</td>
+</tr>
+<tr>
+<td><code>ib_delta0.1_r0.8</code></td>
+<td>10 / 14 / 19</td>
+<td>0.926</td>
+<td>0.588</td>
+<td>0.63</td>
+</tr>
+<tr>
+<td><code>ib_delta0.2_r0.8</code></td>
+<td>7 / 9 / 12</td>
+<td>1.000</td>
+<td>0.818</td>
+<td>0.84</td>
+</tr>
+<tr>
+<td><code>ib_delta0.5_r0.8</code></td>
+<td>3 / 3 / 3</td>
+<td>1.000</td>
+<td>0.938</td>
+<td>0.97</td>
+</tr>
+<tr>
+<td><code>band_n320_r0.8</code> (gate)</td>
+<td>5 / 10 / 19</td>
+<td>0.664</td>
+<td>0.286</td>
+<td>0.41</td>
+</tr>
+<tr>
+<td><code>band_n320_r0.5_s2</code> (gate)</td>
+<td>2 / 9 / 19</td>
+<td>0.581</td>
+<td>0.169</td>
+<td>0.31</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>"Independent path kept"</strong> is the independent basis's mean path length over the own basis's.</li>
+<li><strong>The fresh band reads as the committed one</strong>: the same ranks, AUROC and capture.</li>
+<li><strong>The second group's path is longer on the independent basis at share 0.8.</strong> It is longer by 60 % in the mean, in
+  91 % of units, because the smaller group's cell means are the noisier. With balanced groups it is not (+3.9 % in the
+  mean, median −0.4 %, 50 % of units).</li>
+<li><strong><code>fl_within</code>'s <code>angle</code> exceeds with balanced groups too</strong> (69). So the excess does not need the path asymmetry; the
+  common trajectory carries it.</li>
+</ul>
+<h2 id="11-what-follows">11. What follows</h2>
+<p>The design's Migration Plan, under <code>estimated_null</code>:</p>
+<ul>
+<li><strong>The documentation states the finding.</strong> A stage basis the measured samples did not fit holds size at a weak stage
+  effect under draws about the population means, and Freedman–Lane draws on it do not. The reduced model's fitted
+  stage means carry noise that every draw keeps, and that noise lengthens the trajectory common to both groups. The
+  documentation gives the ladder, the common-trajectory ratios and production's own readings
+  (<a href="../../measurement-visibility/#unequal-group-dispersion-and-unbalance">measurement visibility</a>).</li>
+<li><strong>The roadmap.</strong></li>
+<li>The run is recorded as Done item 33, and open item 18 moves to Done.</li>
+<li><strong>Open item 17 names its reference:</strong> the independent basis under the population null, read on fresh units of the
+    unequal-dispersion designs under a decision written before they run.</li>
+<li><strong>Production's <code>angle</code> in the band at s = 2.</strong> It reads 441 of 1,000 on a fresh band design, so the stage-effect
+    entry under "Not yet established" gives that count, and that production holds there at equal dispersion (58 and
+    46). The user decided on 2026-12-19 that the question of what a null would need there goes to open item 17, the
+    unequal-dispersion item, and not to a new open item (<code>notes.md</code>).</li>
+<li>The "Not yet established" entry on noise cites this run.</li>
+<li><strong>What does not change.</strong> <code>motco analyze</code> and the harness run what they ran. The population null, the population
+  means and the independent basis are not package options, and the exchange within stage is not one either.</li>
+</ul>
+<h2 id="12-limitations">12. Limitations</h2>
+<ul>
+<li><strong>Simulated Gaussian noise.</strong> Every reading holds at 658 simulated features on three blocks, three stages and no
+  covariates, with the second group's noise scaled on every feature at s = 2. No real cohort's stage effect was read
+  against these nulls. The case studies' held-out AUROC (0.60 and 0.64) is the band's, which is why the band matters.</li>
+<li><strong>Size only.</strong> Every unit is a null unit, so no null's power was read. A null that holds size here has no power
+  reading.</li>
+<li><strong>The judged nulls are oracles.</strong> The population null needs the population's cell means and the independent basis
+  a second sample of the population, and no cohort has either. They locate the excess and repair nothing.</li>
+<li><strong>The exchange within stage is the one null a cohort could run, and it tests a wider null.</strong> It tests the absence
+  of any group effect, a group offset included, where the trajectory test's null keeps the offset. Its labels are not
+  exchangeable at unequal dispersion. It was recorded only, with no power reading.</li>
+<li><strong>The ladder has three steps between 0.05 and 0.5.</strong> The Freedman–Lane draws come back between 0.05 and 0.1, and
+  where in that interval is unread.</li>
+<li><strong>At the cross-validated rank, the population null still reads two things from the measured samples</strong>: the pooled
+  scalers and the rank. The fixed-rank readings remove the rank, and the population null holds at both.</li>
+<li><strong>The rule was written after a pre-check that saw rejection rates</strong> (the change's <code>notes.md</code>), at seeds outside the
+  run and at forced ranks. The verdict is the one the pre-check predicted. The rule is the standing size rule, with no
+  threshold taken from the pre-check. What the run adds is the grade (1,000 replicates), the cross-validated rank, the
+  second failing design, the ladder and the tie to the committed counts.</li>
+<li><strong>The run used the workstation, not <code>ing</code></strong> (the amendment). The gate reproduces the cluster's committed counts
+  exactly. The run's own records were produced on one machine and BLAS build.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
